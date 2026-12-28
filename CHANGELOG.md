@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2A • GitHub Pages aktif
+
+- [Penerbitan awal](https://github.com/rahaditpz/rainbow-village/actions/runs/52333788532) berhasil dari main dan /docs. [Game](https://rahaditpz.github.io/rainbow-village/) dapat diakses melalui HTTPS.
+- Isi 33 berkas publik cocok dengan commit ccc6358, termasuk halaman utama, Studio, tiga model 3D dan enam berkas musik. Pemeriksaan ini belum mencakup interaksi di tablet.
+- Progres lokal dari domain Sites tidak ikut berpindah secara otomatis.
+
 ## 2A • Cadangan awal GitHub
 
 [Kode sumber dan aset](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359)

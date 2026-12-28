@@ -15,7 +15,8 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 
 ## Prioritas terdekat
 
-- [ ] Aktifkan GitHub Pages dari main dan /docs. Uji halaman utama, alamat Studio, musik, model dan navigasi kembali di alamat proyek.
+- [x] GitHub Pages aktif dari main dan /docs. Seluruh 33 berkas publik sesuai dengan versi repo saat penerbitan awal.
+- [ ] Uji interaksi Studio, pemutaran musik, tampilan model, dan navigasi kembali di browser tablet.
 - [ ] Uji di Huawei MatePad 11.5 S posisi mendatar. Coba putar kamera di dekat pohon dan rumah, berlari sambil lompat, terbang ke pulau, lalu turun.
 - [ ] Buka kelima mode satu per satu. Kembali ke 3D, tutup browser, lalu buka ulang. Periksa posisi, karakter, kristal, koleksi Studio, dan pemulihan cadangan.
 - [ ] Ukur waktu muat dan kelancaran di tablet sebelum menambah efek berat.
