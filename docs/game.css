@@ -60,3 +60,9 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 .saves label{position:relative;cursor:pointer;color:white;background:#8048ae;padding:.7em 1em;border-radius:2em;overflow:hidden}
 .saves input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .saves label:focus-within{outline:3px solid #ffb600}
+#hud #quest{position:absolute;left:var(--gap);top:calc(var(--gap) + var(--s)*2.55);padding:.75em 1em;background:linear-gradient(#ffca59,#ff8e45);box-shadow:0 4px #b65748;color:#582239;max-width:29vw}
+.chapter{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:8px 0}
+.chapter a{background:#7640c4;color:white;text-decoration:none;padding:14px 20px;border-radius:30px}
+#game.movie #hud>*:not(#bubble){display:none!important}
+#game.movie:after{content:"";position:absolute;inset:0;border-block:5vh solid #271536;pointer-events:none}
+@media(orientation:portrait){#hud #quest{top:40%}}

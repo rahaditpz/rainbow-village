@@ -96,12 +96,22 @@ hint.textContent=missing.length>goal.length-n?'Coba urungkan dan cari warna lain
 }
 $('.score').textContent='⭐ '+stars.size+' / 17'
 }
+function babDone(step){
+ const key='rainbow-village:world:1'
+ try{
+  const trip=JSON.parse(localStorage.getItem(key))
+  if(trip?.chapter!==step)return
+  trip.chapter++
+  localStorage.setItem(key,JSON.stringify(trip))
+  modal('Mimi senang!', '<p>'+(step===5?'Bunga merah muda mekar lagi! Yuk, buat kue stroberi.':'Enak sekali! Yuk, cari rahasia air mancur.')+'</p><button onclick="leaveStudio()">Kembali ke 3D</button>')
+ }catch{say('Coba simpan lagi, ya!')}
+}
 function add(i){
 if(won||!pop.hidden||!book.hidden)return
 if(mode===2&&!next.hidden&&activeStep()?.mode===2)return
 if(mode===2&&!next.hidden){hint.textContent='Telur sudah siap. Ketuk telurnya!';return}
 if(drops.length>=(mode?limit():level?levels[level][q].length:12)){hint.textContent='Tetesnya sudah penuh. Ketuk Urungkan atau Bersihkan, ya!';return}
-drops.push(i);render();if(!mode)storyColor();fx('pop',.92+.055*(drops.length%9)+i*.018)
+drops.push(i);render();if(!mode){storyColor();if([...drops].sort().join('')==='03')babDone(5)};fx('pop',.92+.055*(drops.length%9)+i*.018)
 if(mode===2||mode===3)return
 let face=mode?$('#art'):$('#face')
 face.getAnimations().forEach(a=>a.cancel())
@@ -519,6 +529,7 @@ let reward=order?5:fresh?2:0
 data.coins+=reward;save();fx('win')
 modal(car?'Ayo keliling desa!':order?petNames[(data.orders-1)%6]+' suka kuemu!':'Kue cantik!', '<div class="'+(car?'road':'prize')+'">'+svg(art(design,car))+'</div><p>'+(reward?'★ +'+reward+' koin · ':'')+'8 karya terakhir tersimpan.</p><div class=row>'+option(visiting?'Ke kota':'Ke desa','home()')+option(order?'Pesanan lagi':'Lanjut menghias',order?'openMaker(1,true)':'pop.hidden=true',true)+'</div>')
 $('.panel>p:last-child').hidden=true
+if(!car&&design.marks.some(m=>m[0]===1))babDone(6)
 }
 
 function house(i){
@@ -647,6 +658,7 @@ try{
  home()
  const requested=new URLSearchParams(location.search).get('mode')
  if(/^[0-4]$/.test(requested))enter(Number(requested))
+ if(location.search.includes('bab=1'))modal('Pesan Mimi',requested==='0'?'Teteskan merah dan putih. Masing-masing satu, ya!':'Pilih topping stroberi, tempel di kue, lalu ketuk Simpan.')
  document.getElementById('waitStudio').remove()
 }catch(err){
  console.error(err)

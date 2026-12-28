@@ -1,4 +1,6 @@
-import {worldKey,validTrip,backupButtons} from './save.js'
+import {worldKey,validTrip,backupButtons} from './save.js?v=bara1'
+import {steps} from './chapter.js'
+import {piece,fox} from './blaze.js'
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
 import {build,places,ground,island,level,river,shore,obstacles,landmarks} from './land.js'
@@ -47,7 +49,7 @@ scene.traverse(o=>{
 let saving=true,saveWarning=false
 function rememberTrip(){
  if(!model||loading||!saving)return false
- try{localStorage.setItem(worldKey,JSON.stringify({x,y,z,yaw,pitch,facing,rank,car,fast,flying,goal,visited:[...visited],zoom,muted}));return true}catch{
+ try{localStorage.setItem(worldKey,JSON.stringify({chapter,x,y,z,yaw,pitch,facing,rank,car,fast,flying,goal,visited:[...visited],zoom,muted}));return true}catch{
  if(!saveWarning)say('Progres belum tersimpan. Periksa penyimpanan browser.',5500)
  saveWarning=true;return false
  }
@@ -61,6 +63,7 @@ $('studio').onclick=()=>{
 }
 window.addEventListener('pageshow',ev=>{
  if(ev.persisted){
+  try{chapter=JSON.parse(localStorage.getItem(worldKey))?.chapter??chapter}catch{}
   if(panel.open)panel.close()
   clear();last=performance.now()
   if(!muted)song()
@@ -124,7 +127,7 @@ function show(html,atlas=false){clear();panel.className=atlas?'atlas':'';$('cont
 $('close').onclick=()=>panel.close()
 $('avatar').onclick=()=>{show('<h2>Pilih Penjaga</h2><div class="choices">'+names.map((n,i)=>'<button data-id="'+i+'" class="'+(rank===i?'primary':'')+'"><img src="'+n+'.png">'+n+'<small>'+['Jalan & mobil','Lompat dua kali','Terbang bebas'][i]+'</small></button>').join('')+'</div><p>Semua Penjaga bisa dicoba di sini.</p>')
  panel.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{panel.close();change(+el.dataset.id)})}
-$('book').onclick=()=>{show('<h2>Buku Petualangan</h2><div class="guide"><p><b>Studio</b> Ketuk Studio di bawah wajahmu untuk bermain warna, membuat kue, mendandani boneka, menetaskan telur, atau menghias mobil. Ketuk Desa lalu Kembali ke 3D untuk lanjut jalan-jalan.</p><p><b>Temukan 7 kristal!</b> Buka Peta dan ketuk nama tempat. Ikuti panah kecil. Dekati kristal emas yang melayang.</p><p><b>Bergerak</b> Geser bulatan kiri. Sambil berlari, ketuk Lompat. Sentuh Lari untuk ganti ke Jalan. Di komputer pakai WASD dan spasi.</p><p><b>Melihat</b> Seret layar ke samping atau atas dan bawah. Ketuk kamera untuk mengubah jarak.</p><p><b>Ganti Penjaga</b> Ketuk wajah di kiri atas. Pilih Muda untuk menjelajah gua dan puncak. Tekan Lompat lagi di udara untuk melompat dua kali.</p><p><b>Ke awan</b> Pilih Pelangi lalu Terbang. Tahan Naik atau Turun. Ketuk Jatuh di atas pulau untuk mendarat. Di komputer tahan spasi atau Shift.</p><p><b>Mobil</b> Naik di tanah. Lewati sungai lewat jembatan. Ketuk Keluar untuk berjalan lagi.</p><p>Progres disimpan otomatis di browser ini. Buat cadangan sebelum menghapus data browser atau pindah tablet.</p></div><div class="saves"><button id="backup">Unduh cadangan</button><label>Pulihkan cadangan<input id="restore" type="file" accept=".json,application/json"></label></div><p id="saveNote" role="status"></p><button id="reset">Kembali ke desa bila tersangkut</button>')
+$('book').onclick=()=>{show('<h2>Buku Petualangan</h2><div class="guide"><p><b>Bab 1</b> Ketuk tombol di bawah Studio. Ikuti panah emas, lalu ketuk nama misi saat sudah dekat. Buka nama misi untuk membaca petunjuk Mimi. Setelah memasuki kuil, buka Buku di sana untuk belajar bertarung.</p><p><b>Studio</b> Ketuk Studio di bawah wajahmu untuk bermain warna, membuat kue, mendandani boneka, menetaskan telur, atau menghias mobil. Ketuk Desa lalu Kembali ke 3D untuk lanjut jalan-jalan.</p><p><b>Temukan 7 kristal!</b> Buka Peta dan ketuk nama tempat. Ikuti panah kecil. Dekati kristal emas yang melayang.</p><p><b>Bergerak</b> Geser bulatan kiri. Sambil berlari, ketuk Lompat. Sentuh Lari untuk ganti ke Jalan. Di komputer pakai WASD dan spasi.</p><p><b>Melihat</b> Seret layar ke samping atau atas dan bawah. Ketuk kamera untuk mengubah jarak.</p><p><b>Ganti Penjaga</b> Ketuk wajah di kiri atas. Pilih Muda untuk menjelajah gua dan puncak. Tekan Lompat lagi di udara untuk melompat dua kali.</p><p><b>Ke awan</b> Pilih Pelangi lalu Terbang. Tahan Naik atau Turun. Ketuk Jatuh di atas pulau untuk mendarat. Di komputer tahan spasi atau Shift.</p><p><b>Mobil</b> Naik di tanah. Lewati sungai lewat jembatan. Ketuk Keluar untuk berjalan lagi.</p><p>Progres disimpan otomatis di browser ini. Buat cadangan sebelum menghapus data browser atau pindah tablet.</p></div><div class="saves"><button id="backup">Unduh cadangan</button><label>Pulihkan cadangan<input id="restore" type="file" accept=".json,application/json"></label></div><p id="saveNote" role="status"></p><button id="reset">Kembali ke desa bila tersangkut</button>')
  backupButtons(keep=>keep===false?(saving=false):rememberTrip())
  $('reset').onclick=()=>{panel.close();home()}}
 $('map').onclick=()=>{
@@ -164,7 +167,7 @@ stick.onlostpointercapture=e=>{if(e.pointerId===joy){joy=null;stickX=stickY=0;$(
 $('world').onpointerdown=e=>{drag=e;$('world').setPointerCapture(e.pointerId)}
 $('world').onpointermove=e=>{if(e.pointerId!==drag?.pointerId)return;yaw-=(e.clientX-drag.clientX)*.006;pitch=clamp(pitch-(e.clientY-drag.clientY)*.005,-1.21,1.32);drag=e}
 $('world').onlostpointercapture=()=>drag=null
-window.onkeydown=e=>{if(panel.open||loading)return;keys[e.code]=1;if(e.repeat)return
+window.onkeydown=e=>{if(panel.open||loading||chapter===12)return;keys[e.code]=1;if(e.repeat)return
  if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyF')flight();if(e.code==='KeyM')$('map').click();if(e.code==='KeyC')drive()}
 window.onkeyup=e=>keys[e.code]=0
 const floor=(a,b)=>island(a,b)<25.9&&y>=77.8?78:ground(a,b)
@@ -245,8 +248,117 @@ function tick(dt){
  hero.visible=!car;vehicle.visible=car
  sky.position.copy(camera.position)
 }
+let chapter=0,filmTime=0,previous=-1
+const guideLight=new T.Group()
+scene.add(guideLight)
+const orbStory=piece(guideLight,0xffcf50,0,0,0,.55,.95,.55,new T.OctahedronGeometry())
+orbStory.material.emissive.setHex(0xa04c09)
+const halo=piece(guideLight,0xfff3af,0,0,0,1,1,1,new T.TorusGeometry(.91,.045,8,32))
+const friend=fox(false);scene.add(friend);friend.scale.setScalar(.55)
+const portal=new T.Group();scene.add(portal)
+portal.position.set(-57,ground(-57,-67),-78)
+piece(portal,0xf97827,0,2,0,1,1,1,new T.TorusGeometry(2,.29,12,40))
+piece(portal,0x912653,0,2,0,1.96,1.96,.25)
+for(let j=-1;j<=1;j++)piece(portal,0xffdc70,j*.75,4.3,0,.27,.65,.27,new T.OctahedronGeometry())
+const reds=[]
+scene.traverse(m=>{
+ if(!m.isInstancedMesh||!m.instanceColor)return
+ const c=new T.Color(),p=new T.Matrix4()
+ for(let i=0;i<m.count;i++){
+  m.getColorAt(i,c);m.getMatrixAt(i,p)
+  const r=Math.hypot(p.elements[12],p.elements[14])
+  if(r<65&&c.r>c.g*1.6&&c.r>c.b*1.25)reds.push([m,i,c.clone(),r])
+ }
+})
+function tint(radius){
+ for(const [m,i,c,r] of reds){
+  m.setColorAt(i,r<=radius?c:new T.Color(0xc9b7c7))
+  m.instanceColor.needsUpdate=true
+ }
+}
+function progressTo(n){
+ chapter=n;goal=-1;panel.close();rememberTrip()
+ say(steps[n][1],5400)
+}
+function questMenu(){
+ const [name,tip,a,b]=steps[chapter]
+ const near=a===undefined||Math.hypot(x-a,z-b,y-ground(a,b))<3.8
+ let choices=''
+ if(!chapter)choices='<button data-continue>Mulai cerita</button>'
+ else if(!near)choices='<button id="track">Ikuti petunjuk</button>'
+ else if(chapter===5||chapter===6)choices='<a href="./studio.html?mode='+(chapter-5)+'&bab=1">'+(chapter===5?'Color Lab':'Sweet Bakery')+'</a>'
+ else if(chapter>=8&&chapter<=11)choices='<a href="./temple.html">Masuk Kuil Bara</a>'
+ else if(chapter===7)choices=['Merah','Kuning','Biru'].map((n,i)=>'<button data-color="'+i+'">'+n+'</button>').join('')
+ else if(chapter<5)choices='<button data-continue>'+(chapter===1?'Sapa Mimi':'Ambil')+'</button>'
+ else if(chapter===13)choices='<button id="replay">Putar kenangan</button>'
+ show('<h2>'+name+'</h2><p>'+tip+'</p><div class="chapter">'+choices+'</div><p id="mimi">'+(chapter===7&&near?'🌹 🌻 💙 &nbsp; Bunga mana yang pertama?':'')+'</p>')
+ const next=panel.querySelector('[data-continue]')
+ if(next)next.onclick=()=>progressTo(chapter+1)
+ if($('track'))$('track').onclick=()=>{goal=-1;panel.close();say('Ikuti panah. Ketuk tombol bab saat sudah dekat.')}
+ if($('replay'))$('replay').onclick=()=>{panel.close();filmTime=0;chapter=12}
+ let seq=0
+ for(const el of panel.querySelectorAll('[data-color]'))el.onclick=()=>{
+  seq=Number(el.dataset.color)===seq?seq+1:0
+  if(seq===3)progressTo(8)
+  else $('mimi').textContent=seq?'Bagus! Warna berikutnya?':'Coba lagi dari awal. 🌹 🌻 💙'
+ }
+ for(const link of panel.querySelectorAll('a'))link.onclick=e=>{if(chapter===8)chapter=9;if(!rememberTrip()){e.preventDefault();panel.close()}}
+}
+$('quest').onclick=questMenu
+const wave=piece(scene,0xff6159,0,3,0,1,1,1,new T.TorusGeometry(1,.024,8,100))
+wave.rotation.x=-Math.PI/2;wave.material.emissive.setHex(0xff4540)
+function chapterFrame(dt){
+ const [name,tip,a,b]=steps[chapter]
+ if(previous!==chapter){
+  previous=chapter;tint(chapter===0||chapter===13?100:0)
+  $('game').classList.toggle('movie',chapter===12)
+ }
+ const movie=chapter===12
+ portal.visible=chapter===8
+ friend.visible=chapter===13
+ wave.visible=movie
+ guideLight.visible=movie||a!==undefined
+ if(friend.visible){
+  friend.position.set(x+cos(yaw)*1.4,y+.22+.13*sin(elapsed*3),z-sin(yaw)*1.4)
+  friend.rotation.y=facing;friend.wave(elapsed)
+ }
+ let label=chapter?'✦ '+name:'🔥 Bab 1'
+ if(a!==undefined){
+  let d=hypot(x-a,z-b,y-ground(a,b))
+  guideLight.position.set(a,ground(a,b)+2+.28*sin(elapsed*3),b)
+  guideLight.rotation.y=elapsed*1.65
+  if(d<3.8)label=chapter===8?'Masuk kuil':chapter===7?'Pecahkan teka-teki':chapter===1?'Sapa Mimi':'Ambil bahan'
+  if(goal<0){
+   $('direction').style.display='flex'
+   $('needle').style.transform='rotate('+(atan2(a-x,z-b)+yaw-PI/2)+'rad)'
+   $('dest').textContent=d<3.8?'Ketuk '+label:name+' · '+Math.ceil(d)+' m'
+  }
+ }
+ if($('quest').textContent!==label)$('quest').textContent=label
+ if(!movie)return
+ if(!filmTime){home();clear();say('Mimi • Lihat! Kristalnya pulang!',4400)}
+ filmTime+=dt
+ const t=filmTime,u=min(1,t/6),r=max(.01,(t-6)*12)
+ guideLight.position.set(-57*(1-u),7+19*(1-u)+10*sin(u*PI),-67*(1-u))
+ guideLight.rotation.y=t*4;orbStory.material.color.setHex(0xff3152)
+ wave.scale.setScalar(r);tint(r)
+ hero.visible=vehicle.visible=shadow.visible=false
+ if(t<6){
+  camera.position.copy(guideLight.position).add(new T.Vector3(5,3,7))
+  camera.lookAt(guideLight.position)
+ }else{
+  camera.position.set(19*sin((t-6)*.46),10+4*sin((t-6)*.4),19*cos((t-6)*.46))
+  camera.lookAt(0,4,0)
+  if(t-dt<6)say('Warna merah kembali ke desa!',3800)
+ }
+ if(t>12){
+  $('game').classList.remove('movie');clear();home();chapter=13;rememberTrip()
+  say('Kristal merah kembali! Blaze kecil jadi temanmu.',6000)
+ }
+}
+
 let last=performance.now()
-function loop(t){let dt=min(.05,(t-last)/1000);last=t;if(model&&!loading&&!panel.open){tick(dt);renderer.render(scene,camera)}requestAnimationFrame(loop)}
+function loop(t){let dt=min(.05,(t-last)/1000);last=t;if(model&&!loading&&!panel.open){tick(dt);chapterFrame(dt);renderer.render(scene,camera)}requestAnimationFrame(loop)}
 async function startWorld(){
  let trip
  try{trip=JSON.parse(localStorage.getItem(worldKey))}catch{}
@@ -255,6 +367,7 @@ async function startWorld(){
  visited=new Set(trip.visited.filter(i=>landmarks[i]))
  for(let i of visited)landmarks[i].visible=false
  $('count').textContent='★ '+visited.size+' / 7'
+ chapter=trip.chapter??0
  await change(trip.rank)
  if(!model)return
  car=trip.car;flying=trip.flying&&rank===2;age=2

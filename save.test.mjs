@@ -8,3 +8,10 @@ test('Petualangan dan Studio dipulihkan bersama',()=>assert.deepEqual(parseBacku
 test('Cadangan rusak ditolak',()=>{
  for (const bad of [{version:2},{world:{...world,rank:8}},{studio:{...studio,coins:-1}},{world:{...world,visited:[10]}}])assert.throws(()=>parseBackup(JSON.stringify({...save,...bad})))
 })
+test('Bab pertama menjaga kompatibilitas dan membatasi nomor tahap',()=>{
+ for(const chapter of [0,5,9,11,12,13]){
+  const data={...save,world:{...world,chapter}}
+  assert.deepEqual(parseBackup(JSON.stringify(data)),data)
+ }
+ for(const chapter of [-1,14,1.2,'5'])assert.throws(()=>parseBackup(JSON.stringify({...save,world:{...world,chapter}})))
+})
