@@ -6,11 +6,13 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 
 - [x] Mimi, tiga bahan obat, merah muda di Color Lab, kue stroberi di Sweet Bakery dan teka-teki air mancur.
 - [x] Gerbang Kuil Bara, obor berurutan, lintasan lava dengan batu bergerak, dua slime dan dua kunci dengan checkpoint.
-- [x] Blaze berekor tiga, sihir cepat atau kuat, perisai, lompatan, racikan hijau saat waktu berhenti, tiga kristal dan Ledakan Pelangi.
+- [x] Blaze berekor tiga, sihir cepat atau kuat, perisai, lompatan, racikan hijau saat waktu berhenti, tiga bunga dan Ledakan Pelangi.
 - [x] Lima hati, dua hati tambahan otomatis setelah dua kali kalah dalam satu sesi, Buku dan coba lagi.
 - [x] Sinematik dalam game, pemulihan merah di desa, Blaze kecil, putar ulang dan progres terpisah dari tujuh kristal eksplorasi.
 - [ ] Uji kesulitan dan kontrol sentuh di MatePad. Periksa keterbacaan petunjuk dan kamera saat melompat.
-- [ ] Tinjau bantuan Mimi yang bisa dipilih dan detail visual bahan obat. Saat ini bahan memakai penanda emas.
+- [ ] Tinjau bantuan Mimi yang bisa dipilih.
+- [x] Bunga dengan petunjuk arah, racikan dua tetes, penanda misi sesuai benda dan arah kamera vertikal mengikuti jari.
+- [ ] Pasang tema musik khusus Blaze setelah persetujuan.
 - [ ] Setelah persetujuan, terbitkan ke versi utama.
 
 ## Sudah tersedia di 2A

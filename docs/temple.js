@@ -1,7 +1,9 @@
+import {bloom} from './garden.js'
+import {petals,paintNames,potion} from './chapter.js?v=bara2'
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
 import {piece,fox} from './blaze.js'
-import {fight,strike,light,burst,advance} from './chapter.js'
+import {fight,strike,light,burst,advance} from './chapter.js?v=bara2'
 import {worldKey} from './save.js'
 const $=id=>document.getElementById(id),{PI,sin,cos,hypot,min,max}=Math
 const trip=JSON.parse(localStorage.getItem(worldKey)||'null')
@@ -23,7 +25,7 @@ function hoop(x,y,z,r,c){
  m.rotation.x=-PI/2;m.material.emissive.setHex(c);return m
 }
 function glow(x,y,z,c,k=1){
- let m=piece(scene,c,x,y,z,.33*k,.75*k,.33*k,new T.OctahedronGeometry())
+ let m=piece(scene,c,x,y,z,.33*k,.75*k,.33*k,new T.SphereGeometry(1,12,10))
  m.material.emissive.setHex(c);m.material.emissiveIntensity=.7;return m
 }
 const lava=rock(0,-1.65,-15,50,.6,0xe54521)
@@ -58,7 +60,14 @@ const boss=fox(true);scene.add(boss);boss.scale.setScalar(2.32)
 const storm=Array.from({length:8},(_,i)=>hoop(0,0,0,1,i%2?fire:gold))
 const barrier=piece(scene,fire,0,0,0,3.4,3.4,3.4)
 barrier.material.transparent=true;barrier.material.opacity=.26;barrier.material.depthWrite=false
-const targets=[[-5,-25],[0,-31],[5,-25]].map(([x,z],i)=>glow(x,1,z,[fire,lemon,blue][i],1.4))
+const targets=petals.map(([x,z],i)=>{
+ const g=new T.Group();scene.add(g);g.position.set(x,0,z)
+ const flower=bloom(g,[0xff419c,0xfffaf0,0x21dcff][i])
+ flower.rotation.x=-.75;flower.position.y=1;flower.scale.setScalar(1.18)
+ const base=hoop(x,.11,z,1.48,0x55ffca);g.attach(base)
+ g.userData.flower=flower
+ return g
+})
 const slime=[]
 for(let i of [-1,1]){
  let s=new T.Group();slime.push(s);scene.add(s)
@@ -69,8 +78,14 @@ const guard=piece(scene,blue,0,0,0,1.4,1.4,1.4)
 guard.material.transparent=true;guard.material.opacity=.36;guard.material.depthWrite=false
 const shade=rock(0,.028,0,.7,.04,0x28142e)
 const ring=hoop(0,.12,center,1,fire)
-const alerts=Array.from({length:3},()=>({warning:hoop(0,.14,0,1.85,fire),orb:glow(0,0,0,gold)}))
-const beam=glow(0,0,0,0xf59aff),key=glow(0,1,-21,gold)
+const alerts=Array.from({length:3},()=>({warning:hoop(0,.14,0,1.85,fire),orb:piece(scene,fire,0,0,0,.49)}))
+const beam=piece(scene,0xf59aff,0,0,0,.38),key=new T.Group()
+beam.material.emissive.setHex(0xad38ff)
+scene.add(key);key.position.set(0,1,-21)
+piece(key,gold,0,.7,0,1,1,1,new T.TorusGeometry(.48,.145,8,24))
+piece(key,gold,0,-.39,0,.14,.76,.14)
+for(const h of [-.65,-1])piece(key,gold,.18,h,0,.31,.11,.11)
+
 const colors=[0xff4455,0xffab34,lemon,0x62ff82,blue,0x9966ff,0xff7ddd]
 const rays=colors.map(c=>hoop(0,0,0,1,c))
 const ui=$('ui'),panel=$('panel'),player=new T.Group()
@@ -92,7 +107,7 @@ function dialog(title,body,buttons){
  if(!panel.open)panel.showModal()
 }
 panel.oncancel=e=>e.preventDefault()
-function help(){dialog('Kuil Bara','Geser bulatan kiri. Sentuh obor merah, kuning, lalu biru. Lompat dari tepi batu saat berlari. Ketuk Sihir untuk menembak atau tahan agar lebih kuat.<br><br>Lingkaran api? Cepat menjauh atau pakai Perisai. Lompati gelombang. Saat Blaze terlindungi, racik hijau dari kuning dan biru. Saat badai datang, sentuh tiga kristal lalu ketuk Pelangi.',[['Lanjut']])}
+function help(){dialog('Kuil Bara','Geser bulatan kiri. Sentuh obor merah, kuning, lalu biru. Lompat dari tepi batu saat berlari. Ketuk Sihir untuk menembak atau tahan agar lebih kuat.<br><br>Lingkaran api? Cepat menjauh atau pakai Perisai. Lompati gelombang. Saat Blaze terlindungi, racik hijau dari kuning dan biru. Saat badai datang, sentuh tiga bunga lalu ketuk Pelangi.',[['Lanjut']])}
 $('help').onclick=help
 const pad=$('stick')
 function steer(e){
@@ -115,7 +130,7 @@ function intro(){film='intro';cut=0;resetInput();say('Blaze • Merah milikku! B
 function reset(){
  x=y=vy=0;z=stage===11?-20:3
  life=misses>=2?7:5;lit=gate=attack=clock=shield=shieldWait=cd=hurt=shot=0;lastTorch=-1
- b=fight();film='';hit=false;attackPhase=1
+ b=fight();beam.material.color.setHex(0xf59aff);beam.material.emissive.setHex(0xad38ff);film='';hit=false;attackPhase=1
  if(stage===11)intro()
 }
 function damage(){
@@ -137,10 +152,10 @@ function fireShot(){
  player.rotation.y=atan(end.x-x,end.z-z);play('Magic')
  if(stage===10){gate+=charged?2:1;if(gate>=4)say('Ambil kunci emas di depan!',4);return}
  const phase=b.phase
- if(!strike(b,charged)){say(phase===2?'Racik hijau untuk membuka perisai!':'Sentuh tiga kristal lalu gunakan Pelangi!');return}
+ if(!strike(b,charged)){say(phase===2?'Racik hijau untuk membuka perisai!':'Sentuh tiga bunga lalu gunakan Pelangi!');return}
  if(phase!==b.phase){
   attack=clock=0;hit=false;attackPhase=b.phase
-  say(b.phase===2?'Mimi • Racik hijau untuk memecah perisai!':'Mimi • Sentuh tiga kristal di arena!',5)
+  say(b.phase===2?'Mimi • Racik hijau untuk memecah perisai!':'Mimi • Sentuh tiga bunga di arena!',5)
  }
 }
 const atan=Math.atan2
@@ -150,17 +165,20 @@ $('fire').onpointerup=fireShot
 $('fire').onpointercancel=()=>{held=null;$('fire').textContent='Sihir'}
 $('lift').onpointerdown=()=>{if(!film&&y===0&&vy===0)vy=9.6}
 $('shield').onclick=()=>{if(!film&&shieldWait<=0){shield=2;shieldWait=4.5}}
-function mix(first){
- dialog('Racik sihir hijau',first===undefined?'Pilih dua tetes warna. Waktu berhenti selama kamu meracik.':'Tetes pertama '+['merah','kuning','biru'][first]+'. Sekarang pilih tetes kedua.',[...['🔴 Merah','🟡 Kuning','🔵 Biru'].map((label,i)=>[label,()=>{
-  if(first===undefined)return mix(i)
-  if((i===1&&first===2)||(i===2&&first===1)){
-   b.green=true;beam.material.color.setHex(0x54ff97);beam.material.emissive.setHex(0x45ff83);say('Perisai pecah! Ayo tembak Blaze!')
-  }else say('Coba lagi! Campur kuning dan biru.')
- }]),['Batal']])
+function mix(drops=[]){
+ const tint=['#f63758','#ffda21','#3078fa','#ff8c22','#a142c4','#32bf62']
+ const color=potion(drops),full=drops.length===2,ok=color===5
+ const swatch=i=>'<i style="--paint:'+(tint[i]||'#f4e9fa')+'"></i>'
+ const hint=ok?'Hijau! Pecahkan perisai Blaze!':full?'Hampir! Coba kuning dan biru.':drops.length?'Pilih satu warna lagi.':'Pilih dua tetes. Waktu berhenti dulu.'
+ const display='<span class="recipe">'+swatch(drops[0])+' + '+swatch(drops[1])+' = <b style="--paint:'+(tint[color]||'#ebe3f6')+';--fill:'+drops.length*45+'%"></b> '+(paintNames[color]||'?')+'</span>'+hint
+ const buttons=full?ok?[['Gunakan sihir',()=>{
+  b.green=true;beam.material.color.setHex(0x54ff97);beam.material.emissive.setHex(0x45ff83);say('Perisai pecah! Ayo tembak Blaze!')
+ }]]:[['Coba lagi',()=>mix()]]:paintNames.slice(0,3).map((label,i)=>[['🔴 ','🟡 ','🔵 '][i]+label,()=>mix([...drops,i])])
+ dialog('Racik sihir hijau',display,[...buttons,['Batal']])
 }
 $('paint').onclick=()=>{if(b.phase===2&&!b.green)mix();else say('Racik saat perisai merah muncul.')}
 $('power').onclick=()=>{
- if(!burst(b)){say('Aktifkan tiga kristal saat badai berputar!');return}
+ if(!burst(b)){say('Aktifkan tiga bunga saat badai berputar!');return}
  film='win';cut=0;resetInput();say('Ledakan Pelangi!',2.5)
 }
 window.onkeydown=e=>{
@@ -209,7 +227,7 @@ function move(dt){
   if(gate>=4&&hypot(x,z+21)<1.6){checkpoint();reset()}
  }
  if(stage===11&&b.phase===3){
-  targets.forEach((m,i)=>{if(hypot(x-m.position.x,z-m.position.z)<1.48)light(b,i)})
+  targets.forEach((m,i)=>{if(hypot(x-m.position.x,z-m.position.z)<1.7&&!(b.lights&(1<<i))){light(b,i);say(b.lights===7?"Lengkap! Ketuk Ledakan Pelangi!":"Bagus! Cari bunga berikutnya.",2)}})
  }
  play(y>0?'Jump':shot>0?'Magic':speed>.08?'Run':'Idle')
 }
@@ -268,7 +286,7 @@ function update(dt){
  torches.forEach((o,i)=>{o.rotation.y=now;o.position.y=(i<lit?2.6:1.8)+.12*sin(now*3+i)})
  stones[1].position.x=1.18*sin(now*1.35)
  key.visible=stage===10&&gate>=4;key.rotation.y=now*3
- targets.forEach((m,i)=>{m.visible=b.phase===3&&!(b.lights&(1<<i));m.rotation.y=now*2})
+ targets.forEach((m,i)=>{m.visible=b.phase===3&&!(b.lights&(1<<i));m.userData.flower.position.y=1+.18*sin(now*3+i)})
  if(stage!==10)slime.forEach(o=>o.visible=false)
  sparks.position.y=sin(now*.45)
  player.position.set(x,y,z);shade.position.set(x,.045,z);player.visible=hurt<=0||sin(t*22)>.0
@@ -300,12 +318,12 @@ function update(dt){
  $('life').textContent='♥'.repeat(max(0,life))
  $('bar').hidden=!battle;$('hp').style.width=b.hp+'%'
  $('title').textContent=stage===9?'Obor · 🔴 🟡 🔵  '+lit+'/3':stage===10?'Kunci 1/2 · Lewati lava & usir slime':
- 'Blaze · '+(b.phase===3?'Kristal '+[1,2,4].filter(v=>b.lights&v).length+'/3':barrier.visible?'Racik hijau':'Fase '+b.phase)
+ 'Blaze · '+(b.phase===3?b.lights===7?'Bunga 3/3':('Bunga '+[1,2,4].filter(v=>b.lights&v).length+'/3 · '+['kiri','bawah','kanan'].filter((_,i)=>!(b.lights&(1<<i))).join(' · ')):barrier.visible?'Racik hijau':'Fase '+b.phase)
  $('shield').disabled=shieldWait>0;$('shield').textContent=shieldWait>0?'Tunggu '+Math.ceil(shieldWait):'Perisai'
  $('paint').disabled=!barrier.visible
  $('fire').textContent=held===null?'Sihir':t-held>.67?'Lepas!':'Isi…'
  $('power').classList.toggle('ready',b.lights===7)
- $('power').textContent=b.lights===7?'Ledakan Pelangi!':'Pelangi '+b.charge+'%'
+ $('power').textContent=b.lights===7?'Ledakan Pelangi!':b.phase===3?'Cari bunga':'Pelangi '+Math.min(99,b.charge)+'%'
  if(!film&&t>pauseUntil)$('bubble').style.opacity=0
  engine.render(scene,cam)
 }

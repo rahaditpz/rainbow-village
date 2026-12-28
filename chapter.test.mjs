@@ -26,3 +26,19 @@ test('Dua kunci dan kemenangan tidak mengubah koleksi atau bisa dipicu dua kali'
  }
  assert.deepEqual(JSON.parse(raw),{chapter:12,visited:[1,3]})
 })
+import {potion,petals} from './docs/chapter.js'
+test('Campuran hijau menerima kedua urutan dan menolak warna lain',()=>{
+ assert.equal(potion([]),undefined)
+ for(let i=0;i<3;i++){
+  assert.equal(potion([i]),i)
+  for(let j=0;j<3;j++)assert.equal(potion([i,j])===5,i*j===2)
+ }
+})
+test('Tiga bunga di luar pusaran, jauh dari titik mulai dan tidak di belakang Blaze',()=>{
+ assert.equal(petals.length,3)
+ for(const [x,z] of petals){
+  assert(Math.hypot(x,z+20)>1.7)
+  assert(Math.hypot(x,z+26)>3)
+  assert(Math.abs(x)>4||z> -23)
+ }
+})

@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 1 • Bunga dan sihir • versi uji
+
+- Tiga bunga berada di kiri, bawah dan kanan Blaze. Petunjuk mengikuti bunga tersisa. Gelas menunjukkan warna tiap tetes serta hasil racikan sebelum digunakan.
+- Mimi, daun, bunga, embun, gerbang, kunci, bola api dan sihir memiliki bentuk tersendiri. Geseran vertikal mengikuti arah jari. Musik khusus belum dipasang.
+- Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
+
 ## Bab 1 • Kuil Bara dan Blaze • uji
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.
