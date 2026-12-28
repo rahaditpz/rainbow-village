@@ -2,6 +2,8 @@
 
 [Mainkan Rainbow Village di GitHub Pages](https://rahaditpz.github.io/rainbow-village/)
 
+[Coba Bab 1 di versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dengan progres terpisah.
+
 Game petualangan dan kreasi warna untuk tablet. Jalankan server statis dari folder docs, misalnya dengan `python3 -m http.server 8080 --directory docs`. Buka http://localhost:8080 dengan browser yang mendukung WebGL.
 
 ## Bermain

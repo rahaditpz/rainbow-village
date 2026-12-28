@@ -2,6 +2,17 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 1 • Pagi yang Kehilangan Warna • versi uji
+
+- [x] Mimi, tiga bahan obat, merah muda di Color Lab, kue stroberi di Sweet Bakery dan teka-teki air mancur.
+- [x] Gerbang Kuil Bara, obor berurutan, lintasan lava dengan batu bergerak, dua slime dan dua kunci dengan checkpoint.
+- [x] Blaze berekor tiga, sihir cepat atau kuat, perisai, lompatan, racikan hijau saat waktu berhenti, tiga kristal dan Ledakan Pelangi.
+- [x] Lima hati, dua hati tambahan otomatis setelah dua kali kalah dalam satu sesi, Buku dan coba lagi.
+- [x] Sinematik dalam game, pemulihan merah di desa, Blaze kecil, putar ulang dan progres terpisah dari tujuh kristal eksplorasi.
+- [ ] Uji kesulitan dan kontrol sentuh di MatePad. Periksa keterbacaan petunjuk dan kamera saat melompat.
+- [ ] Tinjau bantuan Mimi yang bisa dipilih dan detail visual bahan obat. Saat ini bahan memakai penanda emas.
+- [ ] Setelah persetujuan, terbitkan ke versi utama.
+
 ## Sudah tersedia di 2A
 
 - [x] Dunia 3D dengan Desa Pelangi, Kebun Mentari, Hutan Peri, Pantai Mutiara, Gua Kristal, Bukit Bintang, dan Pulau Pelangi. Ada satu kristal eksplorasi per wilayah.
@@ -11,7 +22,7 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 - [x] Peta dengan petunjuk arah, Buku Petualangan, bantuan kembali ke desa, dan musik per wilayah.
 - [x] Menu Studio dengan Color Lab, Sweet Bakery, Magic Lab, Fashion Studio, Bengkel Pelangi, serta Desa & Album. Perpindahan lewat halaman di tab yang sama.
 - [x] Autosave petualangan dan penyimpanan Studio di browser. Unduh dan pulihkan cadangan JSON melalui Buku.
-- [x] Kode cerita dan aktivitas versi klasik dipertahankan di dalam Studio. Alur cerita baru di bawah ini masih direncanakan.
+- [x] Kode cerita dan aktivitas versi klasik dipertahankan di dalam Studio. Bab pertama tersedia di versi uji.
 
 ## Prioritas terdekat
 
@@ -21,19 +32,6 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 - [ ] Buka kelima mode satu per satu. Kembali ke 3D, tutup browser, lalu buka ulang. Periksa posisi, karakter, kristal, koleksi Studio, dan pemulihan cadangan.
 - [ ] Ukur waktu muat dan kelancaran di tablet sebelum menambah efek berat.
 - [ ] Pisahkan slot pemain dan pengujian. Rencanakan migrasi penyimpanan sebelum mengubah format data.
-
-## Chapter 1 • Pagi yang Kehilangan Warna
-
-Target pertama adalah satu bab yang bisa dimainkan dari pertemuan dengan Mimi sampai warna merah kembali. Urutan dan mekanisme masih bisa berubah setelah uji bermain.
-
-- [ ] Siapkan tampilan Blaze sebagai roh badai merah berbentuk rubah berekor tiga, versi pet, arena, dan antarmuka pertarungan untuk ditinjau.
-- [ ] Hubungkan lima misi desa. Temukan Mimi, cari bahan obat, pulihkan bunga di Color Lab, buat kue stroberi di Bakery, lalu pecahkan teka-teki air mancur. Air mancur membuka jalan ke Kuil Bara.
-- [ ] Bangun Kuil Bara dengan obor warna, batu bergerak, slime, dua kristal kunci, gerbang dan checkpoint.
-- [ ] Buat pertarungan waktu nyata. Arahkan serangan otomatis, tahan untuk mengisi daya, beri tanda sebelum serangan, lalu sediakan lompat dan perisai. Jeda waktu ketika palet warna dibuka.
-- [ ] Uji tiga fase Blaze. Hindari bola api, campur kuning dan biru untuk memecah perisai merah, lalu berlindung dari tornado dan isi Rainbow Burst.
-- [ ] Sediakan lima hati, coba ulang dari checkpoint tanpa kehilangan barang, dan bantuan opsional dari Mimi.
-- [ ] Buat sinematik perkenalan dan kemenangan. Kristal merah kembali ke air mancur, lalu warna merah menyebar ke desa dan Blaze menjadi pet.
-- [ ] Simpan hasil kemenangan, hadiah dan warna desa. Uji muat ulang agar hadiah tidak berulang. Bedakan kristal cerita dari kristal eksplorasi versi uji.
 
 ## Rencana cerita lanjutan
 

@@ -2,6 +2,14 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 1 • Kuil Bara dan Blaze • uji
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 1e62665. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+
+
+- Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.
+- Simulasi lokal terpisah mencakup rute Penjaga Cilik sampai gerbang, kedua tugas Studio, lintasan obor dan lava, tiga fase Blaze dan penyimpanan akhir sinematik. Uji Node mencakup cadangan lama dan baru serta pencegahan kemenangan ganda.
+- Tampilan desa, obor dan arena diperiksa di Chromium 960 × 540. Kamera ruang obor dan posisi gerbang diperbaiki. Pengujian penuh di tablet dan penilaian tingkat kesulitan masih menunggu.
+
 ## 2A • GitHub Pages aktif
 
 - [Penerbitan awal](https://github.com/rahaditpz/rainbow-village/actions/runs/52333788532) berhasil dari main dan /docs. [Game](https://rahaditpz.github.io/rainbow-village/) dapat diakses melalui HTTPS.
