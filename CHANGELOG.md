@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 1 • Musik Blaze • versi uji
+
+- Musik kuil tetap berjalan hingga kunci kedua. Tema kiriman pemain mulai saat Blaze muncul, berulang selama pertarungan dan mulai dari awal ketika mencoba lagi. Tombol musik di kuil mengikuti pengaturan desa.
+- Uji Chromium lokal memeriksa pergantian lagu, pengulangan di akhir trek, coba ulang, muat ulang dan kontrol musik. Simulasi kuil serta uji penyimpanan lolos. Volume dan pemutaran di MatePad masih perlu diuji.
+
 ## Bab 1 • Bunga dan sihir • versi uji
 
 - Tiga bunga berada di kiri, bawah dan kanan Blaze. Petunjuk mengikuti bunga tersisa. Gelas menunjukkan warna tiap tetes serta hasil racikan sebelum digunakan.
@@ -9,7 +14,7 @@ Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROAD
 - Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
 
 ## Bab 1 • Kuil Bara dan Blaze • uji
-[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 353ae5c. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 9bf4dbe. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
 
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.

@@ -64,7 +64,13 @@ $('studio').onclick=()=>{
 }
 window.addEventListener('pageshow',ev=>{
  if(ev.persisted){
-  try{chapter=JSON.parse(localStorage.getItem(worldKey))?.chapter??chapter}catch{}
+  try{
+   const saved=JSON.parse(localStorage.getItem(worldKey))
+   chapter=saved?.chapter??chapter
+   muted=saved?.muted??muted
+   $('audio').classList.toggle('on',!muted)
+   if(muted)music.pause()
+  }catch{}
   if(panel.open)panel.close()
   clear();last=performance.now()
   if(!muted)song()
@@ -293,7 +299,7 @@ function questMenu(){
  if(!chapter)choices='<button data-continue>Mulai cerita</button>'
  else if(!near)choices='<button id="track">Ikuti petunjuk</button>'
  else if(chapter===5||chapter===6)choices='<a href="./studio.html?mode='+(chapter-5)+'&bab=1">'+(chapter===5?'Color Lab':'Sweet Bakery')+'</a>'
- else if(chapter>=8&&chapter<=11)choices='<a href="./temple.html">Masuk Kuil Bara</a>'
+ else if(chapter>=8&&chapter<=11)choices='<a href="./temple.html?v=bara3">Masuk Kuil Bara</a>'
  else if(chapter===7)choices=['Merah','Kuning','Biru'].map((n,i)=>'<button data-color="'+i+'">'+n+'</button>').join('')
  else if(chapter<5)choices='<button data-continue>'+(chapter===1?'Sapa Mimi':'Ambil')+'</button>'
  else if(chapter===13)choices='<button id="replay">Putar kenangan</button>'

@@ -93,7 +93,26 @@ scene.add(player)
 let mixer,clips,act,name='',t=0,pauseUntil=0,shield=0,shieldWait=0,hurt=0,life=5,misses=0,vy=0,
  x=0,z=3,y=0,joy=null,dx=0,dz=0,keys={},lit=0,lastTorch=-1,gate=0,energy=0,held=null,cd=0,
  b=fight(),shot=0,source=new T.Vector3(),end=new T.Vector3(),attack=0,clock=0,hit=false,attackPhase=1,cut=0,film='',won=false
-const music=new Audio('./sound/stars.m4a');music.loop=true;music.volume=.28
+const bossTrack='./sound/blaze.mp3'
+const music=new Audio(stage===11?bossTrack:'./sound/stars.m4a')
+music.loop=true
+music.volume=.28
+function syncMusic(){
+ $('music').textContent=trip.muted?'♫ Mati':'♫ Aktif'
+ if(trip.muted){music.pause();return}
+ music.play().catch(err=>{
+  if(err.name!=='AbortError')$('music').textContent='♫ Putar'
+ })
+}
+$('music').onclick=()=>{
+ trip.muted=!music.paused
+ syncMusic()
+ try{
+  const current=JSON.parse(localStorage.getItem(worldKey))
+  if(current?.chapter===stage)localStorage.setItem(worldKey,JSON.stringify({...current,muted:trip.muted}))
+ }catch{say('Pilihan musik hanya berlaku di kuil ini.')}
+}
+window.addEventListener('pagehide',()=>music.pause())
 function say(s,d=3){$('bubble').textContent=s;$('bubble').style.opacity=1;pauseUntil=t+d}
 function resetInput(){dx=dz=0;joy=held=null;keys={};$('nub').style.transform='';$('fire').textContent='Sihir'}
 function dialog(title,body,buttons){
@@ -101,7 +120,7 @@ function dialog(title,body,buttons){
  $('content').innerHTML='<h2>'+title+'</h2><p>'+body+'</p><div class="row"></div><a href="./#lanjut">Kembali ke desa</a>'
  for(let [text,fn] of buttons){
   let el=document.createElement('button');el.textContent=text
-  el.onclick=()=>{panel.close();if(!trip.muted)music.play().catch(()=>{});fn?.()}
+  el.onclick=()=>{panel.close();fn?.();syncMusic()}
   $('content').querySelector('.row').appendChild(el)
  }
  if(!panel.open)panel.showModal()
@@ -125,8 +144,9 @@ function play(n){
 function checkpoint(){
  if(!advance(worldKey,stage))throw Error('Checkpoint lama')
  stage++
+ if(stage===11){music.src=bossTrack;syncMusic()}
 }
-function intro(){film='intro';cut=0;resetInput();say('Blaze • Merah milikku! Bisa kau tangkap badaiku?',4.3)}
+function intro(){music.currentTime=0;film='intro';cut=0;resetInput();say('Blaze • Merah milikku! Bisa kau tangkap badaiku?',4.3)}
 function reset(){
  x=y=vy=0;z=stage===11?-20:3
  life=misses>=2?7:5;lit=gate=attack=clock=shield=shieldWait=cd=hurt=shot=0;lastTorch=-1

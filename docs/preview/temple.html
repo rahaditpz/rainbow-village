@@ -5,7 +5,7 @@
 body{background:#23122e}#ui{position:absolute;inset:0;pointer-events:none;--s:clamp(44px,5.5vw,76px);font-size:clamp(13px,1.5vw,20px)}#ui>*{position:absolute}
 #ui button{padding:.52em .8em}
 #life{left:2%;top:3%;color:#ff88ad;text-shadow:0 2px #7d244c;font-size:1.5em;letter-spacing:.13em}
-#help{right:2%;top:3%}#status{top:3%;left:50%;transform:translateX(-50%);background:#281133e8;color:#fff1cc;padding:.5em 1.3em;text-align:center;border:2px solid #ffa854;border-radius:22px;max-width:55%}
+#music{right:2%;top:calc(3% + 3.2em);font-size:.95em;min-height:42px}#help{right:2%;top:3%}#status{top:3%;left:50%;transform:translateX(-50%);background:#281133e8;color:#fff1cc;padding:.5em 1.3em;text-align:center;border:2px solid #ffa854;border-radius:22px;max-width:55%}
 #bar{height:10px;background:#764056;overflow:hidden;border-radius:10px;margin-top:6px}
 #hp{height:100%;background:linear-gradient(90deg,#ff436c,#ffb853);transition:width .25s}
 #combat{right:3%;bottom:6%;display:grid;grid-template-columns:repeat(2,1fr);gap:1em}
@@ -23,8 +23,8 @@ body{background:#23122e}#ui{position:absolute;inset:0;pointer-events:none;--s:cl
 </style>
 <body><main><canvas id="world"></canvas><div id="ui">
 <div id="life"></div><div id="status"><span id="title">Kuil Bara</span><div id="bar" hidden><div id="hp"></div></div></div>
-<button id="help">Buku</button><div id="stick"><i id="nub"></i></div>
+<button id="music" aria-label="Musik kuil">♫ Musik</button><button id="help">Buku</button><div id="stick"><i id="nub"></i></div>
 <div id="combat"><button id="shield">Perisai</button><button id="paint">Racik</button><button id="lift">Lompat</button><button id="fire">Sihir</button></div>
 <button id="power">Pelangi 0%</button><div id="bubble">Menyiapkan kuil…</div></div>
 <dialog id="panel"><section id="content"></section></dialog></main>
-<script type="module" src="./temple.js?v=bara2"></script></body></html>
+<script type="module" src="./temple.js?v=bara3"></script></body></html>
