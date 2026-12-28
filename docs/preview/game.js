@@ -1,5 +1,6 @@
+import {missionArt} from "./garden.js"
 import {worldKey,validTrip,backupButtons} from './save.js?v=bara1'
-import {steps} from './chapter.js'
+import {steps} from './chapter.js?v=bara2'
 import {piece,fox} from './blaze.js'
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
@@ -165,7 +166,7 @@ function steer(e){
 stick.onpointerdown=e=>{joy=e.pointerId;stick.setPointerCapture(joy);steer(e)};stick.onpointermove=steer
 stick.onlostpointercapture=e=>{if(e.pointerId===joy){joy=null;stickX=stickY=0;$('nub').style.transform=''}}
 $('world').onpointerdown=e=>{drag=e;$('world').setPointerCapture(e.pointerId)}
-$('world').onpointermove=e=>{if(e.pointerId!==drag?.pointerId)return;yaw-=(e.clientX-drag.clientX)*.006;pitch=clamp(pitch-(e.clientY-drag.clientY)*.005,-1.21,1.32);drag=e}
+$('world').onpointermove=e=>{if(e.pointerId!==drag?.pointerId)return;yaw-=(e.clientX-drag.clientX)*.006;pitch=clamp(pitch+(e.clientY-drag.clientY)*.005,-1.21,1.32);drag=e}
 $('world').onlostpointercapture=()=>drag=null
 window.onkeydown=e=>{if(panel.open||loading||chapter===12)return;keys[e.code]=1;if(e.repeat)return
  if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyF')flight();if(e.code==='KeyM')$('map').click();if(e.code==='KeyC')drive()}
@@ -249,6 +250,7 @@ function tick(dt){
  sky.position.copy(camera.position)
 }
 let chapter=0,filmTime=0,previous=-1
+const questArt=missionArt(scene)
 const guideLight=new T.Group()
 scene.add(guideLight)
 const orbStory=piece(guideLight,0xffcf50,0,0,0,.55,.95,.55,new T.OctahedronGeometry())
@@ -259,7 +261,11 @@ const portal=new T.Group();scene.add(portal)
 portal.position.set(-57,ground(-57,-67),-78)
 piece(portal,0xf97827,0,2,0,1,1,1,new T.TorusGeometry(2,.29,12,40))
 piece(portal,0x912653,0,2,0,1.96,1.96,.25)
-for(let j=-1;j<=1;j++)piece(portal,0xffdc70,j*.75,4.3,0,.27,.65,.27,new T.OctahedronGeometry())
+for(let s of [-1,1]){
+ piece(portal,0x70394d,s*2,1.5,0,.45,1.5,.55,new T.BoxGeometry(2,2,2))
+ piece(portal,0xffaa22,s*2,3.25,0,.53,.87,.53).material.emissive.setHex(0xfa4a04)
+}
+piece(portal,0xffbc3b,0,4.2,0,.6,.6,.25)
 const reds=[]
 scene.traverse(m=>{
  if(!m.isInstancedMesh||!m.instanceColor)return
@@ -317,7 +323,8 @@ function chapterFrame(dt){
  portal.visible=chapter===8
  friend.visible=chapter===13
  wave.visible=movie
- guideLight.visible=movie||a!==undefined
+ guideLight.visible=movie
+ for(const i in questArt)questArt[i].visible=Number(i)===chapter
  if(friend.visible){
   friend.position.set(x+cos(yaw)*1.4,y+.22+.13*sin(elapsed*3),z-sin(yaw)*1.4)
   friend.rotation.y=facing;friend.wave(elapsed)
@@ -326,7 +333,7 @@ function chapterFrame(dt){
  if(a!==undefined){
   let d=hypot(x-a,z-b,y-ground(a,b))
   guideLight.position.set(a,ground(a,b)+2+.28*sin(elapsed*3),b)
-  guideLight.rotation.y=elapsed*1.65
+  if(questArt[chapter]){questArt[chapter].position.copy(guideLight.position);questArt[chapter].rotation.y=yaw}
   if(d<3.8)label=chapter===8?'Masuk kuil':chapter===7?'Pecahkan teka-teki':chapter===1?'Sapa Mimi':'Ambil bahan'
   if(goal<0){
    $('direction').style.display='flex'

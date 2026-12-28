@@ -1,7 +1,7 @@
 // Stable checkpoint numbers are part of version 1 of the save format.
 export const steps=[
  ['Pagi yang Kehilangan Warna','Angin merah menyapu desa! Mimi memanggil dari dekat air mancur. Ayo cari dia!'],
- ['Temui Mimi','Cari cahaya emas dekat air mancur.',-5,9],
+ ['Temui Mimi','Cari kelinci merah muda dekat air mancur.',-5,9],
  ['Daun embun','Mimi terluka! Cari daun di antara pohon dekat toko kue.',-12,-5],
  ['Bunga matahari','Cari bunga kuning di seberang jembatan barat.',-114,4],
  ['Setetes embun','Ikuti jalan pulang. Cari embun di dekat gerbang pelangi.',2,-13],
@@ -39,4 +39,12 @@ export function light(b,i){
 export function burst(b){
  if(b.phase!==3||b.lights!==7||b.charge<100)return false
  b.hp=0;b.phase=4;return true
+}
+
+export const petals=[[-6,-28],[0,-22.5],[6,-28]]
+export const paintNames=['Merah','Kuning','Biru','Oranye','Ungu','Hijau']
+export function potion(drops){
+ if(drops.length<2)return drops[0]
+ const [a,b]=drops
+ return a===b?a:2+a+b
 }
