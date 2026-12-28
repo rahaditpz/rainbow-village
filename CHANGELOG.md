@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 1 • Musik Blaze • versi uji
+
+- Musik kuil tetap berjalan hingga kunci kedua. Tema kiriman pemain mulai saat Blaze muncul, berulang selama pertarungan dan mulai dari awal ketika mencoba lagi. Tombol musik di kuil mengikuti pengaturan desa.
+- Uji Chromium lokal memeriksa pergantian lagu, pengulangan di akhir trek, coba ulang, muat ulang dan kontrol musik. Simulasi kuil serta uji penyimpanan lolos. Volume dan pemutaran di MatePad masih perlu diuji.
+
 ## Bab 1 • Bunga dan sihir • versi uji
 
 - Tiga bunga berada di kiri, bawah dan kanan Blaze. Petunjuk mengikuti bunga tersisa. Gelas menunjukkan warna tiap tetes serta hasil racikan sebelum digunakan.

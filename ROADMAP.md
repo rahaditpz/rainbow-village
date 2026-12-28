@@ -12,7 +12,8 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 - [ ] Uji kesulitan dan kontrol sentuh di MatePad. Periksa keterbacaan petunjuk dan kamera saat melompat.
 - [ ] Tinjau bantuan Mimi yang bisa dipilih.
 - [x] Bunga dengan petunjuk arah, racikan dua tetes, penanda misi sesuai benda dan arah kamera vertikal mengikuti jari.
-- [ ] Pasang tema musik khusus Blaze setelah persetujuan.
+- [x] Tema khusus Blaze sejak perkenalan, pengulangan otomatis dan tombol musik di kuil.
+- [ ] Siapkan tema berbeda untuk setiap boss berikutnya dan tinjau sebelum pemasangan.
 - [ ] Setelah persetujuan, terbitkan ke versi utama.
 
 ## Sudah tersedia di 2A
