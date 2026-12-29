@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Butik Mentari • Enam gaya rambut dan seret cat
+
+- Lengkapi empat potongan rambut dan tiga motif sesuai Studio lama. Nomor Ombak dan Cepol dipertahankan untuk album lama. Palet mendukung ketuk serta seret ke cermin atau hasil campuran.
+- 16 tes Node di develop lulus. Simulasi Chromium 1200 × 675 dan 850 × 360 mencakup render enam gaya, ganti motif, seret sentuh dan mouse, batal, lepas di luar, urungkan, album dan pemulihan setelah muat ulang. Belum diuji di MatePad.
+
 ## Preview • Prototipe Butik Mentari
 
 - Tambahkan halaman mandiri dengan latar ilustrasi, Penjaga Cilik 3D, gaya Ombak dan Cepol, gaun Cilik dan Mentari, pewarnaan bagian, album enam gaya dan tampilan desa. Simpan contoh di slot lokal terpisah. Belum terhubung ke misi.

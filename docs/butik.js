@@ -1,11 +1,11 @@
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {wardrobe,clean,saved,key} from './wardrobe.js'
+import {wardrobe,clean,saved,key,hairNames,motifs} from './wardrobe.js?v=cuts2'
 import './paint.js'
 const $=id=>document.getElementById(id),main=document.querySelector('main'),dialog=document.querySelector('dialog')
 const {names,paints,mix}=globalThis.villagePaint
 const tabs=[
- ['💇','Rambut',['Ombak','Cepol'],{roots:'Pangkal',ends:'Ujung'},'hair'],
+ ['💇','Rambut',hairNames,{roots:'Pangkal',ends:'Ujung'},'hair'],
  ['👗','Gaun',['Penjaga Cilik','Gaun Mentari'],{cloth:'Kain',edge:'Tepi',pattern:'Motif'},'dress'],
  ['👢','Sepatu',['Bot Bintang'],{boot:'Bot',trim:'Hiasan'}],
  ['🎀','Pita',['Pita Bintang'],{bow:'Pita',star:'Bintang'}]
@@ -18,7 +18,7 @@ function popup(title,body){
  if(!dialog.open)dialog.showModal()
 }
 $('close').onclick=()=>dialog.close()
-$('help').onclick=()=>popup('Buku Mimi','Ketuk gambar untuk mencoba gaya. Pilih bagian, lalu ketuk beberapa cat untuk mencampur warna. Geser karakter untuk memutar. Pakai menyimpan gaya dan membawamu ke desa. Album menyimpan enam gaya favorit. Ini ruang coba terpisah dari misi.')
+$('help').onclick=()=>popup('Buku Mimi','Ketuk gambar untuk mencoba gaya. Pilih bagian. Ketuk cat atau seret ke cermin untuk mencampur warna. Geser karakter untuk memutar. Pakai menyimpan gaya dan membawamu ke desa. Album menyimpan enam gaya favorit. Ini ruang coba terpisah dari misi.')
 function button(parent,label,fn){
  const b=document.createElement('button');b.innerHTML=label;b.onclick=fn;parent.append(b);return b
 }
@@ -50,25 +50,43 @@ function thumbs(){
  renderer.setPixelRatio(1);renderer.setSize(320,320,false)
  function capture(look,i){
   apply(look)
-  const [h,x,y]=[[1.44,0,1.36],[1.14,0,.89],[.77,.03,.32],[.43,.185,1.73],[2.21,0,.97]][i]
+  const [h,x,y]=[[1.34,0,1.53],[1.14,0,.89],[.77,.03,.32],[.43,.185,1.73],[2.21,0,.97]][i]
   fit(h,x,y,6,1);renderer.render(scene,camera)
   ctx.clearRect(0,0,176,176);ctx.drawImage(renderer.domElement,0,0,176,176)
   return temp.toDataURL()
  }
- const images=tabs.map((t,i)=>t[2].map((_,j)=>capture({...clean(),[t[4]]:j,hair:i===1?1:j},i)))
+ const images=tabs.map((t,i)=>()=>t[2].map((_,j)=>capture({...clean(),[t[4]]:j,hair:i===0?j:1},i)))
  return {images,capture}
 }
 let preview
 function refresh(){
  const t=tabs[tab]
+ if(typeof preview.images[tab]==='function'){
+  const prev=hero.rotation.y
+  hero.rotation.y=0;friend.visible=false
+  renderer.setPixelRatio(1);renderer.setSize(320,320,false)
+  preview.images[tab]=preview.images[tab]()
+  hero.rotation.y=prev;resize()
+ }
  apply(v)
  for(const [i,b] of [...$('tabs').children].entries())b.classList.toggle('on',i===tab)
  $('styles').replaceChildren()
+ $('styles').classList.toggle('hair',tab===0)
+ $('motifs').hidden=tab!==1
+ $('motifs').replaceChildren()
+ if(tab===1)motifs.forEach((label,i)=>{
+  const b=button($('motifs'),['✿ ','★ ','● '][i]+label,()=>{
+   if(i!==v.motif){remember();v.motif=i}
+   part='pattern';refresh()
+  })
+  b.classList.toggle('on',i===v.motif)
+ })
  const current=v[t[4]]||0
  t[2].forEach((name,i)=>{
   const b=button($('styles'),'<img alt="'+name+'" src="'+preview.images[tab][i]+'">',()=>{
    if(t[4]&&current!==i){remember();v[t[4]]=i;refresh()}
   })
+  if(tab===0)b.append(name)
   if(current===i)b.className='on'
  })
  if(tab===1)button($('styles'),'<img alt="Gaun Peri" src="'+preview.images[1][1]+'"><span>🔒</span>',()=>popup('Gaun Peri','Bantu peri di Hutan Peri pada Bab 3 untuk mendapatkan gaun ini.')).className='lock'
@@ -114,6 +132,52 @@ async function village(){
  out=true;hero.position.set(1.85,ground,15);world.add(hero)
  main.classList.add('view');document.querySelector('aside').hidden=false;resize()
 }
+function addPaint(i){
+ if(drops[part]?.length>=12)return popup('Penuh!','Sudah 12 tetes. Ketuk Bersihkan untuk mulai lagi.')
+ remember();(drops[part]??=[]).push(i)
+ v[part]='#'+mix(drops[part]).map(n=>n.toString(16).padStart(2,'0')).join('');refresh()
+}
+function colorButtons(){
+ let drag=null
+ const ghost=document.createElement('div')
+ ghost.id='droplet'
+ function cancel(){
+  ghost.remove();drag=null;main.classList.remove('mixing','over')
+ }
+ function move(e){
+  if(drag?.id!==e.pointerId)return
+  const x=e.clientX,y=e.clientY
+  if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<10)return
+  drag.moved=true
+  document.body.append(ghost);main.classList.add('mixing')
+  ghost.style.left=x+'px';ghost.style.top=y+'px'
+  drag.over=!!document.elementFromPoint(x,y)?.closest('#mirror,#recipe')
+  main.classList.toggle('over',drag.over)
+ }
+ paints.forEach((color,i)=>{
+  const b=button($('colors'),'',e=>{if(e.detail===0&&!drag)addPaint(i)})
+  const fill='rgb('+color+')'
+  b.style.setProperty('--c',fill);b.setAttribute('aria-label',names[i])
+  b.onpointerdown=e=>{
+   if(drag||e.button!==0||!e.isPrimary)return
+   e.preventDefault()
+   b.setPointerCapture(e.pointerId)
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+   ghost.style.backgroundColor=fill
+  }
+  b.onpointermove=move
+  b.onpointerup=e=>{
+   if(drag?.id!==e.pointerId)return
+   move(e)
+   const accept=!drag.moved||drag.over
+   cancel()
+   if(accept)addPaint(i)
+  }
+  b.onlostpointercapture=b.onpointercancel=e=>{if(drag?.id===e.pointerId)cancel()}
+ })
+ window.addEventListener('blur',cancel)
+}
+
 async function start(){
  renderer=new T.WebGLRenderer({canvas:$('mirror'),alpha:true,antialias:true})
  const model=await new GLTFLoader().loadAsync('./Cilik-motion.glb')
@@ -124,14 +188,7 @@ async function start(){
  resetPose();preview=thumbs();resize()
  window.onresize=resize
  tabs.forEach(([icon,n],i)=>button($('tabs'),'<span>'+icon+'</span>'+n,()=>{tab=i;part=Object.keys(tabs[i][3])[0];refresh()}))
- paints.forEach((color,i)=>{
-  const b=button($('colors'),'',()=>{
-   if(drops[part]?.length>=12)return popup('Penuh!','Sudah 12 tetes. Ketuk Bersihkan untuk mulai lagi.')
-   remember();(drops[part]??=[]).push(i)
-   v[part]='#'+mix(drops[part]).map(n=>n.toString(16).padStart(2,'0')).join('');refresh()
-  })
-  b.style.setProperty('--c','rgb('+color+')');b.ariaLabel=names[i]
- })
+ colorButtons()
  $('clear').onclick=()=>{remember();drops[part]=[];v[part]=clean()[part];refresh()}
  $('undo').onclick=()=>{if(past.length){({v,drops,part,tab}=past.pop());refresh()}}
  $('prev').onclick=()=>angle-=Math.PI/4

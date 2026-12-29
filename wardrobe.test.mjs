@@ -20,3 +20,20 @@ test('Contoh butik membaca slot terpisah dari RPG',()=>{
  try{assert.deepEqual(saved(),base);assert.deepEqual(reads,[key]);assert.equal(key,'rv:mentari:study:1')}
  finally{delete globalThis.localStorage}
 })
+import {hairNames,motifs} from './docs/wardrobe.js'
+test('Semua gaya lama tersedia dan bisa disimpan dengan kedua gaun',()=>{
+ assert.deepEqual([...hairNames].sort(),['Bob','Cepol','Kepang','Kuncir','Ombak','Tinggi'])
+ assert.deepEqual(motifs,['Bunga','Bintang','Mutiara'])
+ for(const hair of hairNames.keys())for(const motif of motifs.keys())for(const dress of [0,1]){
+  const look={...base,hair,motif,dress}
+  assert.deepEqual(clean(JSON.parse(JSON.stringify(look))),look)
+ }
+})
+test('Nomor gaya album lama tetap sama, motif bawaan Bunga',()=>{
+ for(const [hair,name] of ['Ombak','Cepol'].entries()){
+  const look=clean({hair,dress:0})
+  assert.equal(hairNames[look.hair],name)
+  assert.equal(motifs[look.motif],'Bunga')
+ }
+ assert.deepEqual(clean({hair:6,motif:3}),base)
+})
