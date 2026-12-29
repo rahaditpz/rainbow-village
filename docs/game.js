@@ -1,5 +1,5 @@
-import {companion,petStudio} from './pets.js'
-import {studios,unlocked,petState} from './rpg.js'
+import {companion,petStudio} from './pets.js?v=craft1'
+import {studios,unlocked,petState} from './rpg.js?v=craft1'
 import {dawn} from './dawn.js?v=red1'
 import {missionArt} from "./garden.js?v=rpg1"
 import {worldKey,validTrip,backupButtons} from './save.js?v=rpg1'
@@ -53,12 +53,54 @@ scene.traverse(o=>{
 const tint=dawn(scene,sky)
 let saving=true,saveWarning=false
 function rememberTrip(){
- if(!model||loading||!saving)return false
+ if(!model||loading||!saving||sheet.open)return false
  try{localStorage.setItem(worldKey,JSON.stringify({chapter:replaying?13:chapter,pet,x,y,z,yaw,pitch,facing,rank,car,fast,flying,goal,visited:[...visited],zoom,muted}));return true}catch{
  if(!saveWarning)say('Progres belum tersimpan. Periksa penyimpanan browser.',5500)
  saveWarning=true;return false
  }
 }
+// A single, same-origin workspace survives trips between the two crafting modes.
+const work=$('work'),sheet=$('workSheet')
+let requestedMode=null,workTimeout
+function warmStudio(){
+ if(chapter>=5&&!work.hasAttribute('src'))work.src='./studio.html?v=craft1&embed=1'
+}
+function displayStudio(){
+ if(!sheet.open||requestedMode===null||!work.contentWindow?.startCraft)return
+ const mode=requestedMode
+ work.contentWindow.startCraft(mode,chapter===mode+5)
+ requestedMode=null
+ clearTimeout(workTimeout)
+ $('preparing').hidden=true
+ work.hidden=false
+}
+function openStudio(i){
+ if(!unlocked(chapter,i)||i>1||!rememberTrip())return
+ panel.close();clear();music.pause()
+ sheet.showModal();work.hidden=true;$('preparing').hidden=false
+ $('workText').textContent='Menyiapkan '+studios[i][1]+'…'
+ requestedMode=i
+ $('workRetry').hidden=true
+ workTimeout=setTimeout(()=>{ $('workText').textContent='Studio belum siap. Coba lagi, ya!';$('workRetry').hidden=false },9000)
+ warmStudio();displayStudio()
+}
+function closeStudio(mission=false){
+ if(!sheet.open)return
+ clearTimeout(workTimeout);requestedMode=null
+ work.contentWindow?.pauseCraft?.()
+ try{
+  const saved=JSON.parse(localStorage.getItem(worldKey))
+  if(validTrip(saved))chapter=saved.chapter??chapter
+ }catch{}
+ sheet.close();clear();last=performance.now()
+ if(!muted)song()
+ if(mission){goal=-1;questMenu()}
+}
+work.onload=displayStudio
+$('workExit').onclick=()=>closeStudio()
+$('workRetry').onclick=()=>{work.removeAttribute('src');$('workRetry').hidden=true;warmStudio()}
+sheet.oncancel=e=>{e.preventDefault();closeStudio()}
+window.backFromCraft=closeStudio
 function salon(){
  petStudio(renderer,pet,show,p=>{
   pet=p;friend.dress(pet);panel.close()
@@ -74,7 +116,7 @@ $('studio').onclick=()=>{
   const i=Number(tile.dataset.slot)
   if(!unlocked(chapter,i)){$('bagTip').textContent='Mimi • '+studios[i][3];return}
   if(i===2)return salon()
-  if(rememberTrip())location.href='./studio.html?v=red1&mode='+i+(chapter===i+5?'&bab=1':'')
+  openStudio(i)
  }
  $('ask').onclick=questMenu
  $('manual').onclick=()=>$('book').click()
@@ -140,11 +182,12 @@ $('book').onclick=()=>{show('<h2>Buku Petualangan</h2><div class="guide"><p><b>B
  backupButtons(keep=>keep===false?(saving=false):rememberTrip())
  $('reset').onclick=()=>{panel.close();home()}}
 $('map').onclick=()=>{
- show('<div id="mapWait" role="status">Membuka peta…</div><img id="atlasMap" src="map.png"  alt="Pilih tujuan di Rainbow Village">'+places.map(([n,,,a,b],i)=>'<button class="pin" aria-label="'+n+'" data-id="'+i+'" style="left:'+a+'%;top:'+b+'%">'+(visited.has(i)?'<span style="background:white;border-radius:100%;padding:.2em">⭐</span>':'')+'</button>').join('')+'<i class="me" style="left:'+(y>63&&island(x,z)<28?85:clamp(50+x*.255,3,97))+'%;top:'+(y>63&&island(x,z)<28?22:clamp(60+z*(z<0?.36:.205),3,97))+'%"></i>',true)
- const map=$('atlasMap'),wait=$('mapWait')
- map.onload=()=>{wait.hidden=true}
- map.onerror=()=>{wait.textContent='Peta belum terbuka. Tutup dan coba lagi.'}
- if(map.complete&&map.naturalWidth)wait.hidden=true
+ const pins=places.map(([name,,,a,b],i)=>`<button class="pin" aria-label="${name}" data-id="${i}" style="left:${a}%;top:${b}%">${visited.has(i)?'<b>⭐</b>':''}<span>${name}</span></button>`).join('')
+ const a=y>63&&island(x,z)<28?85:clamp(50+x*.255,3,97),b=y>63&&island(x,z)<28?22:clamp(60+z*(z<0?.36:.205),3,97)
+ show(`<div class="terrain"><svg viewBox="0 0 100 56" aria-hidden="true"><path fill="#bdeaa5" stroke="#fff6ce" stroke-width="2" d="M12 12Q27 -2 50 5T92 17Q105 41 71 45Q54 57 33 47T12 12Z"/><path fill="none" stroke="#fff1c7" stroke-width="1.5" d="M15 35Q35 25 50 35T84 35 M24 7L50 35L85 12M18 47L50 35L53 12"/></svg></div><img id="atlasMap" alt="">${pins}<i class="me" style="left:${a}%;top:${b}%"></i>`,true)
+ const map=$('atlasMap')
+ map.onload=()=>map.classList.add('ready')
+ map.src='./map.png'
  panel.querySelectorAll('.pin').forEach(el=>el.onclick=()=>{goal=+el.dataset.id;panel.close();let p=places[goal];say(rank<p[5]?'Tempat ini terbuka di bab berikutnya.':'Ikuti panah ke '+p[0]+'!')})
 }
 $('view').onclick=()=>{zoom=zoom===1?1.65:zoom===1.65?.74:1;say(zoom===1?'Jarak biasa':zoom>1?'Kamera jauh':'Kamera dekat',1000)}
@@ -178,7 +221,7 @@ stick.onlostpointercapture=e=>{if(e.pointerId===joy){joy=null;stickX=stickY=0;$(
 $('world').onpointerdown=e=>{drag=e;$('world').setPointerCapture(e.pointerId)}
 $('world').onpointermove=e=>{if(e.pointerId!==drag?.pointerId)return;yaw-=(e.clientX-drag.clientX)*.006;pitch=clamp(pitch+(e.clientY-drag.clientY)*.005,-1.21,1.32);drag=e}
 $('world').onlostpointercapture=()=>drag=null
-window.onkeydown=e=>{if(panel.open||loading||chapter===12)return;keys[e.code]=1;if(e.repeat)return
+window.onkeydown=e=>{if(panel.open||sheet.open||loading||chapter===12)return;keys[e.code]=1;if(e.repeat)return
  if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyF')flight();if(e.code==='KeyM')$('map').click();}
 window.onkeyup=e=>keys[e.code]=0
 const floor=(a,b)=>island(a,b)<25.9&&y>=77.8?78:ground(a,b)
@@ -336,7 +379,7 @@ function questMenu(){
  let choices=''
  if(!chapter)choices='<button data-continue>Mulai cerita</button>'
  else if(!near)choices='<button id="track">Ikuti petunjuk</button>'
- else if(chapter===5||chapter===6)choices='<a href="./studio.html?v=red1&mode='+(chapter-5)+'&bab=1">'+(chapter===5?'Color Lab':'Sweet Bakery')+'</a>'
+ else if(chapter===5||chapter===6)choices='<button id="craft" class="primary">'+studios[chapter-5][1]+'</button>'
  else if(chapter>=8&&chapter<=11)choices='<a href="./temple.html?v=bara3">Masuk Kuil Bara</a>'
  else if(chapter===7)choices=['Merah','Kuning','Biru'].map((n,i)=>'<button data-color="'+i+'">'+n+'</button>').join('')
  else if(chapter<5)choices='<button data-continue>'+(chapter===1?'Aku bantu!':'Ambil')+'</button>'
@@ -346,6 +389,7 @@ function questMenu(){
  const next=panel.querySelector('[data-continue]')
  if(next)next.onclick=()=>progressTo(chapter+1)
  if($('track'))$('track').onclick=()=>{goal=-1;panel.close();say('Ikuti panah. Ketuk tombol bab saat sudah dekat.')}
+ if($('craft'))$('craft').onclick=()=>openStudio(chapter-5)
  if($('petOpen'))$('petOpen').onclick=salon
  if($('replay'))$('replay').onclick=()=>{panel.close();filmTime=0;replaying=true;chapter=12}
  let seq=0
@@ -362,7 +406,7 @@ wave.rotation.x=-Math.PI/2;wave.material.emissive.setHex(0xff4540)
 function chapterFrame(dt){
  const [name,tip,a,b]=steps[chapter]
  if(previous!==chapter){
-  previous=chapter;tint(chapter===13?100:-10)
+  previous=chapter;warmStudio();tint(chapter===13?100:-10)
   $('game').classList.toggle('movie',chapter===12)
  }
  const movie=chapter===12
@@ -424,7 +468,7 @@ function chapterFrame(dt){
 }
 
 let last=performance.now()
-function loop(t){let dt=min(.05,(t-last)/1000);last=t;if(model&&!loading&&!panel.open){tick(dt);chapterFrame(dt);renderer.render(scene,camera)}requestAnimationFrame(loop)}
+function loop(t){let dt=min(.05,(t-last)/1000);last=t;if(model&&!loading&&!panel.open&&!sheet.open){tick(dt);chapterFrame(dt);renderer.render(scene,camera)}requestAnimationFrame(loop)}
 async function startWorld(){
  let trip
  try{trip=JSON.parse(localStorage.getItem(worldKey))}catch{}

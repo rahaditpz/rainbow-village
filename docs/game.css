@@ -49,13 +49,20 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 .guide b{color:#8a3eb0}.guide p{margin:.6em 0}
 #panel.atlas{width:min(98vw,147vh);padding:0;overflow:hidden;background:#fff;border-radius:18px}
 .atlas #close{position:absolute;right:10px;top:10px}
-.atlas img{display:block;width:100%;aspect-ratio:1672/941}
-.atlas #mapWait{position:absolute;inset:0;display:grid;place-items:center;background:#ffeafa;z-index:2}
-#panel.atlas:has(#mapWait:not([hidden])) .pin{visibility:hidden}
+.atlas img{display:block;width:100%;aspect-ratio:1672/941;position:relative;opacity:0;transition:opacity .2s}
+.atlas img.ready{opacity:1}
+.atlas .terrain{position:absolute;inset:0;background:linear-gradient(#9cdff8,#75c9ed)}
+.atlas .terrain svg{width:100%;height:100%}
+.atlas .pin span{padding:.32em .55em;background:#fffced;color:#512e67;border:2px solid white;box-shadow:0 3px #894ac56b;border-radius:2em;font-size:clamp(10px,1.65vw,2.3vh);line-height:1.1}
+.atlas .pin b{position:absolute;left:50%;bottom:74%;transform:translateX(-50%);font-size:1em}
+.atlas .ready~.pin span{opacity:0}
+#workSheet{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:#ffeef8}
+#work{display:block;width:100%;height:100%;border:0}
+#preparing{display:grid;place-content:center;justify-items:center;gap:1rem;height:100%}
 .atlas section{position:relative}
 .pin{position:absolute;transform:translate(-50%,-50%);background:transparent;box-shadow:none;border:none;width:23%;height:19%;padding:0}
 .pin:hover,.pin:focus-visible{outline:3px dashed white;background:#fff3}
-.me{position:absolute;transform:translate(-50%,-50%);background:#eb388b;border:3px solid white;border-radius:100%;width:2.4%;aspect-ratio:1;pointer-events:none;box-shadow:0 0 0 5px #ec388b77}
+.me{position:absolute;transform:translate(-50%,120%);background:#eb388b;border:3px solid white;border-radius:100%;width:2.4%;aspect-ratio:1;pointer-events:none;box-shadow:0 0 0 5px #ec388b77}
 @media(orientation:portrait){#place{top:14%}#direction{top:22%}#bubble{bottom:29%;max-width:92%;width:max-content}#hud{--s:clamp(38px,8vw,55px)}.choices{flex-wrap:wrap}.atlas #close{width:30px;height:30px}}
 @media(max-height:460px){#hud{--s:40px;--gap:10px}#bubble{bottom:3%}#view{top:30%}}
 
@@ -88,13 +95,33 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 #mimiName{position:absolute;transform:translate(-50%,-100%);color:#852353;background:#fff3df;border:2px solid white;border-radius:2em;padding:.15em .7em;font-size:clamp(11px,1.5vw,16px)}
 .studios button{flex-direction:column;border-radius:20px;gap:.2em;padding:.38em;background:linear-gradient(#fff,#ffe0f3);font-size:clamp(12px,2vw,18px)}
 .studios .locked{filter:grayscale(1);color:#69686f;background:#edeaf0;box-shadow:0 4px #bfbbcc}
-.salon{display:grid;grid-template-columns:38% 60%;align-items:center;gap:2%;font-size:clamp(12px,1.6vw,17px)}
-.salon h2,.salon p,#bagTip{margin:.5em 0}
-.salon button{margin:auto;padding:.45em .64em;font-size:.94em}
-#petView{display:block;width:100%;max-height:36vh;object-fit:contain;border-radius:24px;background:#ffedef}
-#petName{width:90%;text-align:center;font:inherit;background:white;border:2px solid #dfa4c7;border-radius:2em;padding:.35em;color:inherit;user-select:text}
-.picks,#palette{display:flex;flex-wrap:wrap;gap:.45em;margin:1em auto;justify-content:center}
-.picks button{margin:0}
-#palette button{width:2.25em;height:2.25em;padding:0;border:3px solid white;margin:0;text-shadow:0 1px white}
-
-@media(max-height:420px){dialog{padding:.7em}dialog h2{margin:.4em}.studios span{font-size:1.65em}.salon button{min-height:32px}.salon p{margin:.25em}.picks,#palette{margin:.6em auto}}
+#panel.petPanel{width:min(96vw,174dvh,970px);max-height:96dvh;padding:clamp(8px,2vh,20px);border-width:3px}
+.petPanel #close{position:absolute;right:1.4%;top:3%;width:clamp(30px,7vh,44px);height:clamp(30px,7vh,44px)}
+.salon{display:grid;grid-template-columns:34% 64%;gap:2%;font-size:clamp(12px,min(1.95vw,3.55dvh),18px);line-height:1.18}
+.petLeft,.petRight{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:.48em}
+.petRight{min-height:min(81dvh,480px)}
+.petLeft strong{font-size:1.3em;color:#7b3798}
+#petView{width:100%;max-height:min(38dvh,270px);object-fit:contain;border-radius:20px;background:#ffedef}
+#petName{width:85%;text-align:center;font:inherit;background:white;border:2px solid #dfa4c7;border-radius:2em;padding:.34em;color:inherit;user-select:text}
+#petHint{font-size:.91em;min-height:2.5em;margin:0;line-height:1.2;max-width:100%}
+.picks,#friends,#palette,#recipe,#recipe span{display:flex;justify-content:center;align-items:center;gap:.4em}
+.picks,#palette,#paintBox{width:100%}
+.salon button{margin:0;padding:.46em .6em;font-size:.95em;min-height:2.35em;border-width:2px;box-shadow:0 3px 0 #c6a2d6}
+.salon button:disabled{opacity:.55}
+.salon button.primary{background:linear-gradient(#a761da,#7838af);color:white;box-shadow:0 3px #552584}
+#friends{width:88%;align-self:flex-start}
+#friends button{position:relative;background:#ede4f4;padding:.15em;color:#58436c;width:13%;border-radius:28%;min-height:0}
+#friends button:first-child{background:#ffebae;color:#fb662f}
+#friends svg{width:100%;max-height:3em}
+#friends small{position:absolute;right:-.28em;bottom:-.2em;font-size:.78em}
+#recipe{min-height:2.7em;margin-bottom:.45em;background:#f9e6f1;border-radius:2em}
+#recipe i{width:2em;height:2em;border:2px solid white;border-radius:50%;box-shadow:0 1px 3px #9b789c80}
+#recipe span i{width:1.18em;height:1.18em}
+#recipe span{gap:.13em}
+#palette button{width:11%;padding:0;aspect-ratio:1;min-height:0;border:3px solid white;position:relative}
+#palette button:before{content:"";background:#ffffff99;width:25%;height:15%;border-radius:100%;position:absolute;left:15%;top:15%;transform:rotate(-30deg)}
+#petActions button{flex:1}
+#part button{flex:1}
+#style{gap:.3em;flex-wrap:wrap}
+#style button{font-size:.92em;padding-inline:.52em}
+@media(orientation:portrait){.salon{display:flex;flex-direction:column;gap:1em}.petRight{min-height:0;gap:1em}.petLeft{display:grid;grid-template-columns:48% 50%}#petView{grid-area:1/1/5/2;max-height:29vh}.petLeft strong{margin-right:2em}#friends{align-self:center}#petName{justify-self:center}}

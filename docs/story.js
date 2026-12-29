@@ -127,7 +127,7 @@ let g=levels.flat().concat('011')[i]
 let l=levels.findIndex(a=>a.includes(g))
 if(l>0)start(l,levels[l].indexOf(g))
 }
-function followStory(){location.replace('./#misi')}
+function followStory(){leaveStudio(true)}
 function setupStory(i){
 let s=activeStep();if(!s||s.mode!==i)return
 if(s.level){

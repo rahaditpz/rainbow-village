@@ -39,22 +39,13 @@ footer{max-width:94%;margin:auto;text-align:center;height:8cqw;font-size:1.8cqw;
 <div class=row id=history></div>
 <div class=row id=actions><button id=undo>↶ Urungkan</button><button id=clear>Bersihkan</button><button id=next>Lanjut →</button></div>
 </article><div id=wardrobe></div></section><div id=bench></div><footer><div id=hint role=status></div></footer>
-<script>
+<script src="./paint.js"></script><script>
 const $=s=>document.querySelector(s), palette=$('#palette'),table=$('article'),dish=$('#dish'),hint=$('#hint'),next=$('#next')
-const names=['Merah','Kuning','Biru','Putih','Hitam','Oranye','Hijau','Ungu']
-const paints=[[245,52,76],[255,219,37],[46,110,244],[255,255,255],[43,36,58],[255,135,30],[61,184,86],[151,65,205]]
-const vectors=[[1,0,0],[0,1,0],[0,0,1],[0,0,0],[0,0,0],[.5,.5,0],[0,.5,.5],[.5,0,.5]]
+const {names,paints,mix}=villagePaint
 const levels=[[],['01','12','02'],['03','23','13'],['001','112','220'],['013','123','023','034'],['0013','1223','0224','01133']]
 const labels={'01':'Oranye','12':'Hijau','02':'Ungu','03':'Merah muda','23':'Biru muda','13':'Kuning muda','001':'Merah jingga','112':'Hijau limau','220':'Ungu kebiruan','013':'Persik','123':'Hijau muda','023':'Ungu muda','034':'Merah kusam','0013':'Salem','1223':'Hijau laut muda','0224':'Nila tua','01133':'Aprikot muda','012':'Cokelat','34':'Abu-abu','04':'Merah tua','14':'Zaitun','24':'Biru tua','011':'Kuning jingga','122':'Hijau laut','002':'Ungu kemerahan'}
 names.forEach((n,k)=>labels[k]=n)
 const css=c=>'rgb('+c.join(',')+')',dot=(c,n='')=>'<i style="background:'+css(c)+'" title="'+n+'"></i>'
-function mix(seq){
-let v=[0,0,0],w=0,k=0
-for(let i of seq){if(i==3)w++;if(i==4)k++;vectors[i].forEach((x,j)=>v[j]+=x)}
-let order=[0,1,2].sort((a,b)=>v[b]-v[a]),[a,b,c]=order
-let base=paints[a],pair=paints[a+b===1?5:a+b===3?6:7]
-return base.map((x,j)=>Math.round((x*(v[a]-v[b])+pair[j]*2*(v[b]-v[c])+[139,87,58][j]*3*v[c]+w*255+k*paints[4][j])/seq.length))
-}
 const distance=(x,y)=>Math.hypot(...x.map((a,i)=>a-y[i]))
 const samples=Object.keys(labels).map(s=>[mix(s),labels[s]])
 function describe(col){let [c,n]=samples.reduce((a,b)=>distance(col,a[0])<=distance(col,b[0])?a:b);return (distance(c,col)>30?'Mirip ':'')+n}
@@ -229,6 +220,7 @@ tx.onabort=()=>{db.close();reject(tx.error)}
 }
 function playMusic(){
 if(source){source.stop();source.disconnect();source=null}
+if(embedded&&!window.crafting)return
 musicGain.gain.value=(data.volume??22)/100
 if(streamTheme())return
 if(!bgm||data.noMusic||document.hidden)return
@@ -649,10 +641,14 @@ let m=mode;enter(m)
 modal(title,'<div class="prize" style="width:19cqw;margin:auto">'+svg(body)+'</div><p>'+btn+'</p><p>★ +'+reward+' koin</p><div class=row>'+option(visiting?'Ke kota':'Ke desa','home()')+option('Main lagi','pop.hidden=true',true)+'</div>')
 $('.panel>p:last-child').hidden=true
 }
-</script><link rel="stylesheet" href="adventure.css"><script src="three.min.js"></script><script src="guardian.js"></script><script src="adventure.js?v=rpg1"></script><link rel="stylesheet" href="story.css"><script src="story.js?v=rpg1"></script><script>
-function leaveStudio(){location.replace('./#lanjut')}
+</script><link rel="stylesheet" href="adventure.css"><script src="guardian.js"></script><script src="adventure.js?v=rpg1"></script><link rel="stylesheet" href="story.css"><script src="story.js?v=craft1"></script><script>
+const embedded=window.parent!==window&&location.search.includes('embed=1')
+function leaveStudio(mission=false){
+ if(embedded)return parent.backFromCraft(mission)
+ location.replace(mission?'./#misi':'./#lanjut')
+}
 </script><script type="module">
-import {unlocked,studioSlot} from './rpg.js'
+import {unlocked,studioSlot} from './rpg.js?v=craft1'
 import {steps,trail} from './chapter.js?v=red1'
 import {worldKey} from './save.js'
 window.studioStory={steps,trail,worldKey,allowed:i=>{
@@ -660,10 +656,24 @@ window.studioStory={steps,trail,worldKey,allowed:i=>{
 }}
 // Keep classic collections and completed tasks, but don't run the retired quest.
 tale.active=false
+window.pauseCraft=()=>{
+ window.crafting=false
+ shutBook();cancelDrag()
+ if(ctx)playMusic()
+}
+window.startCraft=(i,task)=>{
+ if(!studioStory.allowed(i))return leaveStudio()
+ window.crafting=true
+ shutBook();enter(i)
+ if(ctx)playMusic()
+ if(task)modal('Pesan Mimi',i===0?'Teteskan merah dan putih. Masing-masing satu, ya!':'Pilih topping stroberi, tempel di kue, lalu ketuk Simpan.')
+}
 try{
- const requested=new URLSearchParams(location.search).get('mode')
- if(/^[01]$/.test(requested))enter(Number(requested));else leaveStudio()
- if(location.search.includes('bab=1')&&studioStory.allowed(+requested))modal('Pesan Mimi',requested==='0'?'Teteskan merah dan putih. Masing-masing satu, ya!':'Pilih topping stroberi, tempel di kue, lalu ketuk Simpan.')
+ if(!embedded){
+  const requested=new URLSearchParams(location.search).get('mode')
+  if(/^[01]$/.test(requested))startCraft(Number(requested),location.search.includes('bab=1'))
+  else leaveStudio()
+ }
  document.getElementById('waitStudio').remove()
 }catch(err){
  console.error(err)

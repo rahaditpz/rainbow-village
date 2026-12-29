@@ -2,6 +2,12 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Studio dan Peta Bab 1
+
+- [x] Racik warna per bagian Blaze, beri siluet pada enam slot terkunci dan pertahankan warna lama.
+- [x] Buka tiga Studio dalam game dan sediakan navigasi Peta tanpa menunggu gambar.
+- [ ] Uji respons sentuhan, penggunaan memori dan waktu buka pertama di MatePad. Pet berikutnya masih berupa siluet sampai bab masing-masing tersedia.
+
 ## Performa pembukaan
 
 - [x] Unduh model Cilik lebih awal, gunakan potret di layar awal dan muat gambar besar hanya saat Peta dibuka.

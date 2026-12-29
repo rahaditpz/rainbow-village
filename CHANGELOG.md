@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Racikan Blaze, Studio dan Peta
+
+- Pet Studio memakai campuran Color Lab. Warna tubuh, kalung, pita, bunga, mahkota dan motif tersimpan terpisah. Warna lama tetap terbaca. Enam siluet menemani gembok. Tombol Simpan muat di layar pendek.
+- Color Lab dan Sweet Bakery berbagi satu halaman tertanam yang disiapkan sejak terbuka di cerita. Desa dijeda selama bermain. Peta sederhana tetap bisa dipilih saat ilustrasi lambat atau gagal.
+- Sebelas uji Node lulus di develop. Simulasi Chromium sentuh 850 × 360 mencakup buka ulang Studio, misi tahap 5–7, simpan dua warna aksesori dan navigasi dengan atau tanpa ilustrasi. Belum diuji di MatePad. Studio bisa menunggu sebentar saat pertama kali dibuka.
+
 ## Preview • Pembukaan lebih ringan
 
 - Gambar peta 3,55 MB kini diminta ketika pemain membuka Peta. Layar awal memakai potret karakter yang juga dipakai menu. Model Cilik dan dependensi utama dimuat paralel sejak HTML dibaca.

@@ -27,3 +27,19 @@ test('Pet, hadiah dan pilihan teman tetap ada di cadangan',()=>{
  assert.deepEqual(parseBackup(JSON.stringify(v)).world.pet,pet)
  assert.deepEqual(petState({coat:90,name:'<a>'}),petState())
 })
+import './docs/paint.js'
+test('Warna lama dan warna aksesori terpisah aman saat dimuat ulang',()=>{
+ const old=petState({coat:2,accent:3})
+ assert.equal(old.coat,'#9763ed')
+ assert.equal(old.bow,'#45afff')
+ assert.equal(petState({bow:'red'}).bow,petState().bow)
+ const pet=petState({...old,bow:'#9741cd',flower:'#3db856',crown:'#abc123'})
+ assert.deepEqual(petState(parseBackup(JSON.stringify({...save,world:{...world,pet}})).world.pet),pet)
+})
+test('Racikan Pet dan Color Lab memperhitungkan jumlah tetes',()=>{
+ const {mix,paints}=globalThis.villagePaint
+ assert.deepEqual(mix([0,2]),paints[7])
+ assert.deepEqual(mix([2,1]),paints[6])
+ assert.deepEqual(mix([0,3]),[250,154,166])
+ assert.notDeepEqual(mix([0,2,2]),mix([0,2]))
+})
