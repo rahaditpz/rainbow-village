@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Perbaikan • Lompat dan kontrol Hutan Peri
+
+- Lompatan kini mengangkat karakter dengan kecepatan awal dan gravitasi desa. Bayangan mengikuti tanah dan karakter tetap bisa bergerak di udara. Kamera memiliki tiga jarak dan jangkauan pandang desa.
+- Pakai CSS RPG dan ikon bersama untuk panel pemain, petunjuk arah, Buku, joystick, Lari, Lompat, musik, kamera dan layar penuh. Hitungan pada potret menunjukkan kunang-kunang di pratinjau ini.
+- 30 tes Node lulus di develop. Simulasi Chromium memeriksa lari sambil lompat dengan dua sentuhan, pendaratan, ganti kecepatan, jarak kamera, ulang dari Buku dan pembuka desa. Pengujian fisik MatePad belum dilakukan. Format simpan tidak berubah.
+
 ## Pratinjau • Hutan Peri 3D
 
 - Jalur malam dengan rumah bunga, jamur bercahaya, sungai, jembatan, air terjun dan pohon ungu. Penjaga Cilik memakai Gaun Gusty. Musik Hutan Peri diaktifkan lewat tombol nada. Buku Mimi berisi petunjuk dan tombol ulang.
