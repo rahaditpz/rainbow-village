@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Prototipe Butik Mentari
+
+- Tambahkan halaman mandiri dengan latar ilustrasi, Penjaga Cilik 3D, gaya Ombak dan Cepol, gaun Cilik dan Mentari, pewarnaan bagian, album enam gaya dan tampilan desa. Simpan contoh di slot lokal terpisah. Belum terhubung ke misi.
+- Di develop, 14 tes Node lulus. Simulasi Chromium 1200 × 675 dan 850 × 360 mencakup pergantian gaya, album, pemulihan setelah muat ulang, urungkan, rotasi, lari dan lompat di tempat. Periksa ulang kamera lompat setelah menghapus perpindahan ganda. Belum diuji pada MatePad.
+
 ## Desain • Butik Mentari
 
 - Catat persetujuan konsep visual 16:9 di [Fashion Studio](FASHION-STUDIO.md). Pemeriksaan hanya mencakup format dokumen. Prototipe dan pengujian 3D masih menunggu.

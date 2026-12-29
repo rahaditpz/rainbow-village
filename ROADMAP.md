@@ -2,9 +2,10 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
-## Butik Mentari • Konsep visual disetujui
+## Butik Mentari • Prototipe terpisah
 
-- [ ] Buat prototipe sesuai [acuan butik](FASHION-STUDIO.md). Bandingkan dua gaya rambut dan dua busana dari depan, samping dan belakang di cermin serta desa.
+- [x] [Cermin interaktif](https://rahaditpz.github.io/rainbow-village/preview/butik.html) dengan dua gaya rambut, dua gaun, cat per bagian dan album. Model yang sama berpindah ke panggung desa untuk menguji gerakan.
+- [ ] Tinjau [hasil render](https://rahaditpz.github.io/rainbow-village/preview/mentari/) dan uji sentuhan di MatePad. Cek perpotongan pakaian saat bergerak. Integrasi misi, penyimpanan RPG dan busana lain menunggu tinjauan.
 
 ## Hadiah Fashion Studio • Arah disetujui
 
