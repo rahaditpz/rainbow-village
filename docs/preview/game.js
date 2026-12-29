@@ -1,8 +1,8 @@
 import {startGale,step,leap,pull,restart,phases,duration,safe,coverX,closeEnough,waveZ} from './gale.js'
 import {millArena} from './gale-scene.js'
 import {hunt,calm,threadOK,threadStep,canDress} from './thread.js?v=gale1'
-import {garden} from './mentari.js'
-import {wardrobe,clean} from './wardrobe.js?v=wind1'
+import {garden} from './mentari.js?v=sun2'
+import {wardrobe,clean} from './wardrobe.js?v=sun2'
 import {companion,petStudio} from './pets.js?v=wind1'
 import {studios,unlocked,petState} from './rpg.js?v=wind1'
 import {dawn} from './dawn.js?v=red1'
@@ -12,7 +12,7 @@ import {steps,trail} from './chapter.js?v=red1'
 import {piece,fox} from './blaze.js'
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {build,places,ground,island,level,river,shore,obstacles,landmarks} from './land.js?v=red1'
+import {build,places,ground,island,level,river,shore,obstacles,landmarks} from './land.js?v=sun2'
 const $=id=>document.getElementById(id),{sin,cos,hypot,atan2,abs,min,max,PI}=Math,clamp=(v,a,b)=>min(b,max(a,v))
 const icons={
 palette:'M12 3A9 9 0 1 0 12 21Q15 21 14 18Q13 15 16 15H18C24 15 21 3 12 3ZM7 11v.1M10 7v.1M15 7v.1M18 11v.1',
@@ -104,7 +104,7 @@ function closeStudio(mission=false){
 }
 work.onload=displayStudio
 $('workExit').onclick=()=>closeStudio()
-$('workRetry').onclick=()=>{if(requestedMode===4){boutique.removeAttribute('src');closeStudio();openBoutique();return}work.removeAttribute('src');$('workRetry').hidden=true;warmStudio()}
+$('workRetry').onclick=()=>{if(requestedMode===4){boutique.removeAttribute('src');closeStudio();openBoutique(mirrorFocus);return}work.removeAttribute('src');$('workRetry').hidden=true;warmStudio()}
 sheet.oncancel=e=>{e.preventDefault();closeStudio()}
 window.backFromCraft=closeStudio
 function salon(which){
@@ -151,7 +151,11 @@ window.addEventListener('pageshow',ev=>{
 const names=['Cilik','Muda','Pelangi'],models=[],loader=new GLTFLoader()
 let x=0,z=15,y=ground(x,z),yaw=0,pitch=.15,facing=0,vy=0,rank=0,model,action,kind='',mix,car=false,fast=true,flying=false,drop=false,air=false,boost=0,age=0,goal=-1,visited=new Set(),zone=-1,loading=false,zoom=1,muted=true
 let music=new Audio();music.loop=true;music.volume=.31
-function song(){let track=places[max(0,zone)][6];if(music.dataset.song!==track){music.dataset.song=track;music.src='./sound/'+track+'.m4a'}if(!muted)music.play().catch(()=>{})}
+function song(){
+ const track=battle?'blaze.mp3':places[max(0,zone)][6]+'.m4a'
+ if(music.dataset.song!==track){music.dataset.song=track;music.src='./sound/'+track}
+ if(!muted)music.play().catch(()=>{})
+}
 $('audio').onclick=()=>{muted=!muted;$('audio').classList.toggle('on',!muted);if(muted)music.pause();else song();say(muted?'Musik mati':'Musik menyala',1200)}
 function play(name,once=false,start=0){
  if(kind===name)return
@@ -397,7 +401,7 @@ function progressTo(n){
  say((unlockedName?unlockedName+' terbuka! ':'')+steps[n][1],6000)
 }
 let mentari=0,look=null,looks=[],dressHero,windPet=false,secondPet=petState({name:'Gusty',coat:'#ff9c31',tail:'#f77122'}),windFriend
-let updateGarden,leafTime=0,flameTime=0,burstTime=0,flightStep=-1,scarf
+let updateGarden,leafTime=0,flameTime=0,orangeTime=0,flightStep=-1,scarf
 const boutique=$('boutique')
 function makeGarden(){
  if(updateGarden)return
@@ -412,27 +416,24 @@ function styleHero(){
  if(!look)return
  dressHero??=wardrobe(model.scene)
  dressHero(look)
- if(!scarf){
-  scarf=new T.Group()
-  model.scene.getObjectByName('Torso').add(scarf)
-  piece(scarf,0xff8526,0,.313,0,.19,.047,.177)
-  for(const s of [-1,1])piece(scarf,0xff9935,s*.18,.22,-.24,.059,.03,.24,box).rotation.x=-.45
- }
+ scarf=model.scene.getObjectByName('Selendang')
 }
-function openBoutique(){
+let mirrorFocus
+function openBoutique(focus=mentari===9?'scarf':''){
+ mirrorFocus=focus
  if(!canDress(chapter,mentari)||!rememberTrip())return
  panel.close();clear();sheet.showModal();work.hidden=true
  $('preparing').hidden=false;$('workRetry').hidden=true
  $('workText').textContent='Menyiapkan cermin…'
  requestedMode=4
  workTimeout=setTimeout(()=>{ $('workText').textContent='Cermin belum siap.';$('workRetry').hidden=false },15000)
- if(!boutique.hasAttribute('src'))boutique.src='./butik.html?v=wind1&rpg=1'
+ if(!boutique.hasAttribute('src'))boutique.src='./butik.html?v=sun2&rpg=1'
  else window.mirrorReady()
 }
 window.mirrorReady=()=>{
  if(!sheet.open||requestedMode!==4||!boutique.contentWindow?.tryOn)return
  clearTimeout(workTimeout);requestedMode=null;$('preparing').hidden=true;boutique.hidden=false
- boutique.contentWindow.tryOn(look,looks,mentari===14)
+ boutique.contentWindow.tryOn(look,looks,mentari===14,mirrorFocus)
 }
 window.keepAlbum=list=>{
  if(!sheet.open||boutique.hidden)return
@@ -451,9 +452,8 @@ function advanceWind(){
  if(mentari>=14)return
  mentari++;goal=-1;panel.close()
  if(mentari===14){
-  burstTime=.001;windPet=true;secondPet.active=true
-  show('<h2>Gusty selamat!</h2><p>🍊 Oranye kembali • 2 dari 7 warna</p><p>Gusty • Terima kasih! Aku punya motif Pusaran untukmu. Lihat, ada kunang-kunang menuju Hutan Peri!</p><div class="chapter"><button id="gustPet">Pet Studio</button><button id="orange">Lihat desa</button></div>')
-  $('gustPet').onclick=salon;$('orange').onclick=()=>{panel.close();home()}
+  windPet=true;secondPet.active=true
+  orangeMovie()
  }else if(mentari===9){
   show('<h2>🌻 Fashion Studio terbuka!</h2><p>Lili • Terima kasih! Mau buat selendang untuk menolong Gusty? Kita perlu benang oranye.</p><button id="sew">Buat benang</button>')
   $('sew').onclick=threadMenu
@@ -476,17 +476,21 @@ function threadMenu(){
   }
   $('dyes').append(b)
  }
- $('weave').onclick=()=>{if(threadOK(drops))openBoutique()}
+ $('weave').onclick=()=>{if(threadOK(drops)){look=clean(look);openBoutique()}}
 }
-function fashion(){mentari===9?threadMenu():openBoutique()}
+function fashion(){mentari===9&&!look?threadMenu():openBoutique()}
 function activeTask(){return chapter===13?hunt[mentari]:steps[chapter]}
 function windMenu(){
  const [name,tip,a,b,label]=activeTask()
  const near=a!==undefined&&hypot(x-a,z-b)<(mentari>=10?2.5:3.8)
  const button=mentari===9?'Fashion Studio':near?label:'Ikuti panah'
- const extras=(mentari===14?'<button id="practiceGust">Lawan pusaran lagi</button>':'')+'<button id="petOpen">Pet Studio</button><button id="replay">Kenangan Blaze</button>'
+ const extras=(mentari===14?'<button class="primary" id="tryGift">Gaun Gusty</button><button id="memory">Oranye kembali</button><button id="practiceGust">Lawan pusaran lagi</button>':'')+'<button id="petOpen">Pet Studio</button><button id="replay">Kenangan Blaze</button>'
  show('<h2>Bab 2 · '+name+'</h2><p>'+tip+'</p><div class="chapter">'+(mentari<14?'<button id="followWind" class="primary">'+button+'</button>':'')+extras+'</div>')
  $('petOpen').onclick=salon
+ if($('memory')){
+  $('memory').onclick=orangeMovie
+  $('tryGift').onclick=()=>openBoutique('gift')
+ }
  if($('practiceGust'))$('practiceGust').onclick=()=>launchGale(true)
  $('replay').onclick=()=>{panel.close();filmTime=0;replaying=true;chapter=12}
  if($('followWind'))$('followWind').onclick=()=>{
@@ -530,10 +534,6 @@ function windFrame(dt){
   spark.position.copy(friend.position).lerp(new T.Vector3(-113,ground(-113,2),2),min(1,flameTime))
   spark.position.y+=.7+sin(flameTime*PI)
   if(flameTime>=1){flameTime=0;spark.visible=false;advanceWind()}
- }
- if(burstTime){
-  burstTime+=dt;tint(burstTime*38,2)
-  if(burstTime>2.8)burstTime=0
  }
  if(windPet){
   friend.visible=false;windFriend.visible=secondPet.active
@@ -590,6 +590,63 @@ function questMenu(){
 $('quest').onclick=questMenu
 const wave=piece(scene,0xff6159,0,3,0,1,1,1,new T.TorusGeometry(1,.024,8,100))
 wave.rotation.x=-Math.PI/2;wave.material.emissive.setHex(0xff4540)
+const sparks=new T.Group()
+scene.add(sparks);sparks.visible=false
+for(let i=0;i<36;i++){
+ const spark=piece(sparks,i%2?0xff7912:0xffdd76,0,0,0,.12,.25,.12)
+ spark.material.emissive.setHex(0xff6000)
+}
+function orangeMovie(){
+ panel.close();clear();makeGarden()
+ orangeTime=.001
+ $('game').classList.add('movie')
+ $('skipOrange').hidden=false
+ say('Gusty • Ayo, kita bawa oranye pulang!',60000)
+ wave.material.color.setHex(0xff9421);wave.material.emissive.setHex(0xff7200)
+ wave.visible=sparks.visible=windFriend.visible=true
+ hero.visible=shadow.visible=friend.visible=false
+ windFriend.scale.setScalar(1.4)
+}
+function orangeFrame(dt){
+ orangeTime+=dt
+ const t=orangeTime,u=min(1,t/4),r=max(.01,(t-4)*13)
+ const pos=windFriend.position
+ pos.set(-145*(1-u),7+20*sin(u*PI)+5*(1-u),-1+u)
+ windFriend.rotation.y=.48;windFriend.wave(t)
+ wave.scale.setScalar(r)
+ tint(t<4?-10:r,2)
+ sparks.children.forEach((o,i)=>{
+  const a=i*2.4+t*1.8,d=t<4?1+i%5*.38:r
+  o.position.set(pos.x+d*sin(a),pos.y-1.5+sin(a*3)+i%4*.42,pos.z+d*cos(a))
+  o.rotation.z=a
+ })
+ if(t<4){
+  camera.position.copy(pos).add(new T.Vector3(4,3,7))
+  camera.lookAt(pos)
+ }else{
+  if(t-dt<4)say('Oranye kembali ke Desa Pelangi!',60000)
+  const a=(t-4)*.43
+  camera.position.set(19*sin(a),10+4*sin(a),19*cos(a))
+  camera.lookAt(0,4,0)
+ }
+ if(t>=10)orangeEnd()
+}
+function orangeEnd(){
+ if(!orangeTime)return
+ orangeTime=0;clear();home();tint(100,2)
+ wave.visible=sparks.visible=false
+ wave.material.color.setHex(0xff6159);wave.material.emissive.setHex(0xff4540)
+ windFriend.scale.setScalar(.58)
+ $('game').classList.remove('movie')
+ $('skipOrange').hidden=true;$('bubble').style.opacity=0
+ tick(0);chapterFrame(0)
+ rememberTrip()
+ show('<h2>Gusty selamat!</h2><p>🍊 Oranye kembali · 2 dari 7 warna</p><p>Gusty • Aku bisa ikut denganmu! Ini Gaun Gusty dan motif Pusaran untukmu.</p><div class="chapter"><button class="primary" id="gift">Coba Gaun Gusty</button><button id="gustPet">Pet Studio</button><button id="orange">Lihat desa</button></div>')
+ $('gift').onclick=()=>openBoutique('gift')
+ $('gustPet').onclick=salon
+ $('orange').onclick=()=>panel.close()
+}
+$('skipOrange').onclick=orangeEnd
 function chapterFrame(dt){
  const [name,tip,a,b]=activeTask()
  if(previous!==chapter){
@@ -663,7 +720,7 @@ function launchGale(repeat=false){
  panel.close();clear();rememberTrip()
  practice=repeat
  arena??=millArena()
- battle=startGale()
+ battle=startGale();if(!muted)song()
  arena.scene.add(hero)
  hero.rotation.y=PI
  $('game').classList.add('fighting')
@@ -675,13 +732,13 @@ function launchGale(repeat=false){
 function leaveGale(won=false){
  if(!battle)return
  const replay=practice
- battle=null;practice=false;panel.close();clear()
+ battle=null;practice=false;if(!muted)song();panel.close();clear()
  scene.add(hero);hero.visible=true;hero.rotation.y=facing
  $('game').classList.remove('fighting')
  arenaUI.hidden=true
  play('Idle')
  if(won&&!replay)advanceWind()
- else if(won)say('Gusty selamat lagi! Terima kasih!')
+ else if(won)orangeMovie()
  else say('Kamu bisa mencoba lagi kapan saja.')
 }
 const guideText=[
@@ -692,8 +749,12 @@ const guideText=[
 function galeBook(){
  const s=battle
  if(!s||s.win)return
- show('<h2>🌪️ Pusaran Kincir</h2><p>Gusty terjebak! Yuk, bantu dia keluar!</p><p><b>'+(s.phase+1)+' dari 3 · '+phases[s.phase]+'</b></p><p>'+guideText[s.phase]+'</p><div class="chapter"><button class="primary" id="galeResume">Ayo!</button><button id="galeQuit">Ke kebun</button></div>')
- $('galeResume').onclick=()=>panel.close()
+ show('<h2>🌪️ Pusaran Kincir</h2><p>Gusty terjebak! Yuk, bantu dia keluar!</p><p><b>'+(s.phase+1)+' dari 3 · '+phases[s.phase]+'</b></p><p>'+guideText[s.phase]+'</p><div class="chapter"><button class="primary" id="galeResume">Ayo!</button><button id="galeQuit">Ke kebun</button><button id="battleSong"></button></div>')
+ const tune=$('battleSong')
+ function label(){tune.textContent=muted?'♫ Nyalakan musik':'♫ Matikan musik'}
+ label()
+ tune.onclick=()=>{$('audio').click();label();rememberTrip()}
+ $('galeResume').onclick=()=>{if(!muted)song();panel.close()}
  $('galeQuit').onclick=()=>leaveGale()
 }
 function castGale(){
@@ -760,7 +821,7 @@ document.addEventListener('visibilitychange',()=>{
 })
 
 let last=performance.now()
-function loop(t){let dt=min(.05,(t-last)/1000);last=t;if(model&&!loading&&!panel.open&&!sheet.open){if(battle)renderGale(dt);else{tick(dt);chapterFrame(dt);renderer.render(scene,camera)}}requestAnimationFrame(loop)}
+function loop(t){let dt=min(.05,(t-last)/1000);last=t;if(model&&!loading&&!panel.open&&!sheet.open){if(battle)renderGale(dt);else if(orangeTime){orangeFrame(dt);renderer.render(scene,camera)}else{tick(dt);chapterFrame(dt);renderer.render(scene,camera)}}requestAnimationFrame(loop)}
 async function startWorld(){
  let trip
  try{trip=JSON.parse(localStorage.getItem(worldKey))}catch{}
@@ -815,7 +876,7 @@ async function launch(){
  const intent=location.hash
  await startWorld()
  if(model){
-  tick(0);chapterFrame(0);renderer.render(scene,camera)
+  tick(0);chapterFrame(0)
   $('loading').style.display='none'
  }
  if(!model||chapter===12||intent==='#lanjut'&&chapter>0)return

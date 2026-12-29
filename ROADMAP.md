@@ -2,6 +2,12 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 2 • Hadiah Gusty dan selendang
+
+- [x] Selendang Angin di cermin dan dunia 3D, Gaun Gusty dengan motif Pusaran, adegan oranye dan akses hadiah dari tugas yang sudah selesai.
+- [x] Musik pertarungan mengikuti pengaturan suara dan dapat dinyalakan dari Buku di arena.
+- [ ] Uji di MatePad dan tentukan lagu khusus Gusty. Sementara memakai rekaman pertarungan Blaze.
+
 ## Bab 2 • Pusaran Kincir
 
 - [x] Pertarungan di arena kincir setelah latihan selendang. Berlindung, lompat, racik oranye dan tarik Gusty. Buku menjeda aksi. Tanding ulang tersedia dari tugas Gusty selamat tanpa hadiah ganda.

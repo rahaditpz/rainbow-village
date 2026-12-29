@@ -12,7 +12,7 @@ Arah hadiah disetujui untuk Fase 1. Fashion Studio terbuka setelah pemain memban
 
 | Bab | Hadiah busana |
 | --- | --- |
-| 2 · Kebun Mentari | Fashion Studio dan koleksi Mentari. Gusty memberi motif angin setelah diselamatkan. |
+| 2 · Kebun Mentari | Fashion Studio dan koleksi Mentari. Jahit Selendang Angin. Gusty memberi Gaun Gusty dan motif Pusaran setelah diselamatkan. |
 | 3 · Hutan Peri | Gaun peri dan motif kunang-kunang bercahaya |
 | 4 · Pantai Mutiara | Koleksi putri laut dan aksesori mutiara |
 | 5 · Gua Kristal | Gaun kristal |

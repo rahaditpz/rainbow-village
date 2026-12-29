@@ -1,8 +1,8 @@
 import * as T from './three.js'
 export const hairNames=['Ombak','Cepol','Kepang','Kuncir','Bob','Tinggi']
 export const motifs=['Bunga','Bintang','Mutiara']
-const lengths={hair:hairNames.length,dress:2,motif:motifs.length+1}
-export const base={motif:0,hair:0,dress:1,roots:'#773cb9',ends:'#c06bdf',cloth:'#ffbf26',edge:'#fff4d9',pattern:'#fffefa',boot:'#9357cd',trim:'#ffe090',bow:'#ff4492',star:'#ffca20'}
+const lengths={hair:hairNames.length,dress:3,scarf:2,motif:motifs.length+1}
+export const base={scarf:1,silk:"#ff731c",motif:0,hair:0,dress:1,roots:'#773cb9',ends:'#c06bdf',cloth:'#ffbf26',edge:'#fff4d9',pattern:'#fffefa',boot:'#9357cd',trim:'#ffe090',bow:'#ff4492',star:'#ffca20'}
 export const key='rv:mentari:study:1'
 export function clean(raw){
  const v={...base}
@@ -11,6 +11,9 @@ export function clean(raw){
   else if(/^#[a-f0-9]{6}$/i.test(raw?.[k]))v[k]=raw[k]
  }
  return v
+}
+export function gustyDress(look){
+ return {...clean(look),dress:2,motif:3,cloth:'#ff8735',edge:'#ffd15c',pattern:'#fff5ce'}
 }
 export function saved(){
  try{return clean(JSON.parse(localStorage.getItem(key)))}catch{return clean()}
@@ -147,17 +150,17 @@ export function wardrobe(root){
   strand(high,[[.075,.58,-.19],[.202,.706,-.26],[.348+.041*j,.59,-.309],[.395+.04*j,.29,-.347-.07*j],[.33+.067*j,.086,-.4-.083*j],[.406+.047*j,-.166+.055*j,-.418],[.514+.067*j,-.12+.05*j,-.358]],[.045,.103,.146,.125,.099,.07,.001],.49,-.131,1+.12*j)
  }
  // Pleated double skirt, separate piping and raised floral embroidery.
- function tier(r1,r2,y1,y2,k){
+ function tier(r1,r2,y1,y2,k,parent=skirt,flutter=0){
   const pos=[],idx=[],N=120
   for(let j=0;j<=8;j++)for(let i=0;i<N;i++){
    const a=i*2*PI/N,u=j/8,r=(r1+(r2-r1)*u)*(1+.042*cos(a*16))
-   pos.push(r*sin(a),y1+(y2-y1)*u+.011*sin(a*8),r*cos(a)*.8)
+   pos.push(r*sin(a),y1+(y2-y1)*u+.011*sin(a*8)+flutter*(.5+.5*cos(6*a+u*2)),r*cos(a)*.8)
    const n=j*N+i,t=j*N+(i+1)%N
    if(j)idx.push(n,t,n-N,t,t-N,n-N)
   }
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals()
-  skirt.add(new T.Mesh(geo,mat(k)))
+  parent.add(new T.Mesh(geo,mat(k)))
  }
  tier(.185,.471,.067,-.348,'cloth');tier(.465,.481,-.328,-.35,'edge')
  tier(.176,.447,.057,-.22,'cloth');tier(.437,.456,-.203,-.223,'edge')
@@ -180,13 +183,35 @@ export function wardrobe(root){
   const a=i*.34,r=.004+.0012*i
   return new T.Vector3(r*Math.cos(a),r*Math.sin(a),.01)
  })),42,.0055,6,false)
- const patterns=[0,1].map(d=>[...motifs,'Pusaran'].map((_,index)=>{
+ const gusty=new T.Group(),scarf=new T.Group()
+ scarf.name='Selendang'
+ torso.add(gusty,scarf)
+ tier(.19,.528,.072,-.385,'cloth',gusty,.03)
+ tier(.506,.535,-.35,-.388,'edge',gusty,.03)
+ tier(.19,.48,.068,-.267,'edge',gusty,.078)
+ tier(.19,.476,.076,-.247,'cloth',gusty,.078)
+ tier(.192,.248,.093,.015,'edge',gusty)
+ for(const side of [-1,1]){
+  oval(gusty,'edge',side*.101,.055,.197,.125,.068,.045,side*.29)
+  oval(scarf,'silk',side*.094,.29,.145,.13,.045,.065,side*.32)
+ }
+ oval(scarf,'silk',0,.32,0,.228,.063,.192)
+ oval(scarf,'silk',-.15,.276,.17,.074,.068,.048)
+ oval(scarf,'#ffe68a',-.15,.276,.214,.035,.035,.012)
+ for(let j=0;j<2;j++){
+  const tail=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([
+   [-.15,.26,.17],[-.245,.197,.217],[-.276-j*.07,.115,.23-j*.05],[-.302-j*.128,-.08+j*.1,.317-j*.12]
+  ].map(a=>new T.Vector3(...a))),24,.042,10,false),mat('silk'))
+  scarf.add(tail)
+ }
+ const gem=new T.Mesh(starGeo,mat('pattern'));gem.scale.setScalar(.07);gem.position.set(0,.055,.256);gusty.add(gem)
+ const patterns=[0,1,2].map(d=>[...motifs,'Pusaran'].map((_,index)=>{
   const group=new T.Group()
   torso.add(group)
   for(let i=0;i<16;i++){
    const a=i*PI/8,spot=new T.Group()
-   const r=d?.412:.362
-   spot.position.set(r*sin(a),d?-.143:-.18,(d?.8:.79)*r*cos(a))
+   const r=d===2?.443:d?.412:.362
+   spot.position.set(r*sin(a),d===2?-.16:d?-.143:-.18,(d?.8:.79)*r*cos(a))
    spot.rotation.order='YXZ';spot.rotation.y=a;spot.rotation.x=-.57
    group.add(spot)
    if(index===0)flower(spot,.035,'pattern')
@@ -206,7 +231,9 @@ export function wardrobe(root){
  return v=>{
   cuts.forEach((group,i)=>group.visible=i===v.hair)
   patterns.forEach((row,d)=>row.forEach((group,i)=>group.visible=d===v.dress&&i===v.motif))
-  skirt.visible=!!v.dress
+  skirt.visible=v.dress===1
+  gusty.visible=v.dress===2
+  scarf.visible=!!v.scarf
   const bag=get('Daisy_bag');if(bag)bag.visible=!v.dress
   for(const fn of jobs)fn(v)
  }
