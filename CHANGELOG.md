@@ -2,6 +2,10 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Keputusan desain • RPG dan pet
+
+Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan mobil dalam rencana Bab 2. Lihat rincian serta status di ROADMAP.md. Perubahan dokumen ini belum mengubah permainan.
+
 ## Bab 1 • Satu cerita untuk desa dan Studio • versi uji
 
 - Pilih cerita, main bebas atau Studio & Album saat masuk. Menu Album & teman menggantikan Desa & Album. Kembali dari Studio dan kuil langsung ke dunia 3D.
