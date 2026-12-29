@@ -152,7 +152,7 @@ const names=['Cilik','Muda','Pelangi'],models=[],loader=new GLTFLoader()
 let x=0,z=15,y=ground(x,z),yaw=0,pitch=.15,facing=0,vy=0,rank=0,model,action,kind='',mix,car=false,fast=true,flying=false,drop=false,air=false,boost=0,age=0,goal=-1,visited=new Set(),zone=-1,loading=false,zoom=1,muted=true
 let music=new Audio();music.loop=true;music.volume=.31
 function song(){
- const track=battle?'blaze.mp3':places[max(0,zone)][6]+'.m4a'
+ const track=battle?'gusty.mp3':places[max(0,zone)][6]+'.m4a'
  if(music.dataset.song!==track){music.dataset.song=track;music.src='./sound/'+track}
  if(!muted)music.play().catch(()=>{})
 }

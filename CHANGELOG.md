@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Musik Gusty
+
+- Pusaran Kincir memakai MP3 yang dikirim untuk Gusty. Sampul, metadata sumber dan sekitar setengah detik hening di akhir dibuang tanpa enkode ulang audio. Musik mengikuti pengaturan pemain dan kembali ke lagu wilayah setelah pertarungan.
+- Sembilan tes simpanan lulus. Simulasi Chromium lokal dengan progres dan waktu terkontrol memeriksa pemutaran, pengulangan, kemenangan, tanding ulang dan keluar arena. Belum diuji di perangkat fisik.
+
 ## Preview • Gaun Gusty dan oranye kembali
 
 - Setelah menjahit, butik membuka Selendang. Pemain dapat mewarnainya dan melepasnya setelah menang. Hadiah Gaun Gusty menambah model ketiga dengan nomor baru. Gaya lama tetap bisa dimuat.
