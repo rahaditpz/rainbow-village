@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Prototipe Butik Mentari
+
+- Tambahkan halaman mandiri dengan latar ilustrasi, Penjaga Cilik 3D, gaya Ombak dan Cepol, gaun Cilik dan Mentari, pewarnaan bagian, album enam gaya dan tampilan desa. Simpan contoh di slot lokal terpisah. Belum terhubung ke misi.
+- Di develop, 14 tes Node lulus. Simulasi Chromium 1200 × 675 dan 850 × 360 mencakup pergantian gaya, album, pemulihan setelah muat ulang, urungkan, rotasi, lari dan lompat di tempat. Periksa ulang kamera lompat setelah menghapus perpindahan ganda. Belum diuji pada MatePad.
+
 ## Desain • Butik Mentari
 
 - Catat persetujuan konsep visual 16:9 di [Fashion Studio](FASHION-STUDIO.md). Pemeriksaan hanya mencakup format dokumen. Prototipe dan pengujian 3D masih menunggu.
@@ -78,7 +83,7 @@ Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan 
 - Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
 
 ## Bab 1 • Kuil Bara dan Blaze • uji
-[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 0c26b7f. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 2a675c0. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
 
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.
