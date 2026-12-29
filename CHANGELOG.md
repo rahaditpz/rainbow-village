@@ -2,6 +2,10 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Perencanaan • Dongeng pembuka
+
+- Catat arah cerita angin misterius dan usulan enam adegan di [roadmap](ROADMAP.md). Naskah, visual, VO dan waktu produksi belum final. Perubahan hanya pada dokumentasi, tanpa video atau perubahan gameplay.
+
 ## Preview • Racikan Blaze, Studio dan Peta
 
 - Pet Studio memakai campuran Color Lab. Warna tubuh, kalung, pita, bunga, mahkota dan motif tersimpan terpisah. Warna lama tetap terbaca. Enam siluet menemani gembok. Tombol Simpan muat di layar pendek.
