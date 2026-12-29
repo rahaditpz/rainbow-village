@@ -2,13 +2,18 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Spark • Pratinjau model 3D
+
+- [x] Buat model Spark yang bisa diputar. Tampilkan pusaran angin, daun dan listrik di ujung sayap saat terjebak. Aktifkan Heartlight saat menjadi sahabat.
+- [ ] Tinjau model di MatePad. Integrasi arena, kemampuan menerangi jalan dan Pet Studio masih tertunda.
+
 ## Bab 3 • Malam Tanpa Lampu
 
 - [x] Gaun Gusty 3D disetujui. Pertahankan model yang sudah ada.
 - [x] [Konsep Hutan Peri, Labirin Lentera dan Arena Spark](konsep/hutan-peri.png) disetujui.
 - [ ] Buat ketiga lingkungan 3D sesuai konsep.
 - [x] Desain dasar Spark, Heartlight dan peran Angin Misterius disetujui.
-- [ ] Tinjau ilustrasi revisi pusaran angin sebelum membuat model 3D Spark.
+- [x] Revisi pusaran Angin Misterius disetujui.
 
 ## Gaun Gusty 3D dan pemutaran pembuka
 
