@@ -2,6 +2,11 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 3 • Malam Tanpa Lampu
+
+- [x] Gaun Gusty 3D disetujui. Pertahankan model yang sudah ada.
+- [ ] Menunggu persetujuan visual Hutan Peri, Labirin Lentera dan Arena Spark. Ilustrasi sudah diajukan di chat. Belum ada implementasi Bab 3 dari konsep ini.
+
 ## Gaun Gusty 3D dan pemutaran pembuka
 
 - [x] Model hadiah memakai rok daun tiga tingkat, jubah terbelah, gulungan krem dan gesper tupai. Coba di butik dan dunia 3D dengan nomor gaun lama.

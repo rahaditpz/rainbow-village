@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Persetujuan visual dan konsep Bab 3
+
+- Pengguna menyetujui model 3D Gaun Gusty. Aturan peninjauan visual sebelum implementasi dicatat di AGENTS.md.
+- Konsep lingkungan Hutan Peri, Labirin Lentera dan Arena Spark diajukan untuk ditinjau. Perubahan hanya mencakup dokumentasi. Pemeriksaan menggunakan git diff --check, tanpa perubahan atau pengujian game.
+
 ## Preview • Gaun Gusty 3D dan Tonton cerita
 
 - Model hadiah baru memakai rig Cilik dan warna tersimpan. Halaman butik.html?gaun=gusty menampilkan model yang bisa diputar tanpa menyimpan gaya. Layar awal pemain lama menyediakan Tonton cerita. Tautan #pembuka-1 dan #pembuka-2 memakai adegan yang sama dengan Buku.
