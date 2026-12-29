@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 3 • Persetujuan lingkungan
+
+- Ketiga lingkungan disetujui. Gambar acuan disimpan di folder konsep. Desain karakter Spark masih menunggu persetujuan.
+- Perubahan dokumentasi saja. Pemeriksaan dengan git diff --check. Belum ada perubahan game.
+
 ## Persetujuan visual dan konsep Bab 3
 
 - Pengguna menyetujui model 3D Gaun Gusty. Aturan peninjauan visual sebelum implementasi dicatat di AGENTS.md.
