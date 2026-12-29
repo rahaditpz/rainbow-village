@@ -1,6 +1,6 @@
 import {missionArt} from "./garden.js"
 import {worldKey,validTrip,backupButtons} from './save.js?v=bara1'
-import {steps} from './chapter.js?v=bara2'
+import {steps,trail} from './chapter.js?v=guide1'
 import {piece,fox} from './blaze.js'
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
@@ -57,9 +57,9 @@ function rememberTrip(){
 }
 $('studio').onclick=()=>{
  if(loading)return
- const games=['Color Lab','Sweet Bakery','Magic Lab','Fashion Studio','Bengkel Pelangi','Desa & Album']
+ const games=['Color Lab','Sweet Bakery','Magic Lab','Fashion Studio','Bengkel Pelangi','Album & teman']
  const icons=['🎨','🧁','🔮','👗','🚙','🏡']
- show('<h2>Studio Pelangi</h2><div class="studios">'+games.map((name,i)=>'<a href="./studio.html?mode='+i+'"><span aria-hidden="true">'+icons[i]+'</span>'+name+'</a>').join('')+'</div>')
+ show('<h2>Studio Pelangi</h2><div class="studios">'+games.map((name,i)=>'<a href="./studio.html?v=guide1&mode='+i+'"><span aria-hidden="true">'+icons[i]+'</span>'+name+'</a>').join('')+'</div>')
  for(const link of panel.querySelectorAll('.studios a'))link.addEventListener('click',rememberTrip)
 }
 window.addEventListener('pageshow',ev=>{
@@ -134,7 +134,7 @@ function show(html,atlas=false){clear();panel.className=atlas?'atlas':'';$('cont
 $('close').onclick=()=>panel.close()
 $('avatar').onclick=()=>{show('<h2>Pilih Penjaga</h2><div class="choices">'+names.map((n,i)=>'<button data-id="'+i+'" class="'+(rank===i?'primary':'')+'"><img src="'+n+'.png">'+n+'<small>'+['Jalan & mobil','Lompat dua kali','Terbang bebas'][i]+'</small></button>').join('')+'</div><p>Semua Penjaga bisa dicoba di sini.</p>')
  panel.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{panel.close();change(+el.dataset.id)})}
-$('book').onclick=()=>{show('<h2>Buku Petualangan</h2><div class="guide"><p><b>Bab 1</b> Ketuk tombol di bawah Studio. Ikuti panah emas, lalu ketuk nama misi saat sudah dekat. Buka nama misi untuk membaca petunjuk Mimi. Setelah memasuki kuil, buka Buku di sana untuk belajar bertarung.</p><p><b>Studio</b> Ketuk Studio di bawah wajahmu untuk bermain warna, membuat kue, mendandani boneka, menetaskan telur, atau menghias mobil. Ketuk Desa lalu Kembali ke 3D untuk lanjut jalan-jalan.</p><p><b>Temukan 7 kristal!</b> Buka Peta dan ketuk nama tempat. Ikuti panah kecil. Dekati kristal emas yang melayang.</p><p><b>Bergerak</b> Geser bulatan kiri. Sambil berlari, ketuk Lompat. Sentuh Lari untuk ganti ke Jalan. Di komputer pakai WASD dan spasi.</p><p><b>Melihat</b> Seret layar ke samping atau atas dan bawah. Ketuk kamera untuk mengubah jarak.</p><p><b>Ganti Penjaga</b> Ketuk wajah di kiri atas. Pilih Muda untuk menjelajah gua dan puncak. Tekan Lompat lagi di udara untuk melompat dua kali.</p><p><b>Ke awan</b> Pilih Pelangi lalu Terbang. Tahan Naik atau Turun. Ketuk Jatuh di atas pulau untuk mendarat. Di komputer tahan spasi atau Shift.</p><p><b>Mobil</b> Naik di tanah. Lewati sungai lewat jembatan. Ketuk Keluar untuk berjalan lagi.</p><p>Progres disimpan otomatis di browser ini. Buat cadangan sebelum menghapus data browser atau pindah tablet.</p></div><div class="saves"><button id="backup">Unduh cadangan</button><label>Pulihkan cadangan<input id="restore" type="file" accept=".json,application/json"></label></div><p id="saveNote" role="status"></p><button id="reset">Kembali ke desa bila tersangkut</button>')
+$('book').onclick=()=>{show('<h2>Buku Petualangan</h2><div class="guide"><p><b>Bab 1 · Urutan cerita</b><br>'+trail.map(([,title],i)=>(i+1)+'. '+title).join(' → ')+'</p><p><b>Langkahmu</b> '+steps[chapter][1]+'</p><p><b>Cara lanjut</b> Ketuk tombol di bawah Studio. Ikuti panah emas, lalu ketuk nama misi saat sudah dekat. Buka nama misi untuk membaca petunjuk Mimi. Setelah memasuki kuil, buka Buku di sana untuk belajar bertarung.</p><p><b>Studio</b> Ketuk Studio di bawah wajahmu untuk bermain warna, membuat kue, mendandani boneka, menetaskan telur, atau menghias mobil. Ketuk ← Studio lalu Ke desa 3D untuk lanjut jalan-jalan.</p><p><b>7 kristal jelajah (boleh dilewati)</b> Buka Peta dan ketuk nama tempat. Ikuti panah kecil. Dekati kristal emas yang melayang.</p><p><b>Bergerak</b> Geser bulatan kiri. Sambil berlari, ketuk Lompat. Sentuh Lari untuk ganti ke Jalan. Di komputer pakai WASD dan spasi.</p><p><b>Melihat</b> Seret layar ke samping atau atas dan bawah. Ketuk kamera untuk mengubah jarak.</p><p><b>Ganti Penjaga</b> Ketuk wajah di kiri atas. Pilih Muda untuk menjelajah gua dan puncak. Tekan Lompat lagi di udara untuk melompat dua kali.</p><p><b>Ke awan</b> Pilih Pelangi lalu Terbang. Tahan Naik atau Turun. Ketuk Jatuh di atas pulau untuk mendarat. Di komputer tahan spasi atau Shift.</p><p><b>Mobil</b> Naik di tanah. Lewati sungai lewat jembatan. Ketuk Keluar untuk berjalan lagi.</p><p>Progres disimpan otomatis di browser ini. Buat cadangan sebelum menghapus data browser atau pindah tablet.</p></div><div class="saves"><button id="backup">Unduh cadangan</button><label>Pulihkan cadangan<input id="restore" type="file" accept=".json,application/json"></label></div><p id="saveNote" role="status"></p><button id="reset">Kembali ke desa bila tersangkut</button>')
  backupButtons(keep=>keep===false?(saving=false):rememberTrip())
  $('reset').onclick=()=>{panel.close();home()}}
 $('map').onclick=()=>{
@@ -255,7 +255,7 @@ function tick(dt){
  hero.visible=!car;vehicle.visible=car
  sky.position.copy(camera.position)
 }
-let chapter=0,filmTime=0,previous=-1
+let freeRoam=false,chapter=0,filmTime=0,previous=-1
 const questArt=missionArt(scene)
 const guideLight=new T.Group()
 scene.add(guideLight)
@@ -293,12 +293,13 @@ function progressTo(n){
  say(steps[n][1],5400)
 }
 function questMenu(){
+ freeRoam=false
  const [name,tip,a,b]=steps[chapter]
  const near=a===undefined||Math.hypot(x-a,z-b,y-ground(a,b))<3.8
  let choices=''
  if(!chapter)choices='<button data-continue>Mulai cerita</button>'
  else if(!near)choices='<button id="track">Ikuti petunjuk</button>'
- else if(chapter===5||chapter===6)choices='<a href="./studio.html?mode='+(chapter-5)+'&bab=1">'+(chapter===5?'Color Lab':'Sweet Bakery')+'</a>'
+ else if(chapter===5||chapter===6)choices='<a href="./studio.html?v=guide1&mode='+(chapter-5)+'&bab=1">'+(chapter===5?'Color Lab':'Sweet Bakery')+'</a>'
  else if(chapter>=8&&chapter<=11)choices='<a href="./temple.html?v=bara3">Masuk Kuil Bara</a>'
  else if(chapter===7)choices=['Merah','Kuning','Biru'].map((n,i)=>'<button data-color="'+i+'">'+n+'</button>').join('')
  else if(chapter<5)choices='<button data-continue>'+(chapter===1?'Sapa Mimi':'Ambil')+'</button>'
@@ -341,12 +342,13 @@ function chapterFrame(dt){
   guideLight.position.set(a,ground(a,b)+2+.28*sin(elapsed*3),b)
   if(questArt[chapter]){questArt[chapter].position.copy(guideLight.position);questArt[chapter].rotation.y=yaw}
   if(d<3.8)label=chapter===8?'Masuk kuil':chapter===7?'Pecahkan teka-teki':chapter===1?'Sapa Mimi':'Ambil bahan'
-  if(goal<0){
+  if(goal<0&&!freeRoam){
    $('direction').style.display='flex'
    $('needle').style.transform='rotate('+(atan2(a-x,z-b)+yaw-PI/2)+'rad)'
    $('dest').textContent=d<3.8?'Ketuk '+label:name+' · '+Math.ceil(d)+' m'
   }
  }
+ if(freeRoam&&chapter)label='✦ Lanjut cerita'
  if($('quest').textContent!==label)$('quest').textContent=label
  if(!movie)return
  if(!filmTime){home();clear();say('Mimi • Lihat! Kristalnya pulang!',4400)}
@@ -393,4 +395,28 @@ async function startWorld(){
 window.addEventListener('pagehide',rememberTrip)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberTrip()})
 setInterval(rememberTrip,4000)
-startWorld();requestAnimationFrame(loop)
+function welcome(){
+ const complete=chapter===13
+ const title=complete?'Blaze jadi temanmu!':chapter?steps[chapter][0]:'Bantu Mimi!'
+ const hint=complete?'Warna merah sudah kembali. Mau lihat lagi?':chapter?steps[chapter][1]:'Angin membawa pergi warna merah. Mulailah di air mancur bersama Mimi.'
+ show('<div class="welcome"><img src="'+names[rank]+'.png" alt=""><div><small>BAB 1 · DESA PELANGI</small><h2>'+title+'</h2><p>'+hint+'</p></div></div><div class="chapter"><button class="primary" id="begin">'+(complete?'Putar kenangan':chapter?'Lanjut cerita':'Mulai cerita')+'</button><button id="free">Main bebas</button><button id="create">Studio & Album</button></div>')
+ $('begin').onclick=()=>{
+  panel.close()
+  if(!chapter)progressTo(1)
+  else if(complete){filmTime=0;chapter=12}
+  else{goal=-1;questMenu()}
+ }
+ $('free').onclick=()=>{freeRoam=true;goal=-1;panel.close();say('Jelajahi desa sesukamu. Ketuk tombol di bawah Studio untuk cerita.',4800)}
+ $('create').onclick=()=>{panel.close();$('studio').click()}
+}
+async function launch(){
+ const intent=location.hash
+ await startWorld()
+ if(!model||chapter===12||intent==='#lanjut')return
+ if(intent==='#misi'){
+  goal=-1
+  if(!chapter)progressTo(1)
+  else if(chapter!==13)questMenu()
+ }else welcome()
+}
+launch();requestAnimationFrame(loop)
