@@ -2,6 +2,10 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Desain • Cermin dan lemari Bab 2
+
+- Catat [draf Fashion Studio](FASHION-STUDIO.md) dan hasil pemeriksaan kode Studio lama serta material model Cilik. Tautan dan format dokumen diperiksa. Belum ada perubahan game, uji visual atau uji perangkat.
+
 ## Desain • Koleksi busana Bab 2–7
 
 - Catat persetujuan Fashion Studio di Bab 2, enam tema hadiah dan kesesuaian penampilan di dunia 3D. Periksa urutan bab serta format dokumen. Implementasi dan pengujian dalam game masih menunggu.
