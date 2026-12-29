@@ -2,6 +2,19 @@
 
 Draf cerita Fase 1 untuk ditinjau. Kerangka tujuh penyelamatan, evolusi dan temuan Mimi sudah disetujui. Judul, dialog, petunjuk dan mekanisme baru masih usulan. Lima misi per bab adalah kelompok kegiatan cerita. Nomor penyimpanan Bab 1 tetap berlaku.
 
+## Koleksi busana per bab
+
+Arah hadiah disetujui untuk Fase 1. Fashion Studio terbuka setelah pemain membantu penjahit di Bab 2. Begitu pemain menyimpan penampilannya, karakter di dunia 3D mengikuti pilihan gaya rambut, warna, pakaian, sepatu dan aksesori.
+
+| Bab | Hadiah busana |
+| --- | --- |
+| 2 · Kebun Mentari | Fashion Studio dan koleksi Mentari. Gusty memberi motif angin setelah diselamatkan. |
+| 3 · Hutan Peri | Gaun peri dan motif kunang-kunang bercahaya |
+| 4 · Pantai Mutiara | Koleksi putri laut dan aksesori mutiara |
+| 5 · Gua Kristal | Gaun kristal |
+| 6 · Bukit Bintang | Koleksi bulan dan bintang |
+| 7 · Pulau Pelangi | Gaun eksklusif tujuh warna |
+
 ## Aturan cerita
 
 Angin membawa pergi tujuh sahabat. Usulannya, masing-masing terperangkap dalam pusaran yang membuat kekuatannya lepas kendali. Anak bisa melihat sahabat kecil di dalam pusaran. Ketika pusaran pecah, sahabat itu bisa ikut pulang dan satu warna kembali ke desa. Cat di Tas Ajaib masih bisa dicampur untuk membantu satu benda atau satu teman meski warna itu belum pulih di seluruh desa.
