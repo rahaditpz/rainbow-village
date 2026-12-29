@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Spark
+
+- Pengguna menyetujui ilustrasi revisi. Model 3D tersedia di halaman spark.html terpisah dengan dua ekspresi, animasi dan kontrol sentuh. Halaman tidak mengakses simpanan.
+- Simulasi Chromium lokal menguji pergantian tampilan dan rotasi pada layar 800 × 440 dan 390 × 720. Belum diuji di tablet fisik atau dalam misi Bab 3.
+
 ## Bab 3 • Angin Misterius dan Spark
 
 - Angin Misterius mengurung Spark. Listrik adalah kekuatan alami Spark yang lepas saat ia takut. Revisi visual pusaran diajukan di chat.

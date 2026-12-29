@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spark · Rainbow Village</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#18183f;color:#fff4da;font:700 clamp(14px,2vmin,20px) system-ui;text-align:center;overflow:hidden}
+main{height:100dvh;position:relative;background:radial-gradient(ellipse at 50% 54%,#7961af 0%,#42377d 42%,#19173f 80%)}
+main.free{background:radial-gradient(ellipse at 50% 62%,#2d8299,#223a70 45%,#19173f 80%)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+header,footer{position:absolute;width:100%;pointer-events:none}
+header{top:4%;text-shadow:0 2px 8px #351448}
+h1{font-size:clamp(26px,5.3vmin,55px);letter-spacing:-.04em;margin:0;line-height:1.12}
+small{color:#e3dafa;letter-spacing:.14em;text-transform:uppercase;font-size:.72em}
+footer{bottom:4%;display:grid;justify-items:center;gap:1.4vh}
+nav{padding:5px;background:#151137a6;border:1px solid #efeaff70;border-radius:3em;pointer-events:auto}
+button{border:none;border-radius:2em;background:none;color:#ddd7ff;font:inherit;padding:.74em 1.1em;cursor:pointer}
+button[aria-pressed=true]{background:linear-gradient(#fff5c2,#ffc65c);color:#5c2744;box-shadow:0 2px 0 #ff9e52}
+p{margin:0;color:#f2eaff;font-weight:500;font-size:.91em}
+@media(max-height:480px){header{top:2%}footer{bottom:2%}button{padding:.57em 1em}small{display:none}}
+</style>
+<main>
+<header><small>Hutan Peri · Bab 3</small><h1>Spark</h1></header>
+<canvas aria-label="Spark 3D. Geser untuk memutar atau gunakan tombol panah." tabindex="0"></canvas>
+<footer><p>Geser Spark untuk memutar</p>
+<nav aria-label="Lihat Spark"><button aria-pressed="true">Terjebak angin</button><button aria-pressed="false">Sahabat baru</button></nav></footer>
+</main>
+<script type="module">
+import * as T from './three.js'
+import {spark,whirlwind} from './spark.js'
+const canvas=document.querySelector('canvas'),scene=new T.Scene(),camera=new T.OrthographicCamera()
+const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,a=w/h,b=Math.max(h<480?3.32:3.13,2.83/a)
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2,1800/Math.max(w,h)))
+ renderer.setSize(w,h,false)
+ Object.assign(camera,{left:-b*a,right:b*a,top:b,bottom:-b,near:.1,far:60})
+ camera.position.set(0,.17,9);camera.lookAt(0,.17,0);camera.updateProjectionMatrix()
+}
+resize();window.addEventListener('resize',resize)
+const bird=spark(),wind=whirlwind()
+scene.add(bird.root,wind.root,new T.HemisphereLight(0xfff5fc,0xffd2bc,1.46))
+for(const [x,y,z,p,c] of [[-3,6,5,2.06,0xfff4e8],[1,3,-4,4,0xffecc7],[4,1,2,.8,0xdedaff]]){
+ const sun=new T.DirectionalLight(c,p);sun.position.set(x,y,z);scene.add(sun)
+}
+const stars=[]
+for(let j=0;j<280;j++)stars.push(16*Math.sin(j*83),10*Math.cos(j*2.3),-3)
+scene.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(stars,3)),new T.PointsMaterial({size:.021,color:0xffe5ad,transparent:true,opacity:.55})))
+const buttons=document.querySelectorAll('button')
+buttons.forEach((b,i)=>b.onclick=()=>{
+ bird.setTrapped(!i);wind.root.visible=!i
+ camera.zoom=i?1.16:1;camera.updateProjectionMatrix()
+ document.querySelector('main').classList.toggle('free',!!i)
+ buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)))
+})
+let drag
+canvas.onpointerdown=e=>{
+ canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,angle:bird.root.rotation.y}
+}
+canvas.onpointermove=e=>{
+ if(drag?.id===e.pointerId)bird.root.rotation.y=drag.angle+(e.clientX-drag.x)*6/Math.min(canvas.clientWidth,canvas.clientHeight)
+}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')bird.root.rotation.y+=e.key==='ArrowLeft'?-.35:.35}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+renderer.setAnimationLoop(ms=>{
+ const t=reduced.matches?0:ms/1000
+ bird.update(t)
+ if(wind.root.visible)wind.update(t)
+ renderer.render(scene,camera)
+})
+</script></html>
