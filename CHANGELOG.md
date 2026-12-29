@@ -2,6 +2,10 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Cerita • Draf alur tujuh bab
+
+- Susun [draf Fase 1](FASE-1.md) berdasarkan misi Bab 1 dan kemampuan pet yang direncanakan. Periksa jumlah kelompok misi dan tautan dokumen. Belum ada perubahan game atau uji pemain.
+
 ## Cerita • Persetujuan Fase 1
 
 - Catat akhir Fase 1 setelah tujuh sahabat selamat dan penemuan Mimi. Rencana evolusi setelah tiga dan enam kemenangan digantikan oleh alur per fase. Fase 2 dan 3 masih draf.
