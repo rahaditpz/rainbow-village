@@ -72,3 +72,18 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 .welcome small{letter-spacing:.08em;color:#9e4275}
 .welcome p{margin:.4em 0}
 @media(max-height:410px){.welcome{font-size:14px}.welcome img{width:16vw}.chapter{gap:8px}.chapter button{font-size:14px}}
+[hidden]{display:none!important}
+#hud #interact{position:absolute;bottom:25%;right:4%;padding:.7em 1em;background:#ffce57}
+#mimiName{position:absolute;transform:translate(-50%,-100%);color:#852353;background:#fff3df;border:2px solid white;border-radius:2em;padding:.15em .7em;font-size:clamp(11px,1.5vw,16px)}
+.studios button{flex-direction:column;border-radius:20px;gap:.2em;padding:.38em;background:linear-gradient(#fff,#ffe0f3);font-size:clamp(12px,2vw,18px)}
+.studios .locked{filter:grayscale(1);color:#69686f;background:#edeaf0;box-shadow:0 4px #bfbbcc}
+.salon{display:grid;grid-template-columns:38% 60%;align-items:center;gap:2%;font-size:clamp(12px,1.6vw,17px)}
+.salon h2,.salon p,#bagTip{margin:.5em 0}
+.salon button{margin:auto;padding:.45em .64em;font-size:.94em}
+#petView{display:block;width:100%;max-height:36vh;object-fit:contain;border-radius:24px;background:#ffedef}
+#petName{width:90%;text-align:center;font:inherit;background:white;border:2px solid #dfa4c7;border-radius:2em;padding:.35em;color:inherit;user-select:text}
+.picks,#palette{display:flex;flex-wrap:wrap;gap:.45em;margin:1em auto;justify-content:center}
+.picks button{margin:0}
+#palette button{width:2.25em;height:2.25em;padding:0;border:3px solid white;margin:0;text-shadow:0 1px white}
+#loading img{filter:grayscale(1)}
+@media(max-height:420px){dialog{padding:.7em}dialog h2{margin:.4em}.studios span{font-size:1.65em}.salon button{min-height:32px}.salon p{margin:.25em}.picks,#palette{margin:.6em auto}}

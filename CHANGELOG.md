@@ -2,6 +2,17 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 1 RPG • Warna kembali dan Pet Studio
+
+- Pemandangan pucat sejak awal. Karakter, tujuan dan kontrol tetap berwarna. Setelah Kuil Bara, gelombang dari air mancur memulihkan warna. Progres lama yang sudah menang tetap menang. Gunakan Sahabat baru lalu Putar kenangan untuk melihatnya lagi.
+- Tas Ajaib menggantikan menu mode bebas. Color Lab, Sweet Bakery dan Pet Studio terbuka pada tahap 5, 6 dan 13. Tautan Studio memeriksa tahap yang sama. Penjaga Cilik digunakan selama Bab 1. Koleksi lama tetap disimpan. Mobil dan pilihan evolusi dinonaktifkan dalam RPG.
+- Mimi menjadi NPC di air mancur. Blaze bisa menemani pemain dan membuka mahkota dengan Fire Spark. Pilihan pet disertakan dalam cadangan. Tombol kue memberi reaksi tanpa menggunakan persediaan.
+- Uji Node memeriksa penyimpanan dan batas akses. Simulasi kuil selesai sampai menang. Uji Chromium lokal terpisah memeriksa adegan sebelum dan setelah kemenangan, transisi warna, muat ulang, kedua tugas Studio, kunci akses, kustomisasi pet dan hadiah. Uji langsung di MatePad masih menunggu.
+
+## Keputusan desain • RPG dan pet
+
+Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan mobil dalam rencana Bab 2. Lihat rincian serta status di ROADMAP.md. Perubahan dokumen ini belum mengubah permainan.
+
 ## Bab 1 • Satu cerita untuk desa dan Studio • versi uji
 
 - Pilih cerita, main bebas atau Studio & Album saat masuk. Menu Album & teman menggantikan Desa & Album. Kembali dari Studio dan kuil langsung ke dunia 3D.
@@ -20,7 +31,7 @@ Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROAD
 - Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
 
 ## Bab 1 • Kuil Bara dan Blaze • uji
-[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 68b491c. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 8a76d40. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
 
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.
