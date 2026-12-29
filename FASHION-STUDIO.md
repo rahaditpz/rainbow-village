@@ -2,6 +2,14 @@
 
 **Disetujui** — Studio terbuka setelah menolong penjahit di Bab 2. [Koleksi per bab](FASE-1.md#koleksi-busana-per-bab) berlanjut sampai Bab 7. Gaya dan warna yang disimpan harus tampil di dunia 3D. Rincian berikut masih draf desain.
 
+## Butik Mentari • Konsep visual disetujui
+
+- Tata letak tablet mendatar 16:9. Rumah jahit bernuansa kayu hangat, merah muda dan emas dengan bunga matahari dan pemandangan kincir Kebun Mentari.
+- Kiri menampilkan cermin besar berbingkai emas, panggung bundar, tombol putar dan Mimi. Karakter terlihat dari kepala hingga sepatu.
+- Kanan memuat tab bergambar Rambut, Gaun, Sepatu dan Pita. Enam kotak koleksi menampilkan pilihan aktif dengan centang serta koleksi terkunci dengan siluet dan gembok.
+- Di bawah koleksi ada nama busana, pilihan Kain, Tepi dan Motif, delapan cat, Album, Urungkan dan Pakai. Desa dan Buku berada di sudut atas.
+- Ilustrasi konsep menjadi acuan suasana dan tata letak. Pertahankan model Penjaga Cilik dalam game. Bandingkan hasil render di cermin dan desa sebelum menyetujui tampilan 3D.
+
 ## Pengalaman pertama di rumah jahit
 
 Penjahit menunjukkan selendang tanpa sulaman. “Gusty terjebak di atas kincir! Bantu aku bikin benang oranye, yuk.” Pemain mengetuk merah dan kuning. Dua tetes mengalir ke gulungan benang dan sulaman matahari muncul di selendang. Jika campuran belum cocok, waktu tetap tenang dan Mimi menawarkan petunjuk atau Urungkan.
