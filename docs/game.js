@@ -1,3 +1,5 @@
+import {button} from './hud.js'
+import {launchSpeed,footSpeed,fallSpeed,childRange,childFocus,tilt,nextZoom,orbit} from './motion.js'
 import {speak,soundSwitch} from './dialogue.js'
 import {openings,shotAt} from './intro.js'
 import {startGale,step,leap,pull,restart,phases,duration,safe,coverX,closeEnough,waveZ} from './gale.js'
@@ -16,19 +18,6 @@ import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
 import {build,places,ground,island,level,river,shore,obstacles,landmarks} from './land.js?v=sun2'
 const $=id=>document.getElementById(id),{sin,cos,hypot,atan2,abs,min,max,PI}=Math,clamp=(v,a,b)=>min(b,max(a,v))
-const icons={
-palette:'M12 3A9 9 0 1 0 12 21Q15 21 14 18Q13 15 16 15H18C24 15 21 3 12 3ZM7 11v.1M10 7v.1M15 7v.1M18 11v.1',
-map:'M2 5l7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16M15 5v16',
-book:'M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14',
-music:'M9 17V5l11-2v12M9 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M20 15a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
-full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
-run:'M13 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M4 10l4-3 5 2-3 6-3 4H2m8-4 5 2 2 5M13 9l3 4 5-1',
-car:'M3 18v-6l3-7h12l3 7v6zM3 12h18M6 15h2m8 0h2M5 18v2m14-2v2',
-fly:'M12 20Q1 18 2 4q10 1 10 16Q23 18 22 4q-10 1-10 16M7 11l5 9 5-9',
-jump:'M12 20V4m-7 7 7-7 7 7M3 19v2h4m10 0h4v-2',
-camera:'M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'}
-function button(id,label){let el=$(id);el.innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[el.dataset.icon]+'"/></svg>'+label}
-document.querySelectorAll('[data-icon]').forEach(e=>button(e.id,e.textContent))
 let timeout
 function say(msg,ms=3500){clearTimeout(timeout);speak($('bubble'),msg);$('bubble').style.opacity=1;timeout=setTimeout(()=>$('bubble').style.opacity=0,ms)}
 const renderer=new T.WebGLRenderer({antialias:true,canvas:$('world'),powerPreference:'high-performance'})
@@ -222,7 +211,7 @@ $('map').onclick=()=>{
  map.src='./map.png'
  panel.querySelectorAll('.pin').forEach(el=>el.onclick=()=>{goal=+el.dataset.id;panel.close();let p=places[goal];say(rank<p[5]?'Tempat ini terbuka di bab berikutnya.':'Ikuti panah ke '+p[0]+'!')})
 }
-$('view').onclick=()=>{zoom=zoom===1?1.65:zoom===1.65?.74:1;say(zoom===1?'Jarak biasa':zoom>1?'Kamera jauh':'Kamera dekat',1000)}
+$('view').onclick=()=>{zoom=nextZoom(zoom);say(zoom===1?'Jarak biasa':zoom>1?'Kamera jauh':'Kamera dekat',1000)}
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('game').requestFullscreen()}catch{say('Coba putar layar ke samping, ya!')}}
 function flight(){
  if(rank!==2||car)return
@@ -241,7 +230,7 @@ function jump(){
    say('Tunggu cincin hijau, lalu lompat!')
   }
  }
- if(!air||rank>0&&boost===1&&!drop){vy=10;boost=air?2:1;air=true;kind='';play('Jump',true)}
+ if(!air||rank>0&&boost===1&&!drop){vy=launchSpeed;boost=air?2:1;air=true;kind='';play('Jump',true)}
 }
 for(let id of ['run','jump']){
  let e=$(id);e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId)
@@ -258,7 +247,7 @@ function steer(e){
 stick.onpointerdown=e=>{joy=e.pointerId;stick.setPointerCapture(joy);steer(e)};stick.onpointermove=steer
 stick.onlostpointercapture=e=>{if(e.pointerId===joy){joy=null;stickX=stickY=0;$('nub').style.transform=''}}
 $('world').onpointerdown=e=>{drag=e;$('world').setPointerCapture(e.pointerId)}
-$('world').onpointermove=e=>{if(e.pointerId!==drag?.pointerId)return;yaw-=(e.clientX-drag.clientX)*.006;pitch=clamp(pitch+(e.clientY-drag.clientY)*.005,-1.21,1.32);drag=e}
+$('world').onpointermove=e=>{if(e.pointerId!==drag?.pointerId)return;yaw-=(e.clientX-drag.clientX)*.006;pitch=tilt(pitch+(e.clientY-drag.clientY)*.005);drag=e}
 $('world').onlostpointercapture=()=>drag=null
 window.onkeydown=e=>{if(panel.open||sheet.open||loading||opening||chapter===12)return;keys[e.code]=1;if(e.repeat)return
  if(battle){if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyE')castGale();if(e.code==='Escape')galeBook();return}
@@ -281,7 +270,7 @@ function tick(dt){
  yaw+=((keys.ArrowLeft||0)-(keys.ArrowRight||0))*dt*2
  pitch=clamp(pitch+((keys.ArrowDown||0)-(keys.ArrowUp||0))*dt,-1.21,1.32)
  let u=stickX+(keys.KeyD||0)-(keys.KeyA||0),v=stickY+(keys.KeyW||0)-(keys.KeyS||0),mag=hypot(u,v),walking=mag>.09
- let speed=(flying?24:car?fast?26:14:fast?9:4.5)*dt/max(1,mag)
+ let speed=(flying?24:car?fast?26:14:footSpeed(fast))*dt/max(1,mag)
  if(walking){
  let dx=u*cos(yaw)-v*sin(yaw),dz=-v*cos(yaw)-u*sin(yaw),angle=atan2(dx,dz)
  facing+=atan2(sin(angle-facing),cos(angle-facing))*min(1,dt*(car?8:16))
@@ -296,7 +285,7 @@ function tick(dt){
  if(age>1.01)play('Fly')
  if(down&&y<=h+.14){flying=false;air=true;vy=0;controls()}
  }else{
- if(air||y>h+.47){air=true;vy=max(-39,vy-24*dt);y+=vy*dt
+ if(air||y>h+.47){air=true;vy=fallSpeed(vy,dt);y+=vy*dt
  if(y<=h){
  air=drop=false;boost=vy=0;y=h
  if(shore(x,z)>.946||abs(x-river(z))<5.6&&abs(z)>4.7&&z>-87){
@@ -327,18 +316,11 @@ function tick(dt){
  $('needle').style.transform='rotate('+(atan2(a-x,z-b)+yaw-PI/2)+'rad)'
  $('dest').textContent=n+' · '+Math.round(hypot(a-x,b-z))+' m'+(goal===6&&dy>2?' · Naik '+Math.ceil(dy)+' m':'')
  }
- let target=new T.Vector3(x,y+(car?1.05:[1.07,1.41,1.69][rank]),z)
- let range=(car?8:flying?8.2:[4.85,6,7.1][rank])*zoom
+ let target=new T.Vector3(x,y+(car?1.05:[childFocus,1.41,1.69][rank]),z)
+ let range=(car?8:flying?8.2:[childRange,6,7.1][rank])*zoom
  // Pitch changes sight direction independently once the orbit reaches ground.
  orbitRadius.value=range
- let elevation=pitch
- for(let j=0;j<4;j++){
-  const bx=x+sin(yaw)*cos(elevation)*range,bz=z+cos(yaw)*cos(elevation)*range
-  const groundLimit=Math.asin(clamp((floor(bx,bz)+.26-target.y)/range,-1,.975))
-  elevation=max(elevation,groundLimit)
- }
- camera.position.set(x+range*sin(yaw)*cos(elevation),target.y+range*sin(elevation),z+range*cos(yaw)*cos(elevation))
- camera.rotation.set(-pitch,yaw,0,'YXZ')
+ orbit(camera,target,range,yaw,pitch,floor)
  hero.visible=!car;vehicle.visible=car
  sky.position.copy(camera.position)
 }
