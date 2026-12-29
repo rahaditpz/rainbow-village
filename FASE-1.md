@@ -16,27 +16,27 @@ Mimi memberi satu tujuan setiap kali bicara. Buku mengulang tujuan dengan gambar
 4. Seberangi lava dan kumpulkan dua kunci.
 5. Bebaskan Blaze dengan perisai, racikan hijau, tiga bunga dan Ledakan Pelangi. Merah kembali dan Pet Studio terbuka.
 
-Kelima kelompok kegiatan sudah ada. Usulan adegan tambahan setelah kemenangan, termasuk untuk pemain yang sudah tamat Bab 1, adalah pita merah tersangkut di air mancur. Terdengar ringkikan dari Kebun Mentari. Hadiah mahkota tetap opsional.
+Kelima kelompok kegiatan sudah ada. Usulan setelah kemenangan, termasuk untuk pemain yang sudah tamat Bab 1, adalah pita merah tersangkut di air mancur. Di ujungnya ada sulaman bunga matahari. Hadiah mahkota tetap opsional.
 
-> Mimi — “Pita ini punya poni kecil di kebun. Kamu dengar suaranya? Yuk, kita cari dia!”
+> Mimi — “Aku kenal bunga ini! Ini pita dari rumah jahit di Kebun Mentari. Kok bisa terbang sejauh ini?”
 
-## 2 · Poni yang Tak Mau Berlari — Kebun Mentari
+## 2 · Pita yang Terbang — Kebun Mentari
 
-> Mimi — “Dia gemetar. Kita dekati pelan-pelan, yuk.”
+1. Ikuti potongan kain yang tersangkut di pagar sampai ke rumah jahit. Panggil Blaze untuk membuka semak berduri. Di balik jendela, tampak Gusty terombang-ambing dalam pusaran di atas kincir.
+2. Bantu penjahit menyelamatkan kain. Amati pita di pagar, berlindung saat pita terbentang dan berlari saat pita turun. Setelah kain kembali, penjahit membuka Fashion Studio.
+3. Buat selendang pertama. Racik oranye dari merah dan kuning untuk benang sulam ajaib. Warna kain, rambut dan busana bebas. Begitu disimpan, tampilan pilihan anak langsung dipakai di dunia 3D. Sulaman tetap bekerja jika anak berganti pakaian.
+4. Uji selendang di bukit. Saat sulaman menyala, lompat untuk menangkap angin dan menyeberangi celah pendek. Hembusan hanya mengangkat pemain di titik tertentu. Belum ada kemampuan terbang bebas.
+5. Di kincir, baca arah angin dari pita, berlindung di balik bal jerami lalu naik lewat arus angin. Ketika sejajar dengan Gusty, ulurkan selendang supaya ia bisa berpegangan. Jika jatuh, mulai lagi dari pijakan terakhir.
 
-1. Ikuti tapak kaki dari gerbang kebun. Di percabangan, perhatikan jejak yang masih baru dan dengarkan ringkikan. Blaze membuka semak berduri dengan Fire Spark.
-2. Poni bersembunyi saat didekati sambil berlari. Berjalan pelan, tawarkan apel merah dan pasangkan pitanya. Tunggu poni mendekat sendiri.
-3. Racik oranye dari merah dan kuning untuk memulihkan satu helai surainya. Setelah ia percaya, Pony Studio terbuka. Anak boleh memilih warna surai dan pelana sendiri.
-4. Latihan di kebun. Arahkan poni ke bendera, lompati batang kayu dan gunakan pacuan singkat di jalan lurus. Poni mendengar Gusty minta tolong lalu mengajak pemain mengejar.
-5. Di Windrush Canyon, poni berlari otomatis. Pilih cabang terlindung saat bendera tertiup kencang, lompati rintangan dan racik warna gerbang saat waktu berhenti. Pacu poni sampai sejajar dengan Gusty agar pita bisa menariknya keluar dari pusaran. Jika tertinggal, ulang dari bendera terakhir.
+> Mimi — “Lihat, Gusty mengulurkan tangannya! Ayo, lempar ujung selendangmu!”
 
-Oranye kembali ke atap dan kebun. Poni menjadi tunggangan, Gusty masuk Pet Studio. Keduanya bisa ikut bersamaan. Gusty meniup daun dari pita. Seekor kunang-kunang yang redup terbang keluar menuju Hutan Peri.
+Oranye kembali ke atap dan kebun. Gusty bergabung di Pet Studio dan menghadiahkan motif pusaran untuk busana. Saat meniup sisa daun dari selendang, ia membebaskan kunang-kunang redup yang terbang menuju Hutan Peri.
 
 ## 3 · Malam Tanpa Lampu — Hutan Peri
 
 1. Ikuti kunang-kunang ke hutan. Anak-anak peri tersesat karena lampu jalan padam.
 2. Panggil Gusty untuk meniup kabut. Perhatikan urutan lentera yang berkedip di baliknya.
-3. Buka Fashion Studio dan buat mantel bermotif cahaya agar para peri bisa mengikuti pemain. Warna dan potongan bebas.
+3. Buka motif kunang-kunang di Fashion Studio dan buat mantel bercahaya agar para peri bisa mengikuti pemain. Warna dan potongan bebas.
 4. Pandu peri pulang melewati labirin. Ulangi pola lentera dengan bantuan bentuk daun, bunga dan bulan.
 5. Spark ketakutan oleh kilatnya sendiri. Tiru kilatan pendeknya di lentera sampai ia mengenali jalan pulang. Kuning kembali ke lampu desa.
 
@@ -82,7 +82,7 @@ Penglihatan bulan Eclipse menampakkan jalur awan ke Pulau Pelangi. Di ujungnya, 
 
 ## Penutup yang disetujui dan usulan pementasan
 
-Ketujuh sahabat berkumpul di air mancur. Poni mengenakan pita merah yang ditemukan di awal. Pemain mengangkat bendera buatannya, lalu Penjaga Cilik tumbuh menjadi Penjaga Muda. Saat perayaan, Mimi menemukan benda kuno berlambang angin.
+Ketujuh sahabat berkumpul di air mancur. Mimi mengikatkan pita merah dari air mancur pada tiang bendera pemain. Pemain mengangkat bendera buatannya, lalu Penjaga Cilik tumbuh menjadi Penjaga Muda. Saat perayaan, Mimi menemukan benda kuno berlambang angin.
 
 > Mimi — “Eh, aku pernah lihat tanda ini. Kamu ingat di mana?”
 
@@ -90,4 +90,4 @@ Biarkan anak menikmati kemenangan meski tidak ingat lambangnya. Asal-usul angin 
 
 ## Uji cerita sebelum produksi
 
-Perlihatkan gambar atau bacakan satu adegan. Tanyakan siapa yang perlu dibantu, apa yang bisa dicoba dan ke mana harus pergi. Jika anak bingung, perjelas aksi atau suara pada adegan itu. Uji Bab 2 terlebih dahulu, terutama apakah pemain paham bahwa tujuan balapan adalah mendekati Gusty untuk menolongnya.
+Perlihatkan gambar atau bacakan satu adegan. Tanyakan siapa yang perlu dibantu, apa yang bisa dicoba dan ke mana harus pergi. Jika anak bingung, perjelas aksi atau suara pada adegan itu. Uji Bab 2 terlebih dahulu, terutama apakah pemain paham bahwa kapan harus berlindung dan bagaimana selendang membantu Gusty.

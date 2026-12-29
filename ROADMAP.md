@@ -2,9 +2,12 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
-## Draf misi Penjaga Cilik
+## Prioritas hadiah Fase 1
 
-- [ ] Tinjau [35 misi dalam tujuh bab](FASE-1.md), termasuk hubungan pita merah dengan poni, peran pet dan petunjuk spiral. Uji pemahaman cerita Bab 2 sebelum produksi. Rincian masih usulan.
+Fashion Studio diprioritaskan. Pet Studio sudah menampung para sahabat yang bisa dihias. Usulan [alur tujuh bab](FASE-1.md) membuka Fashion Studio di tengah Bab 2, lalu memberi motif baru setelah Gusty selamat dan saat bertemu peri di Bab 3.
+
+- [ ] Tinjau misi selendang, sinkronisasi penampilan di desa 3D serta petunjuk pembukaan Studio di Tas dan Buku. Waktu pembukaan masih usulan.
+- [ ] Uji pemahaman misi Bab 2 sebelum produksi.
 
 ## Tiga fase cerita
 
@@ -17,6 +20,8 @@ Sepanjang fase ini, sisipkan petunjuk kecil tentang angin tanpa membuka asal-usu
 - [ ] Rinci misi tiap bab dan petunjuk yang mengarah ke penemuan Mimi. Dongeng pembuka pertama cukup memperkenalkan awal Fase 1.
 
 ### Fase 2 — Penjaga Muda · Draf untuk dikembangkan
+
+Usulan untuk Fase 2 adalah menjadikan poni salah satu penjaga warna. Pemain membebaskannya dari pusaran seperti para sahabat Fase 1. Setelah selamat, poni menjadi pet yang bisa dipilih dan dihias di Pet Studio. Warna, kemampuan, bab kemunculan, fungsi tunggangan dan balapan masih terbuka.
 
 Pemain menjelajah ke luar desa dan menelusuri masa lalu angin, alasan warna dicuri, jejak Penjaga Pelangi terdahulu dan sumber kekuatan sang tokoh utama. Salah satu kemungkinan adalah angin dahulu seorang penjaga yang kehilangan sesuatu yang berharga. Usulan akhir fase ini adalah penemuan kebenaran dan evolusi menjadi Penjaga Pelangi.
 
@@ -57,8 +62,8 @@ Keputusan ini menggantikan pilihan mode bebas, kendaraan dan akses Studio di ver
 - [x] Tas Ajaib menampilkan Studio yang belum terbuka dalam warna abu-abu dengan petunjuk. Mimi punya tubuh, nama dan dialog, termasuk sesudah kemenangan.
 - [x] Blaze menjadi pendamping setelah menang. Pet Studio mengatur nama, warna, motif, aksesori dan pilihan ikut atau istirahat. Elus, main dan kue mendapat respons singkat. Fire Spark membuka semak berduri dan hadiah mahkota.
 - [ ] Hubungkan kue ke inventaris Bakery. Tambahkan sayap, jejak, bantuan tempur dan pergantian antarpet saat tersedia lebih dari satu boss.
-- [ ] Usulan Bab 2 di Kebun Mentari. Cari jejak pony, gunakan Blaze, beri makan dan pulihkan warna surai. Pony Studio menggantikan Bengkel setelah pony percaya. Ajarkan kendali berkuda, lompat dan dash. Uji Windrush Canyon dengan lari otomatis, jalur bercabang, gerbang campur warna, checkpoint dan pengejaran Gusty. Uji ulang lintasan, pengantaran, peti dan festival setelah bab selesai.
-- [ ] Bab 3 membuka Fashion Studio dan sinkronisasi busana 3D. Bab 4 membuka Magic Lab untuk ramuan. Pet berasal dari boss. Bahan quest dicari di dunia, kreasi biasa tidak menghabiskan persediaan.
+- [ ] Usulan Bab 2 di Kebun Mentari. Bantu penjahit bersama Blaze, buka Fashion Studio, buat selendang dan selamatkan Gusty di kincir.
+- [ ] Bab 3 menambah motif kunang-kunang. Bab 4 membuka Magic Lab untuk ramuan. Pet berasal dari boss. Bahan quest dicari di dunia, kreasi biasa tidak menghabiskan persediaan.
 - [ ] Kemampuan pet berikutnya mencakup angin Gusty, cahaya Spark, akar Thorn, air Aqua, penglihatan bulan Eclipse dan portal Tempest. Buat rahasia di wilayah lama untuk tiap kemampuan.
 - [ ] Variasikan dungeon berikutnya dengan pola dan cahaya, menyelam, cermin, terbang lalu gabungan kemampuan. Gunakan musik khusus per boss setelah persetujuan.
 
@@ -105,7 +110,7 @@ Target desain awal mencakup 7 bab dan 35 misi utama. Nama, lokasi, dan mekanisme
 | Bab | Wilayah | Roh badai | Tantangan dan hadiah |
 | --- | --- | --- | --- |
 | 1 | Desa Pelangi | Blaze · merah | Kuil Bara dan rubah api |
-| 2 | Kebun Mentari | Gusty · oranye | Penyelamatan pony dan balapan melawan Gusty |
+| 2 | Kebun Mentari | Gusty · oranye | Rumah jahit, selendang dan kincir angin |
 | 3 | Hutan Peri | Spark · kuning | Kunang-kunang, labirin, pakaian peri dan anak burung petir |
 | 4 | Pantai Mutiara | Thorn · hijau | Pasang surut, pulau batu, akar dan rusa bunga |
 | 5 | Gua Kristal | Aqua · biru | Ramuan cahaya, cermin, jembatan kristal dan lumba-lumba |
@@ -115,5 +120,5 @@ Target desain awal mencakup 7 bab dan 35 misi utama. Nama, lokasi, dan mekanisme
 - [ ] Evolusi Muda pada akhir Fase 1 setelah tujuh sahabat selamat. Tambahkan sinematik, lompatan ganda, kemampuan meluncur dan tongkat baru.
 - [ ] Usulan evolusi Pelangi pada akhir Fase 2. Buat sinematik sayap terbuka yang berlanjut ke penerbangan bebas.
 - [ ] Lanjutkan pemulihan warna per wilayah, album sinematik, dialog NPC dan petunjuk Mimi bertahap.
-- [ ] Hubungkan busana dan pony hasil kreasi ke model dunia 2A, serta tambahkan misi sampingan, rumah, koleksi pet dan rahasia.
+- [ ] Hubungkan busana hasil kreasi ke model dunia 2A, serta tambahkan misi sampingan, rumah, koleksi pet dan rahasia.
 - [ ] Tinjau kebutuhan penyimpanan lintas perangkat di kemudian hari. Supabase ditunda.
