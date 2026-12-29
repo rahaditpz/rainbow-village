@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Gaun Gusty 3D dan Tonton cerita
+
+- Model hadiah baru memakai rig Cilik dan warna tersimpan. Halaman butik.html?gaun=gusty menampilkan model yang bisa diputar tanpa menyimpan gaya. Layar awal pemain lama menyediakan Tonton cerita. Tautan #pembuka-1 dan #pembuka-2 memakai adegan yang sama dengan Buku.
+- 24 tes Node lulus. Chromium lokal dengan progres tiruan yang sudah menamatkan Bab 2 menguji kedua pembuka, menu, gaun di desa dan tampilan vertikal. Belum diuji di MatePad.
+
 ## Preview • Pembuka bab dan suara ketik
 
 - Awal petualangan menampilkan desa kehilangan warna. Seusai hadiah Blaze, adegan kedua memperlihatkan kebun, Gusty dan pita merah. Adegan memakai mesin 3D dan teks tanpa narasi rekaman. Buku dapat memutarnya kembali tanpa mengubah misi.
@@ -115,7 +120,7 @@ Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan 
 - Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
 
 ## Bab 1 • Kuil Bara dan Blaze • uji
-[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop a37f029. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop eebb5ca. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
 
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.

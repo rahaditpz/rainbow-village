@@ -1,3 +1,4 @@
+import {autumn} from './gusty-dress.js'
 import * as T from './three.js'
 export const hairNames=['Ombak','Cepol','Kepang','Kuncir','Bob','Tinggi']
 export const motifs=['Bunga','Bintang','Mutiara']
@@ -186,13 +187,8 @@ export function wardrobe(root){
  const gusty=new T.Group(),scarf=new T.Group()
  scarf.name='Selendang'
  torso.add(gusty,scarf)
- tier(.19,.528,.072,-.385,'cloth',gusty,.03)
- tier(.506,.535,-.35,-.388,'edge',gusty,.03)
- tier(.19,.48,.068,-.267,'edge',gusty,.078)
- tier(.19,.476,.076,-.247,'cloth',gusty,.078)
- tier(.192,.248,.093,.015,'edge',gusty)
+ autumn(gusty,mat,bind)
  for(const side of [-1,1]){
-  oval(gusty,'edge',side*.101,.055,.197,.125,.068,.045,side*.29)
   oval(scarf,'silk',side*.094,.29,.145,.13,.045,.065,side*.32)
  }
  oval(scarf,'silk',0,.32,0,.228,.063,.192)
@@ -202,16 +198,27 @@ export function wardrobe(root){
   const tail=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([
    [-.15,.26,.17],[-.245,.197,.217],[-.276-j*.07,.115,.23-j*.05],[-.302-j*.128,-.08+j*.1,.317-j*.12]
   ].map(a=>new T.Vector3(...a))),24,.042,10,false),mat('silk'))
-  scarf.add(tail)
+  scarf.add(tail);tail.name="Short"
  }
- const gem=new T.Mesh(starGeo,mat('pattern'));gem.scale.setScalar(.07);gem.position.set(0,.055,.256);gusty.add(gem)
+ const ribbons=new T.Group()
+ scarf.add(ribbons)
+ for(const s of [-1,1]){
+  const g=new T.PlaneGeometry(1,1,30,4),p=g.attributes.position
+  for(let i=0;i<p.count;i++){
+   const t=p.getX(i)+.5,h=p.getY(i)
+   p.setXYZ(i,-.156-.62*t+.048*Math.abs(h)*t,
+    .29+.076*sin(6*t)+(.087+s*.082)*t+.092*h,
+    .18-.18*t+.03*sin(9*t)+.028*h*h)
+  }
+  g.computeVertexNormals();ribbons.add(new T.Mesh(g,mat('silk')))
+ }
  const patterns=[0,1,2].map(d=>[...motifs,'Pusaran'].map((_,index)=>{
   const group=new T.Group()
   torso.add(group)
   for(let i=0;i<16;i++){
    const a=i*PI/8,spot=new T.Group()
-   const r=d===2?.443:d?.412:.362
-   spot.position.set(r*sin(a),d===2?-.16:d?-.143:-.18,(d?.8:.79)*r*cos(a))
+   const r=d===2?.485:d?.412:.362
+   spot.position.set(r*sin(a),d===2?-.21:d?-.143:-.18,(d===2?.86:d?.8:.79)*r*cos(a))
    spot.rotation.order='YXZ';spot.rotation.y=a;spot.rotation.x=-.57
    group.add(spot)
    if(index===0)flower(spot,.035,'pattern')
@@ -234,6 +241,8 @@ export function wardrobe(root){
   skirt.visible=v.dress===1
   gusty.visible=v.dress===2
   scarf.visible=!!v.scarf
+  ribbons.visible=v.dress===2
+  for(const tail of scarf.children)if(tail.name==='Short')tail.visible=!ribbons.visible
   const bag=get('Daisy_bag');if(bag)bag.visible=!v.dress
   for(const fn of jobs)fn(v)
  }

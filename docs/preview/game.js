@@ -4,7 +4,7 @@ import {startGale,step,leap,pull,restart,phases,duration,safe,coverX,closeEnough
 import {millArena} from './gale-scene.js'
 import {hunt,calm,threadOK,threadStep,canDress} from './thread.js?v=gale1'
 import {garden} from './mentari.js?v=sun2'
-import {wardrobe,clean} from './wardrobe.js?v=sun2'
+import {wardrobe,clean} from './wardrobe.js?v=autumn1'
 import {companion,petStudio} from './pets.js?v=wind1'
 import {studios,unlocked,petState} from './rpg.js?v=wind1'
 import {dawn} from './dawn.js?v=prolog1'
@@ -207,15 +207,7 @@ function show(html,atlas=false){clear();panel.className=atlas?'atlas':'';$('cont
 $('close').onclick=()=>panel.close()
 $('avatar').onclick=()=>show('<h2>Penjaga Cilik</h2><p>Bantu Mimi memulihkan desa. Wujud Muda dan Pelangi hadir di bab berikutnya.</p>')
 $('book').onclick=()=>{show('<h2>Buku Petualangan</h2><div class="guide"><p><b>Bab 1 · Urutan cerita</b><br>'+trail.map(([,title],i)=>(i+1)+'. '+title).join(' → ')+'</p><p><b>Langkahmu</b> '+activeTask()[1]+'</p>'+(chapter===13?'<p><b>Bab 2 · Pita yang Terbang</b><br>Ikuti pita ke barat. Bantu Lili, lalu campur merah dan kuning. Di butik pilih Pakai. Saat cincin hijau, lompat! Di kincir, berlindung di kotak hijau, lompati angin, lalu racik oranye dan tarik Gusty.</p>':'')+'<p><b>Cara lanjut</b> Ketuk tombol di bawah Tas Ajaib. Ikuti panah emas, lalu ketuk nama misi saat sudah dekat. Buka nama misi untuk membaca petunjuk Mimi. Setelah memasuki kuil, buka Buku di sana untuk belajar bertarung.</p><p><b>Tas Ajaib</b> Kumpulkan daun, bunga dan embun. Lalu buka Color Lab. Buat merah muda untuk membuka Sweet Bakery. Setelah menyelamatkan Blaze, buka Pet Studio. Pilih Temani aku dan cari semak ungu dekat air mancur. Ketuk Fire Spark!</p><p><b>7 kristal jelajah (boleh dilewati)</b> Buka Peta dan ketuk nama tempat. Ikuti panah kecil. Dekati kristal emas yang melayang.</p><p><b>Bergerak</b> Geser bulatan kiri. Sambil berlari, ketuk Lompat. Sentuh Lari untuk ganti ke Jalan. Di komputer pakai WASD dan spasi.</p><p><b>Melihat</b> Seret layar ke samping atau atas dan bawah. Ketuk kamera untuk mengubah jarak.</p><p>Progres disimpan otomatis di browser ini. Buat cadangan sebelum menghapus data browser atau pindah tablet.</p></div><div class="saves"><button id="backup">Unduh cadangan</button><label>Pulihkan cadangan<input id="restore" type="file" accept=".json,application/json"></label></div><p id="saveNote" role="status"></p><button id="reset">Kembali ke desa bila tersangkut</button>')
- const movies=document.createElement('div')
- movies.className='chapter'
- openings.forEach(({title},id)=>{
-  if(id&&chapter!==13)return
-  const button=document.createElement('button')
-  button.textContent='▶ Pembuka Bab '+(id+1);button.title=title
-  button.onclick=()=>beginOpening(id)
-  movies.append(button)
- })
+ const movies=openingButtons()
  const sound=document.createElement('button')
  soundSwitch(sound);movies.append(sound)
  $('content').querySelector('.guide').before(movies)
@@ -451,7 +443,7 @@ function openBoutique(focus=mentari===9?'scarf':''){
  $('workText').textContent='Menyiapkan cermin…'
  requestedMode=4
  workTimeout=setTimeout(()=>{ $('workText').textContent='Cermin belum siap.';$('workRetry').hidden=false },15000)
- if(!boutique.hasAttribute('src'))boutique.src='./butik.html?v=sun2&rpg=1'
+ if(!boutique.hasAttribute('src'))boutique.src='./butik.html?v=autumn1&rpg=1'
  else window.mirrorReady()
 }
 window.mirrorReady=()=>{
@@ -949,11 +941,35 @@ async function startWorld(){
 window.addEventListener('pagehide',rememberTrip)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberTrip()})
 setInterval(rememberTrip,4000)
+function openingButtons(){
+ const movies=document.createElement('div')
+ movies.className='chapter'
+ openings.forEach(({title},id)=>{
+  if(id&&chapter!==13)return
+  const button=document.createElement('button')
+  button.textContent='▶ Pembuka Bab '+(id+1);button.title=title
+  button.onclick=()=>beginOpening(id)
+  movies.append(button)
+ })
+ return movies
+}
 function welcome(){
  const complete=chapter===13
  const title=complete?activeTask()[0]:chapter?steps[chapter][0]:'Pagi yang Kehilangan Warna'
  const hint=complete?activeTask()[1]:chapter?steps[chapter][1]:'Angin misterius mengambil warna desa. Mimi menunggumu di dekat air mancur!'
  show('<div class="welcome"><img src="'+names[rank]+'.png" alt=""><div><small>'+(complete?'BAB 2 · PITA YANG TERBANG':'BAB 1 · DESA PELANGI')+'</small><h2>'+title+'</h2><p>'+hint+'</p></div></div><div class="chapter"><button class="primary" id="begin">'+(chapter?'Lanjutkan petualangan':'Mulai petualangan')+'</button><button id="learn">Buku Panduan</button><button id="settings">Pengaturan</button></div>')
+ if(chapter){
+  const watch=document.createElement('button')
+  watch.textContent='▶ Tonton cerita';watch.id='watch'
+  watch.onclick=()=>{
+   show('<h2>Tonton cerita</h2><p>Pilih pembuka yang ingin kamu tonton lagi.</p><button id="backMovies">Kembali</button>')
+   const list=openingButtons()
+   for(const [i,b] of [...list.children].entries())b.textContent='▶ '+openings[i].title
+   $('backMovies').before(list)
+   $('backMovies').onclick=welcome
+  }
+  $('begin').after(watch)
+ }
  $('begin').onclick=()=>{
   panel.close();goal=-1
   if(!chapter){home();progressTo(1)}
@@ -976,6 +992,10 @@ async function launch(){
   $('loading').style.display='none'
  }
  if(!model||chapter===12||intent==='#lanjut'&&chapter>0)return
+ if(intent==='#pembuka-1'||intent==='#pembuka-2'&&chapter===13){
+  beginOpening(intent==='#pembuka-1'?0:1)
+  return
+ }
  if(intent==='#misi'){
   goal=-1
   if(!chapter){home();progressTo(1)}
