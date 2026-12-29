@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 3 • Model Spark disetujui
+
+- Pengguna menyetujui model 3D Spark. Dua ilustrasi busana diajukan di chat. Integrasi Spark ke misi dan Pet Studio masih tertunda.
+- Hanya dokumentasi yang berubah. Pemeriksaan menggunakan git diff --check.
+
 ## Preview • Spark
 
 - Pengguna menyetujui ilustrasi revisi. Model 3D tersedia di halaman spark.html terpisah dengan dua ekspresi, animasi dan kontrol sentuh. Halaman tidak mengakses simpanan.
