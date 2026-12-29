@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Cerita • Persetujuan Fase 1
+
+- Catat akhir Fase 1 setelah tujuh sahabat selamat dan penemuan Mimi. Rencana evolusi setelah tiga dan enam kemenangan digantikan oleh alur per fase. Fase 2 dan 3 masih draf.
+- Hanya dokumentasi yang berubah. Periksa konsistensi roadmap dan format perubahan dengan `git diff --check`. Gameplay dan progres pemain tetap sama.
+
 ## Perencanaan • Dongeng pembuka
 
 - Catat arah cerita angin misterius dan usulan enam adegan di [roadmap](ROADMAP.md). Naskah, visual, VO dan waktu produksi belum final. Perubahan hanya pada dokumentasi, tanpa video atau perubahan gameplay.
