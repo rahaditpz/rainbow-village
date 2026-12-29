@@ -2,6 +2,10 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Desain • Koleksi busana Bab 2–7
+
+- Catat persetujuan Fashion Studio di Bab 2, enam tema hadiah dan kesesuaian penampilan di dunia 3D. Periksa urutan bab serta format dokumen. Implementasi dan pengujian dalam game masih menunggu.
+
 ## Cerita • Prioritas Fashion Studio
 
 - Revisi draf Bab 1–3 dan perayaan akhir. Usulkan Fashion Studio di Bab 2 dan simpan poni sebagai calon penjaga warna yang menjadi pet di Fase 2.

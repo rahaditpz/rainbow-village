@@ -2,11 +2,10 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
-## Prioritas hadiah Fase 1
+## Hadiah Fashion Studio • Arah disetujui
 
-Fashion Studio diprioritaskan. Pet Studio sudah menampung para sahabat yang bisa dihias. Usulan [alur tujuh bab](FASE-1.md) membuka Fashion Studio di tengah Bab 2, lalu memberi motif baru setelah Gusty selamat dan saat bertemu peri di Bab 3.
-
-- [ ] Tinjau misi selendang, sinkronisasi penampilan di desa 3D serta petunjuk pembukaan Studio di Tas dan Buku. Waktu pembukaan masih usulan.
+- [ ] Buka Fashion Studio setelah menolong penjahit di Bab 2. Sesuaikan petunjuk di Tas dan Buku. Tambahkan [koleksi busana per bab](FASE-1.md#koleksi-busana-per-bab) hingga Bab 7.
+- [ ] Uji penampilan setelah menyimpan, kembali ke dunia 3D dan membuka ulang permainan. Cocokkan rambut, warna, pakaian, sepatu dan aksesori dengan pilihan di Studio.
 - [ ] Uji pemahaman misi Bab 2 sebelum produksi.
 
 ## Tiga fase cerita
