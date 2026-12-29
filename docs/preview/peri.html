@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Busana Hutan Peri · Rainbow Village</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#161330;color:#ffefd2;font:700 clamp(14px,2.1vmin,21px) system-ui;text-align:center}
+main{display:flex;flex-direction:column;align-items:center;height:100dvh;background:radial-gradient(ellipse at 50% 53%,#5672a2,#323461 45%,#151333 85%);padding:3vh 0;gap:1.6vh}
+h1{font-size:1.52em;margin:0;letter-spacing:-.04em}
+nav{display:flex;gap:.3em;padding:.24em;border:1px solid #c7d2ff61;background:#171132aa;border-radius:3em}
+button{font:inherit;background:transparent;color:#f2eaff;border:0;border-radius:3em;padding:.68em .9em;cursor:pointer}
+button[aria-pressed=true]{color:#50243c;background:linear-gradient(#fff4c2,#ffc558)}
+section{width:100%;flex:1;min-height:0;position:relative}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+section button{position:absolute;top:46%;left:max(3vw,calc(50% - 42vh));font-size:1.5em;border:1px solid #ffffff59;background:#20194880;padding:.2em .45em}
+#hair{top:1%;left:auto;right:3%;font-size:.84em;padding:.5em .8em}
+#right{left:auto;right:max(3vw,calc(50% - 42vh))}
+footer{display:flex;gap:.7em;align-items:center}
+label{display:grid;place-items:center;font-size:.85em;gap:.3em}
+input{height:2.6em;width:3.6em;padding:0;border:2px solid #fff;border-radius:.9em;background:transparent;overflow:hidden;cursor:pointer}
+input::-webkit-color-swatch-wrapper{padding:0}input::-webkit-color-swatch{border:none}
+footer button{font-size:.92em;background:#ffffff18}
+#hint{font-size:.86em;color:#f4e8ff;margin:0;font-weight:500}
+@media(max-height:510px){main{padding:1vh 0;gap:1vh}h1,#hint{display:none}nav button{padding:.41em 1em}label{display:flex}input{height:2em;width:2.7em}}
+</style>
+<main>
+<h1>Busana Hutan Peri</h1>
+<nav><button aria-pressed="true">Mantel Kunang-Kunang</button><button aria-pressed="false">Gaun Peri</button></nav>
+<section><canvas aria-label="Geser untuk memutar karakter"></canvas><button id="left" aria-label="Putar kiri">↶</button><button id="right" aria-label="Putar kanan">↷</button><button id="hair">Pakai cepol</button></section>
+<p id="hint">Menyiapkan busana…</p>
+<footer><label>Kain<input type="color"></label><label>Tepi<input type="color"></label><label>Lapisan<input type="color"></label><label>Cahaya<input type="color"></label><button id="reset">Awal</button></footer>
+</main>
+<script type="module">
+import * as T from './three.js'
+import {GLTFLoader} from './GLTFLoader.js'
+import {wardrobe,base} from './wardrobe.js'
+import {fairyFashion,palettes} from './fairy-fashion.js'
+const canvas=document.querySelector('canvas'),hint=document.getElementById('hint')
+const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+const camera=new T.OrthographicCamera(),scene=new T.Scene()
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.max(1.1,1.01*h/w)
+ renderer.setPixelRatio(Math.min(2,devicePixelRatio,1800/Math.max(w,h)));renderer.setSize(w,h,false)
+ Object.assign(camera,{left:-r*w/h,right:r*w/h,top:r,bottom:-r,near:.01,far:30})
+ camera.position.set(0,.958,6);camera.updateProjectionMatrix()
+}
+resize();window.onresize=resize
+scene.add(new T.HemisphereLight(0xfff4ff,0xffdaef,1.72))
+for(const [x,y,z,p] of [[-4,6,5,2.02],[2,3,-3,2.6],[3,1,2,.57]]){
+ const light=new T.DirectionalLight(0xffeed9,p);light.position.set(x,y,z);scene.add(light)
+}
+const dust=[]
+for(let i=0;i<170;i++)dust.push(4*Math.sin(i*17),1+1.5*Math.sin(i*3),-2)
+const geo=new T.BufferGeometry()
+geo.setAttribute('position',new T.Float32BufferAttribute(dust,3))
+scene.add(new T.Points(geo,new T.PointsMaterial({size:.007,color:0xffebac})))
+const {scene:hero,animations}=await new GLTFLoader().loadAsync('./Cilik-motion.glb')
+scene.add(hero)
+const get=n=>hero.getObjectByName(n)
+get('Mimi').visible=get('Kuas_Pelangi').visible=false
+const style=wardrobe(hero)
+const outfits=[false,true].map(fairyFashion)
+for(const f of outfits)get('Torso').add(f.root)
+const mixer=new T.AnimationMixer(hero)
+mixer.clipAction(animations.find(c=>c.name==='Idle')).play()
+const buttons=document.querySelectorAll('nav button'),inputs=document.querySelectorAll('input')
+const colors=palettes.map(row=>row.slice())
+let hair=0,index=0,angle=0,drag
+function select(i){
+ index=i
+ buttons.forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ outfits.forEach((o,j)=>o.root.visible=i===j)
+ inputs.forEach((el,j)=>{el.value=colors[i][j];outfits[i].dye(j,el.value)})
+ style({...base,hair,dress:3,scarf:0,cloth:colors[i][i?1:2],edge:colors[i][i?0:1]})
+ hint.textContent='Geser untuk memutar · Ketuk warna untuk mencoba'
+}
+buttons.forEach((el,i)=>el.onclick=()=>select(i))
+inputs.forEach((el,j)=>el.oninput=()=>{colors[index][j]=el.value;select(index)})
+document.getElementById('hair').onclick=e=>{
+ hair=1-hair
+ e.currentTarget.textContent=hair?'Pakai ombak':'Pakai cepol'
+ select(index)
+}
+document.getElementById('reset').onclick=()=>{colors[index]=palettes[index].slice();angle=0;select(index)}
+document.getElementById('left').onclick=()=>angle-=Math.PI/4
+document.getElementById('right').onclick=()=>angle+=Math.PI/4
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,a:angle,id:e.pointerId}}
+canvas.onpointermove=e=>{if(drag?.id===e.pointerId)angle=drag.a+(e.clientX-drag.x)*6/Math.min(canvas.clientWidth,canvas.clientHeight)}
+canvas.onlostpointercapture=()=>drag=null
+select(0)
+const clock=new T.Clock(),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+renderer.setAnimationLoop(ms=>{
+ const t=reduced.matches?0:ms*.001
+ mixer.update(reduced.matches?0:Math.min(.06,clock.getDelta()))
+ hero.rotation.y=angle
+ outfits[index].update(t)
+ renderer.render(scene,camera)
+})
+</script></html>
