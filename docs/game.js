@@ -1,13 +1,13 @@
 import {companion,petStudio} from './pets.js'
 import {studios,unlocked,petState} from './rpg.js'
-import {dawn} from './dawn.js'
+import {dawn} from './dawn.js?v=red1'
 import {missionArt} from "./garden.js?v=rpg1"
 import {worldKey,validTrip,backupButtons} from './save.js?v=rpg1'
-import {steps,trail} from './chapter.js?v=rpg1'
+import {steps,trail} from './chapter.js?v=red1'
 import {piece,fox} from './blaze.js'
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {build,places,ground,island,level,river,shore,obstacles,landmarks} from './land.js'
+import {build,places,ground,island,level,river,shore,obstacles,landmarks} from './land.js?v=red1'
 const $=id=>document.getElementById(id),{sin,cos,hypot,atan2,abs,min,max,PI}=Math,clamp=(v,a,b)=>min(b,max(a,v))
 const icons={
 palette:'M12 3A9 9 0 1 0 12 21Q15 21 14 18Q13 15 16 15H18C24 15 21 3 12 3ZM7 11v.1M10 7v.1M15 7v.1M18 11v.1',
@@ -69,12 +69,12 @@ $('studio').onclick=()=>{
  if(loading)return
  const tiles=studios.map(([icon,name],i)=>`<button class="${unlocked(chapter,i)?'':'locked'}" data-slot="${i}"><span>${icon}</span>${unlocked(chapter,i)?'':'🔒 '}${name}</button>`).join('')
  const herbs=['Daun','Bunga','Embun'].filter((_,i)=>chapter>2+i)
- show(`<h2>Tas Ajaib</h2><div class="studios">${tiles}</div><p id="bagTip">${chapter>=5?'✓ Obat Mimi':herbs.length?'🌿 '+herbs.join(' · ')+' ('+herbs.length+'/3)':'Ketuk gembok untuk bertanya kepada Mimi.'}${chapter>=8?'　🪄 Tongkat':''}${chapter>=10?'　🗝 '+(chapter>=11?2:1)+'/2':''}${chapter===13?'　🔴 Merah':''}</p><div class="chapter"><button id="ask">Tanya Mimi</button><button id="manual">Buku</button></div>`)
+ show(`<h2>Tas Ajaib</h2><div class="studios">${tiles}</div><p id="bagTip">${chapter>=5?'✓ Obat Mimi':herbs.length?'🌿 '+herbs.join(' · ')+' ('+herbs.length+'/3)':'Ketuk gembok untuk bertanya kepada Mimi.'}${chapter>=8?'　🪄 Tongkat':''}${chapter>=10?'　🗝 '+(chapter>=11?2:1)+'/2':''}${chapter===13?'　🔴 Merah · 1 dari 7 warna':''}</p><div class="chapter"><button id="ask">Tanya Mimi</button><button id="manual">Buku</button></div>`)
  for(const tile of panel.querySelectorAll('[data-slot]'))tile.onclick=()=>{
   const i=Number(tile.dataset.slot)
   if(!unlocked(chapter,i)){$('bagTip').textContent='Mimi • '+studios[i][3];return}
   if(i===2)return salon()
-  if(rememberTrip())location.href='./studio.html?v=rpg1&mode='+i+(chapter===i+5?'&bab=1':'')
+  if(rememberTrip())location.href='./studio.html?v=red1&mode='+i+(chapter===i+5?'&bab=1':'')
  }
  $('ask').onclick=questMenu
  $('manual').onclick=()=>$('book').click()
@@ -332,7 +332,7 @@ function questMenu(){
  let choices=''
  if(!chapter)choices='<button data-continue>Mulai cerita</button>'
  else if(!near)choices='<button id="track">Ikuti petunjuk</button>'
- else if(chapter===5||chapter===6)choices='<a href="./studio.html?v=rpg1&mode='+(chapter-5)+'&bab=1">'+(chapter===5?'Color Lab':'Sweet Bakery')+'</a>'
+ else if(chapter===5||chapter===6)choices='<a href="./studio.html?v=red1&mode='+(chapter-5)+'&bab=1">'+(chapter===5?'Color Lab':'Sweet Bakery')+'</a>'
  else if(chapter>=8&&chapter<=11)choices='<a href="./temple.html?v=bara3">Masuk Kuil Bara</a>'
  else if(chapter===7)choices=['Merah','Kuning','Biru'].map((n,i)=>'<button data-color="'+i+'">'+n+'</button>').join('')
  else if(chapter<5)choices='<button data-continue>'+(chapter===1?'Aku bantu!':'Ambil')+'</button>'
@@ -408,13 +408,13 @@ function chapterFrame(dt){
  }else{
   camera.position.set(19*sin((t-6)*.46),10+4*sin((t-6)*.4),19*cos((t-6)*.46))
   camera.lookAt(0,4,0)
-  if(t-dt<6)say('Warna desa kembali!',3800)
+  if(t-dt<6)say('Warna merah kembali!',3800)
  }
  if(t>12){
   $('game').classList.remove('movie');clear();home();chapter=13;rememberTrip()
-  if(replaying){replaying=false;say('Desa kembali berwarna!');return}
+  if(replaying){replaying=false;say('Merah kembali ke desa!');return}
   say('Pet Studio terbuka!',5000)
-  show('<h2>🐾 Pet Studio terbuka!</h2><p>Blaze • Terima kasih sudah menolongku! Boleh aku menemanimu?</p><p>Mimi • Coba Fire Spark di semak ungu dekat air mancur!</p><div class="chapter"><button id="dressFox" class="primary">Hias Blaze</button><button id="walkFox">Ke desa</button></div>')
+  show('<h2>🐾 Pet Studio terbuka!</h2><p>🔴 Merah kembali! 1 dari 7 warna.</p><p>Blaze • Terima kasih sudah menolongku! Boleh aku menemanimu?</p><p>Mimi • Coba Fire Spark di semak ungu dekat air mancur!</p><div class="chapter"><button id="dressFox" class="primary">Hias Blaze</button><button id="walkFox">Ke desa</button></div>')
   $('dressFox').onclick=salon;$('walkFox').onclick=()=>panel.close()
  }
 }
@@ -444,8 +444,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberTri
 setInterval(rememberTrip,4000)
 function welcome(){
  const complete=chapter===13
- const title=complete?'Desa kembali berwarna!':chapter?steps[chapter][0]:'Pagi yang Kehilangan Warna'
- const hint=complete?'Temui Mimi di air mancur. Ada harta tersembunyi untuk '+pet.name+'!':chapter?steps[chapter][1]:'Angin misterius mengambil warna desa. Mimi menunggumu di dekat air mancur!'
+ const title=complete?'Merah kembali ke desa!':chapter?steps[chapter][0]:'Pagi yang Kehilangan Warna'
+ const hint=complete?'Enam warna masih hilang. Temui Mimi di air mancur! Ada harta tersembunyi untuk '+pet.name+'!':chapter?steps[chapter][1]:'Angin misterius mengambil warna desa. Mimi menunggumu di dekat air mancur!'
  show('<div class="welcome"><img src="'+names[rank]+'.png" alt=""><div><small>BAB 1 · DESA PELANGI</small><h2>'+title+'</h2><p>'+(complete&&pet.treasure?'Ayo jalan-jalan bersama temanmu!':hint)+'</p></div></div><div class="chapter"><button class="primary" id="begin">'+(chapter?'Lanjutkan petualangan':'Mulai petualangan')+'</button><button id="learn">Buku Panduan</button><button id="settings">Pengaturan</button></div>')
  $('begin').onclick=()=>{
   panel.close();goal=-1

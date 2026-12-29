@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 1 • Merah kembali bersama Blaze
+
+- Hanya warna merah latar yang pulih. Gelombang dari air mancur mengembalikan warna bunga, atap dan garis merah pelangi. Karakter serta petunjuk interaktif tetap berwarna.
+- Kemenangan yang sudah tersimpan langsung menggunakan aturan ini. Format simpan tidak berubah. Tas Ajaib menampilkan satu dari tujuh warna.
+- Uji Chromium lokal memeriksa adegan awal, akhir, muat ulang dan Putar kenangan. Tahap visual berikutnya disimulasikan tanpa membuka bab baru. Sembilan tes Node lolos. Belum diuji di MatePad.
+
 ## Bab 1 RPG • Warna kembali dan Pet Studio
 
 - Pemandangan pucat sejak awal. Karakter, tujuan dan kontrol tetap berwarna. Setelah Kuil Bara, gelombang dari air mancur memulihkan warna. Progres lama yang sudah menang tetap menang. Gunakan Sahabat baru lalu Putar kenangan untuk melihatnya lagi.

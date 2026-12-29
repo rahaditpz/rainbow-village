@@ -12,8 +12,8 @@ export const steps=[
  ['Kunci matahari','Dekati obor sesuai urutan. Ingat warna di air mancur!'],
  ['Kunci bulan','Lompati batu-batu di atas lava. Usir slime di seberang dengan sihir.'],
  ['Badai merah','Kalahkan Blaze dan bebaskan warna merah!'],
- ['Warna kembali','Ikuti kristal merah pulang.'],
- ['Sahabat baru','Desa sudah cerah! Hias Blaze di Pet Studio. Cari semak ungu di dekat air mancur.']
+ ['Merah kembali','Ikuti kristal merah pulang.'],
+ ['Sahabat baru','Merah sudah kembali! Masih ada enam warna lagi. Hias Blaze di Pet Studio. Cari semak ungu di dekat air mancur.']
 ]
 export function advance(key,from){
  const t=JSON.parse(localStorage.getItem(key))

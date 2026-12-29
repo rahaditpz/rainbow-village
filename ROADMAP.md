@@ -6,7 +6,9 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 
 Keputusan ini menggantikan pilihan mode bebas, kendaraan dan akses Studio di versi 2A. Versi utama tetap tersedia selama uji. Progres RPG mengikuti cerita. Pemain tetap boleh menjelajah dan berkreasi setelah fitur terbuka.
 
-- [x] Bab 1 dimulai dengan desa tanpa warna. Mimi memberi panduan, lalu pemain mencari tiga bahan, membuka Color Lab, membuat kue di Sweet Bakery dan menyelesaikan teka-teki air mancur. Kalahkan Blaze di Kuil Bara untuk memulihkan warna.
+- [x] Bab 1 dimulai dengan desa tanpa warna. Mimi memberi panduan, lalu pemain mencari tiga bahan, membuka Color Lab, membuat kue di Sweet Bakery dan menyelesaikan teka-teki air mancur. Kalahkan Blaze di Kuil Bara untuk memulihkan merah saja.
+- [x] Pemulihan bertahap diterapkan pada latar, dengan efek gelombang dan indikator warna di Tas Ajaib. Progres Bab 1 lama tetap berlaku.
+- [ ] Hubungkan kemenangan berikutnya ke tahap warna kumulatif. Gusty memulihkan oranye, Spark kuning, Thorn hijau, Aqua biru, Eclipse nila dan Tempest seluruh warna. Tahap 2–7 baru disimulasikan secara visual.
 - [x] Tas Ajaib menampilkan Studio yang belum terbuka dalam warna abu-abu dengan petunjuk. Mimi punya tubuh, nama dan dialog, termasuk sesudah kemenangan.
 - [x] Blaze menjadi pendamping setelah menang. Pet Studio mengatur nama, warna, motif, aksesori dan pilihan ikut atau istirahat. Elus, main dan kue mendapat respons singkat. Fire Spark membuka semak berduri dan hadiah mahkota.
 - [ ] Hubungkan kue ke inventaris Bakery. Tambahkan sayap, jejak, bantuan tempur dan pergantian antarpet saat tersedia lebih dari satu boss.
