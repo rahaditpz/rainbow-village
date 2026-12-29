@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Cerita • Prioritas Fashion Studio
+
+- Revisi draf Bab 1–3 dan perayaan akhir. Usulkan Fashion Studio di Bab 2 dan simpan poni sebagai calon penjaga warna yang menjadi pet di Fase 2.
+- Pemeriksaan dokumen mencakup 35 kelompok misi dan kesinambungan cerita tanpa poni di Fase 1. Belum ada perubahan game, label Studio atau pengujian pemain.
+
 ## Cerita • Draf alur tujuh bab
 
 - Susun [draf Fase 1](FASE-1.md) berdasarkan misi Bab 1 dan kemampuan pet yang direncanakan. Periksa jumlah kelompok misi dan tautan dokumen. Belum ada perubahan game atau uji pemain.
