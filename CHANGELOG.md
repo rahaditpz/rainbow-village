@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 1 • Satu cerita untuk desa dan Studio • versi uji
+
+- Pilih cerita, main bebas atau Studio & Album saat masuk. Menu Album & teman menggantikan Desa & Album. Kembali dari Studio dan kuil langsung ke dunia 3D.
+- Buku membuka panduan sesuai Studio. Tanya Mimi, Cerita dan Aku membaca tahap, urutan dan potret dari petualangan 3D. Tugas klasik dinonaktifkan tanpa menghapus koleksi. Progres 42 tugas tidak dihitung sebagai misi Blaze.
+- Chromium lokal menguji lima panduan Studio dengan data klasik aktif, Magic Lab ke Bab 1, potret dan kembali dari album. Uji Node untuk penyimpanan dan Blaze lolos. Uji tablet masih menunggu.
+
 ## Bab 1 • Musik Blaze • versi uji
 
 - Musik kuil tetap berjalan hingga kunci kedua. Tema kiriman pemain mulai saat Blaze muncul, berulang selama pertarungan dan mulai dari awal ketika mencoba lagi. Tombol musik di kuil mengikuti pengaturan desa.

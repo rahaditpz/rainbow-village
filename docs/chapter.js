@@ -48,3 +48,5 @@ export function potion(drops){
  const [a,b]=drops
  return a===b?a:2+a+b
 }
+
+export const trail=[[1,'Temui Mimi'],[2,'Cari tiga bahan'],[5,'Racik merah muda'],[6,'Hias kue stroberi'],[7,'Air mancur'],[8,'Kuil Bara'],[11,'Hadapi Blaze'],[12,'Merah kembali']]

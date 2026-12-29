@@ -4,6 +4,8 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 
 ## Bab 1 • Pagi yang Kehilangan Warna • versi uji
 
+- [x] Layar masuk, Buku Studio dan Buku Petualangan mengacu pada satu Bab 1. Album dan koleksi tetap tersedia.
+- [ ] Uji kemudahan memilih cerita atau bermain bebas di tablet bersama pemain baru.
 - [x] Mimi, tiga bahan obat, merah muda di Color Lab, kue stroberi di Sweet Bakery dan teka-teki air mancur.
 - [x] Gerbang Kuil Bara, obor berurutan, lintasan lava dengan batu bergerak, dua slime dan dua kunci dengan checkpoint.
 - [x] Blaze berekor tiga, sihir cepat atau kuat, perisai, lompatan, racikan hijau saat waktu berhenti, tiga bunga dan Ledakan Pelangi.
@@ -25,7 +27,7 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 - [x] Peta dengan petunjuk arah, Buku Petualangan, bantuan kembali ke desa, dan musik per wilayah.
 - [x] Menu Studio dengan Color Lab, Sweet Bakery, Magic Lab, Fashion Studio, Bengkel Pelangi, serta Desa & Album. Perpindahan lewat halaman di tab yang sama.
 - [x] Autosave petualangan dan penyimpanan Studio di browser. Unduh dan pulihkan cadangan JSON melalui Buku.
-- [x] Kode cerita dan aktivitas versi klasik dipertahankan di dalam Studio. Bab pertama tersedia di versi uji.
+- [x] Aktivitas Studio dan data cerita klasik dipertahankan. Versi uji menonaktifkan alur klasik.
 
 ## Prioritas terdekat
 

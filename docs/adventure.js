@@ -47,6 +47,7 @@ save();fx('win');if(city)city.refresh()
 }
 let cityLoading=false
 async function journey(){
+if(window.studioStory)return followStory()
 if(typeof hybridRig==='undefined'){
  if(cityLoading)return
  cityLoading=true

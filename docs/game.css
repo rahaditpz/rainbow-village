@@ -66,3 +66,9 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 #game.movie #hud>*:not(#bubble){display:none!important}
 #game.movie:after{content:"";position:absolute;inset:0;border-block:5vh solid #271536;pointer-events:none}
 @media(orientation:portrait){#hud #quest{top:40%}}
+.welcome{display:flex;text-align:left;gap:1.2em;align-items:center;margin:.5em 2em 1em 0}
+.welcome img{width:min(21vw,155px);border-radius:50%;border:4px solid #f9d7ed}
+.welcome h2{margin:.2em 0}
+.welcome small{letter-spacing:.08em;color:#9e4275}
+.welcome p{margin:.4em 0}
+@media(max-height:410px){.welcome{font-size:14px}.welcome img{width:16vw}.chapter{gap:8px}.chapter button{font-size:14px}}

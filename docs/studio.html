@@ -28,7 +28,7 @@ footer{max-width:94%;margin:auto;text-align:center;height:8cqw;font-size:1.8cqw;
 <path fill="#ade9d7" d="M0 398Q230 425 360 563H0M1000 380Q790 410 620 563H1000"/><path fill="#87d9be" d="M0 503Q130 466 280 563H0M1000 501Q842 471 750 563H1000"/>
 <use href="#flower" x="48" y="510"/><use href="#flower" x="950" y="480"/><use href="#flower" x="888" y="573"/>
 <g fill="white" font-size="42"><text x="22" y="310">✦</text><text x="932" y="388">✦</text><text x="230" y="535">✧</text></g></svg>
-<header><button onclick="home()">← Desa</button><button id=readBook onclick="guide()">Buku</button><b id="title"></b><nav aria-label="Pilih level"></nav><div class=row><div class=score></div><button class=money onclick="shop()"></button><button aria-label="Suara" onclick="audioMenu()">♫</button><button id=full aria-label="Layar penuh">⛶</button></div></header>
+<header><button onclick="home()">← Studio</button><button id=readBook onclick="studioHelp()">Buku</button><b id="title"></b><nav aria-label="Pilih level"></nav><div class=row><div class=score></div><button class=money onclick="shop()"></button><button aria-label="Suara" onclick="audioMenu()">♫</button><button id=full aria-label="Layar penuh">⛶</button></div></header>
 <div id="buddy"></div><section><aside><div id=goal class=row></div><div id=palette></div></aside>
 <article><div id=dish>
 <svg id=face viewBox="0 0 250 236"><ellipse cx="125" cy="217" rx="74" ry="8" fill="#eee2ef"/><path id=paint stroke="#462647" stroke-opacity=".09" stroke-width="2" d="M126 15C143 15 223 99 218 148C215 193 178 213 126 213S35 190 33 145C31 100 110 15 126 15"/>
@@ -97,7 +97,7 @@ hint.textContent=missing.length>goal.length-n?'Coba urungkan dan cari warna lain
 $('.score').textContent='⭐ '+stars.size+' / 17'
 }
 function babDone(step){
- const key='rainbow-village:world:1'
+ const key=studioStory.worldKey
  try{
   const trip=JSON.parse(localStorage.getItem(key))
   if(trip?.chapter!==step)return
@@ -145,8 +145,8 @@ if(!document.fullscreenEnabled)$('#full').hidden=true
 </script>
 <div id=town></div><div id=world hidden>
 <canvas id=cityView></canvas><canvas onclick="worldMap()" id=mini width=200 height=180></canvas>
-<button style="top:1.4cqw;left:2cqw" onclick="exitCity()">← Desa</button>
-<button style="top:1.4cqw;right:2cqw" onclick="guide()">Buku</button>
+<button style="top:1.4cqw;left:2cqw" onclick="exitCity()">← Studio</button>
+<button style="top:1.4cqw;right:2cqw" onclick="studioHelp()">Buku</button>
 <button style="top:1.4cqw;right:16cqw" onclick="audioMenu()">♫</button>
 <button id=atlasBtn onclick="worldMap()">Peta</button>
 <button id=bagBtn onclick="backpack()">Tas</button>
@@ -527,7 +527,7 @@ let shelf=data[car?'cars':'cakes'],fresh=!shelf.some(v=>JSON.stringify(v)===JSON
 if(fresh){shelf.unshift(structuredClone(design));shelf.length=Math.min(8,shelf.length)}
 let reward=order?5:fresh?2:0
 data.coins+=reward;save();fx('win')
-modal(car?'Ayo keliling desa!':order?petNames[(data.orders-1)%6]+' suka kuemu!':'Kue cantik!', '<div class="'+(car?'road':'prize')+'">'+svg(art(design,car))+'</div><p>'+(reward?'★ +'+reward+' koin · ':'')+'8 karya terakhir tersimpan.</p><div class=row>'+option(visiting?'Ke kota':'Ke desa','home()')+option(order?'Pesanan lagi':'Lanjut menghias',order?'openMaker(1,true)':'pop.hidden=true',true)+'</div>')
+modal(car?'Ayo keliling desa!':order?petNames[(data.orders-1)%6]+' suka kuemu!':'Kue cantik!', '<div class="'+(car?'road':'prize')+'">'+svg(art(design,car))+'</div><p>'+(reward?'★ +'+reward+' koin · ':'')+'8 karya terakhir tersimpan.</p><div class=row>'+option(visiting?'Ke kota':'Ke studio','home()')+option(order?'Pesanan lagi':'Lanjut menghias',order?'openMaker(1,true)':'pop.hidden=true',true)+'</div>')
 $('.panel>p:last-child').hidden=true
 if(!car&&design.marks.some(m=>m[0]===1))babDone(6)
 }
@@ -544,7 +544,7 @@ return svg(['#ff9eb1','#ffce87','#fff09a','#8fe4c6','#b49af9'].map((c,j)=>'<circ
 function home(){
 if(typeof visiting!=='undefined'&&visiting){cancelDrag();main.classList.remove('making','play','fashion');mode=0;journey();return}
 cancelDrag();mode=0;pop.hidden=true;town.hidden=false;main.classList.remove('play','fashion','making');$('#toast').hidden=true
-town.innerHTML=scene()+'<h1><span>Rainbow</span> Village</h1><button class=money onclick="shop()"></button><div class=tools><button aria-label="Suara" onclick="audioMenu()">♫</button><button onclick="shop()">Toko</button>'+(document.fullscreenEnabled?'<button onclick="$(\'#full\').click()" aria-label="Layar penuh">⛶</button>':'')+'</div>'+[1,2,3,4,0].map((i,j)=>'<button class=place style="left:'+(1.3+j*19.6)+'cqw;top:'+(18+2*Math.sin(j*.7854))+'cqw" onclick="enter('+i+')">'+house(i)+'<strong>'+titles[i]+'</strong></button>').join('')+'<button id=helpHome onclick="guide()">Buku Panduan</button><div class="row bottom"><button id=adventure onclick="leaveStudio()">✦ Kembali ke 3D</button><button onclick="pets()">'+pet(0)+'Temanku · '+data.pets.length+'/6</button><button onclick="gallery()">Album busana · '+data.outfits.length+'</button></div>';save()
+town.innerHTML=scene()+'<h1><span>Rainbow</span> Village</h1><button class=money onclick="shop()"></button><div class=tools><button aria-label="Suara" onclick="audioMenu()">♫</button><button onclick="shop()">Toko</button>'+(document.fullscreenEnabled?'<button onclick="$(\'#full\').click()" aria-label="Layar penuh">⛶</button>':'')+'</div>'+[1,2,3,4,0].map((i,j)=>'<button class=place style="left:'+(1.3+j*19.6)+'cqw;top:'+(18+2*Math.sin(j*.7854))+'cqw" onclick="enter('+i+')">'+house(i)+'<strong>'+titles[i]+'</strong></button>').join('')+'<button id=helpHome onclick="studioHelp()">Buku Panduan</button><div class="row bottom"><button id=adventure onclick="leaveStudio()">✦ Ke desa 3D</button><button onclick="pets()">'+pet(0)+'Temanku · '+data.pets.length+'/6</button><button onclick="gallery()">Album busana · '+data.outfits.length+'</button></div>';save()
 }
 function modal(t,body){
 pop.hidden=false;pop.innerHTML='<div class=panel><h2>'+t+'</h2>'+body+'<p><button onclick="pop.hidden=true">Tutup</button></p></div>'
@@ -570,7 +570,7 @@ const eggs=['02','01','12','013','112','0224']
 const parts=['Gaun','Sepatu','Pita','Rambut']
 function oval(c){return path('M100 16C151 16 202 183 100 183S49 16 100 16',c)+star(100,105,1.5)+circle(81,66,10,'#ffffffaf')+circle(128,144,8,'white')}
 function enter(i,idx){
-$('header button').textContent=visiting?'← Kota':'← Desa'
+$('header button').textContent=visiting?'← Kota':'← Studio'
 if(!tale.active&&visiting&&i===1&&trip.step===1)say('Hias kue untuk Mimi, lalu Simpan!')
 if(!tale.active&&visiting&&i===3&&trip.step===2)say('Warnai baju pesta, lalu Simpan!')
 main.classList.toggle('fashion',i===3);next.disabled=false;mission=-1;hairdo=data.outfits[idx]?.h||0
@@ -643,17 +643,23 @@ trip.wear=o;advance(2);data.outfits.unshift(o);data.outfits.length=Math.min(6,da
 body=cake(css(mix(target())),topping);title=petNames[data.orders%6]+' senang sekali!';data.orders++;btn='Pesanan berikutnya sudah menunggu.'
 }else{
 advance(4);data.lastEgg=egg;let fresh=!data.pets.includes(egg)
-if(fresh)data.pets.push(egg);data.pet=egg;body=animal(egg);title='Halo, '+petNames[egg]+'!';btn=petNames[egg]+' akan menemanimu di desa.'
+if(fresh)data.pets.push(egg);data.pet=egg;body=animal(egg);title='Halo, '+petNames[egg]+'!';btn=petNames[egg]+' masuk ke Temanku.'
 }
 let reward=bonus?8:mode===3?3:5
 fx('win',mode===2?1:1.25)
 data.coins+=reward;save()
 let m=mode;enter(m)
-modal(title,'<div class="prize" style="width:19cqw;margin:auto">'+svg(body)+'</div><p>'+btn+'</p><p>★ +'+reward+' koin</p><div class=row>'+option(visiting?'Ke kota':'Ke desa','home()')+option('Main lagi','pop.hidden=true',true)+'</div>')
+modal(title,'<div class="prize" style="width:19cqw;margin:auto">'+svg(body)+'</div><p>'+btn+'</p><p>★ +'+reward+' koin</p><div class=row>'+option(visiting?'Ke kota':'Ke studio','home()')+option('Main lagi','pop.hidden=true',true)+'</div>')
 $('.panel>p:last-child').hidden=true
 }
-</script><link rel="stylesheet" href="adventure.css"><script src="three.min.js"></script><script src="guardian.js"></script><script src="adventure.js?v=studio3"></script><link rel="stylesheet" href="story.css"><script src="story.js"></script><script>
+</script><link rel="stylesheet" href="adventure.css"><script src="three.min.js"></script><script src="guardian.js"></script><script src="adventure.js?v=guide1"></script><link rel="stylesheet" href="story.css"><script src="story.js?v=guide1"></script><script>
 function leaveStudio(){location.replace('./#lanjut')}
+</script><script type="module">
+import {steps,trail} from './chapter.js?v=guide1'
+import {worldKey} from './save.js'
+window.studioStory={steps,trail,worldKey}
+// Keep classic collections and completed tasks, but don't run the retired quest.
+tale.active=false
 try{
  home()
  const requested=new URLSearchParams(location.search).get('mode')
