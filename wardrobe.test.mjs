@@ -45,3 +45,19 @@ test('Selendang lama muncul dan Gaun Gusty menjaga rambut dan aksesori',()=>{
  assert.deepEqual([reward.dress,reward.motif,reward.hair,reward.boot],[2,3,3,'#aa3355'])
  assert.deepEqual(clean(JSON.parse(JSON.stringify(reward))),reward)
 })
+import * as T from './docs/three.js'
+import {autumn} from './docs/gusty-dress.js'
+test('Gaun Gusty memiliki jubah lebar dan geometri valid setelah bahan digabung',()=>{
+ const g=new T.Group(),materials=new Map()
+ autumn(g,k=>{
+  if(!materials.has(k))materials.set(k,new T.MeshStandardMaterial())
+  return materials.get(k)
+ },()=>{})
+ assert.ok(g.children.length>0&&g.children.length<=8)
+ for(const m of g.children){
+  assert.ok(m.geometry.attributes.position.array.every(Number.isFinite))
+  assert.ok(m.geometry.attributes.normal.array.every(Number.isFinite))
+ }
+ const box=new T.Box3().setFromObject(g)
+ assert.ok(box.min.x<-.8&&box.max.x>.8&&box.min.y<-.65)
+})

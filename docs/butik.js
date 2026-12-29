@@ -1,6 +1,6 @@
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {wardrobe,gustyDress,clean,saved,key,hairNames,motifs} from './wardrobe.js?v=sun2'
+import {wardrobe,gustyDress,clean,saved,key,hairNames,motifs} from './wardrobe.js?v=autumn1'
 import './paint.js'
 const $=id=>document.getElementById(id),main=document.querySelector('main'),dialog=document.querySelector('dialog')
 const {names,paints,mix}=globalThis.villagePaint
@@ -12,9 +12,17 @@ const tabs=[
  ['🧣','Selendang',['Lepas','Selendang Angin'],{silk:'Kain'},'scarf']
 ]
 const embedded=parent!==window&&location.search.includes('rpg=1')
-let v=embedded?clean():saved(),tab=1,part='cloth',drops={},past=[],angle=0,mode='Idle',out=false,world,animate,ground,hero,apply,mixer,clips,scene,renderer,friend
+const showroom=!embedded&&new URLSearchParams(location.search).get('gaun')==='gusty'
+if(showroom){
+ main.classList.add('displayGown')
+ document.title='Gaun Gusty · Rainbow Village'
+ const caption=document.createElement('header')
+ caption.innerHTML='<h1>Gaun Gusty</h1><small>Geser untuk memutar</small>'
+ main.append(caption)
+}
+let v=showroom?gustyDress({}):embedded?clean():saved(),tab=1,part='cloth',drops={},past=[],angle=0,mode='Idle',out=false,world,animate,ground,hero,apply,mixer,clips,scene,renderer,friend
 let gusty=false,album=[]
-if(!embedded)try{album=JSON.parse(localStorage.getItem(key+':album')||'[]').slice(0,6).map(clean)}catch{}
+if(!embedded&&!showroom)try{album=JSON.parse(localStorage.getItem(key+':album')||'[]').slice(0,6).map(clean)}catch{}
 function popup(title,body){
  $('heading').textContent=title;$('message').replaceChildren(body)
  if(!dialog.open)dialog.showModal()
@@ -44,7 +52,9 @@ function resize(){
  const w=$('mirror').clientWidth,h=$('mirror').clientHeight
  renderer.setPixelRatio(Math.min(2,devicePixelRatio,1640/w))
  renderer.setSize(w,h,false)
- fit(2.92,0,.956,6,w/h)
+ const height=showroom?Math.max(2.76,2.14*h/w):2.92
+ if(showroom)$('shade').style.top=(50+91/height)+'%'
+ fit(height,0,.956,6,w/h)
 }
 function thumbs(){
  const temp=document.createElement('canvas');temp.width=temp.height=176
@@ -223,7 +233,8 @@ async function start(){
   document.querySelector('aside').hidden=true;reset();resize();refresh()
  }
  for(const n of ['Idle','Run','Jump'])$(n.toLowerCase()).onclick=()=>act(n)
- refresh();$('loading').hidden=true
+ if(showroom)apply(v);else refresh()
+ $('loading').hidden=true
  const clock=new T.Clock()
  if(embedded){
   window.tryOn=(look,list,won,focus)=>{
@@ -244,7 +255,7 @@ async function start(){
    perspective.updateProjectionMatrix()
    animate(t*.001);renderer.render(world,perspective)
   }else{
-   friend.visible=true;friend.position.y=.206+.02*Math.sin(.003*t)
+   friend.visible=!showroom;friend.position.y=.206+.02*Math.sin(.003*t)
    renderer.render(scene,camera)
   }
  })

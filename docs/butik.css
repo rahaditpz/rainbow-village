@@ -59,3 +59,10 @@ aside button{margin:.2em;padding:.5em 1.3em}
 #styles button:has(small) img{height:80%}
 #styles small{position:absolute;bottom:3%;left:0;width:100%;font-size:.88em;color:#592455;text-shadow:0 1px white}
 #tabs button{min-width:0;font-size:.82em}
+#prev,#next{top:82%;left:8%}#next{left:auto;right:8%}
+main.displayGown{width:100vw;height:100dvh;aspect-ratio:auto;background:radial-gradient(ellipse at center,#fffce8,#ffe4d7 48%,#edb7cc);font-size:clamp(16px,2.4vmin,28px)}
+.displayGown :is(section,#help,#village){display:none}
+.displayGown #stage{inset:5% 0 0;margin:auto;width:min(100vw,110dvh);height:95%}
+.displayGown header{position:absolute;top:3%;width:100%;text-align:center;pointer-events:none}
+.displayGown #shade{top:83%;left:50%;transform:translateX(-50%);width:min(24dvh,40vw)}
+.displayGown :is(#prev,#next){top:87%;font-size:clamp(18px,4vmin,38px)}

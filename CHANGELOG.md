@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Gaun Gusty 3D dan Tonton cerita
+
+- Model hadiah baru memakai rig Cilik dan warna tersimpan. Halaman butik.html?gaun=gusty menampilkan model yang bisa diputar tanpa menyimpan gaya. Layar awal pemain lama menyediakan Tonton cerita. Tautan #pembuka-1 dan #pembuka-2 memakai adegan yang sama dengan Buku.
+- 24 tes Node lulus. Chromium lokal dengan progres tiruan yang sudah menamatkan Bab 2 menguji kedua pembuka, menu, gaun di desa dan tampilan vertikal. Belum diuji di MatePad.
+
 ## Preview • Pembuka bab dan suara ketik
 
 - Awal petualangan menampilkan desa kehilangan warna. Seusai hadiah Blaze, adegan kedua memperlihatkan kebun, Gusty dan pita merah. Adegan memakai mesin 3D dan teks tanpa narasi rekaman. Buku dapat memutarnya kembali tanpa mengubah misi.

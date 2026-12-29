@@ -2,11 +2,17 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Gaun Gusty 3D dan pemutaran pembuka
+
+- [x] Model hadiah memakai rok daun tiga tingkat, jubah terbelah, gulungan krem dan gesper tupai. Coba di butik dan dunia 3D dengan nomor gaun lama.
+- [x] Tonton cerita dari layar awal, Buku atau tautan pembuka. Bab 2 tetap mengikuti progres Blaze.
+- [ ] Tinjau gerak jubah saat berlari di MatePad. Jubah mengikuti badan, tanpa simulasi kain. Bab 3 masih menunggu.
+
 ## Pembuka bab dan dialog NPC
 
 - [x] Pembuka 3D Bab 1 dan Bab 2 dengan tombol Lewati dan pemutaran ulang lewat Buku. Efek ketik pada percakapan NPC, ketuk untuk membaca langsung, pengaturan suara tersendiri.
 - [ ] Uji kenyamanan membaca dan volume di MatePad. Siapkan sinematik setiap kali bab baru dibuat.
-- [ ] Tinjau konsep Gaun Gusty berlapis daun dengan jubah berekor dan gesper tupai sebelum mengubah model. Bab 3 masih menunggu.
+- [x] Konsep gaun daun dan jubah Gusty disetujui.
 
 ## Bab 2 • Musik Pusaran Kincir
 
