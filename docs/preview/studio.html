@@ -650,7 +650,7 @@ function leaveStudio(mission=false){
 </script><script type="module">
 import {unlocked,studioSlot} from './rpg.js?v=wind1'
 import {steps,trail} from './chapter.js?v=red1'
-import {hunt,threadStep} from './thread.js'
+import {hunt,threadStep} from './thread.js?v=gale1'
 import {worldKey} from './save.js'
 window.studioStory={hunt,threadStep,steps,trail,worldKey,allowed:i=>{
  try{return unlocked(JSON.parse(localStorage.getItem(worldKey))?.chapter,studioSlot[i])}catch{return false}

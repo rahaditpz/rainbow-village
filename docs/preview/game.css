@@ -126,3 +126,15 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 #style button{font-size:.92em;padding-inline:.52em}
 @media(orientation:portrait){.salon{display:flex;flex-direction:column;gap:1em}.petRight{min-height:0;gap:1em}.petLeft{display:grid;grid-template-columns:48% 50%}#petView{grid-area:1/1/5/2;max-height:29vh}.petLeft strong{margin-right:2em}#friends{align-self:center}#petName{justify-self:center}}
 #hud #interact.readyWind{background:#b7ffae;color:#194529;box-shadow:0 4px #318844}
+.fighting #hud>:not(#stick,#actions,#galeHUD),.fighting #actions>:not(#jump){display:none!important}
+#galeHUD{font-size:clamp(12px,min(1.8vw,3.8vh),24px)}
+#galeHUD>*{position:absolute;top:3%;padding:.55em .95em;background:#412256eb;color:white;border:2px solid #ffd379;border-radius:1.6em;box-shadow:0 4px #57295966}
+#lives{left:2%;color:#ff8db0;letter-spacing:.12em;font-size:1.22em}
+#galeScore,#galeHint{left:50%;transform:translateX(-50%);text-align:center}
+#galeScore>div{border-radius:1em;overflow:hidden;background:#522136;margin-top:.25em}
+#galeClock{display:block;height:.4em;background:linear-gradient(90deg,#ff7358,#ffe072)}
+#hud #galeBook{right:3%;padding:.8em 1.1em}
+#hud #castWind{right:4%;top:auto;bottom:calc(7% + var(--s)*2);font-size:1.22em;padding:.78em 1em;background:#713ac6}
+#castWind:disabled{opacity:.65}
+#galeHUD #galeHint{top:auto;bottom:3%;max-width:47%;background:#fff9ef;color:#572653}
+@media(orientation:portrait){#galeScore{top:13%}#galeHUD #galeHint{bottom:29%;max-width:none;width:78%}}
