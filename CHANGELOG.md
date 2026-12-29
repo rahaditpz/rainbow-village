@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Pembukaan lebih ringan
+
+- Gambar peta 3,55 MB kini diminta ketika pemain membuka Peta. Layar awal memakai potret karakter yang juga dipakai menu. Model Cilik dan dependensi utama dimuat paralel sejak HTML dibaca.
+- Simulasi Chromium lokal 412 × 852, 5 Mbps, latensi 100 ms, cache kosong. Tombol mulai tampil sekitar 6,9 detik pada versi sebelumnya dan 3,8–4,0 detik pada dua uji versi baru. Peta termuat dan indikator hilang. Hasil perangkat asli belum diukur. Sembilan tes Node lulus.
+
 ## Bab 1 • Merah kembali bersama Blaze
 
 - Hanya warna merah latar yang pulih. Gelombang dari air mancur mengembalikan warna bunga, atap dan garis merah pelangi. Karakter serta petunjuk interaktif tetap berwarna.
@@ -37,7 +42,7 @@ Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan 
 - Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
 
 ## Bab 1 • Kuil Bara dan Blaze • uji
-[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 551f34a. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop e63bab6. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
 
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.

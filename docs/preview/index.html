@@ -1,5 +1,9 @@
 <!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Rainbow Village • Jelajah Dunia</title>
-<link rel="stylesheet" href="game.css?v=rpg1">
+<link rel="stylesheet" href="game.css?v=quick1">
+<link rel="preload" as="fetch" href="./Cilik-motion.glb" crossorigin>
+<link rel="modulepreload" href="./three.js">
+<link rel="modulepreload" href="./GLTFLoader.js">
+<link rel="modulepreload" href="./BufferGeometryUtils.js">
 <body><main id="game">
 <canvas id="world"></canvas>
 <div id="hud">
@@ -13,5 +17,7 @@
 <button id="view" data-icon="camera" aria-label="Atur kamera"></button>
 <span hidden id="mimiName">Mimi</span><button hidden id="interact"></button><div id="bubble"></div></div>
 <dialog id="panel"><button id="close" aria-label="Tutup">×</button><section id="content"></section></dialog>
-<div id="loading"><img src="map.png"><strong id="progress">Menyiapkan Desa Pelangi…</strong></div>
-</main><script type="module" src="game.js?v=red1"></script></body></html>
+<div id="loading"><section><h1>Rainbow Village</h1><div class="badge"><span aria-hidden="true">♥</span><img src="Cilik.png" alt="" decoding="async"></div>
+<strong id="progress" role="status">Menyiapkan Desa Pelangi…</strong>
+<button id="retry" hidden onclick="location.reload()">Coba lagi</button></section></div>
+</main><script type="module" src="game.js?v=quick1"></script></body></html>

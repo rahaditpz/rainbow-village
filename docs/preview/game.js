@@ -115,8 +115,8 @@ async function change(i){
  const mini=glb.scene.getObjectByName('Mimi');if(mini)mini.visible=false
  hero.clear();model=glb;hero.add(glb.scene);mix=new T.AnimationMixer(glb.scene);kind='';action=null;play('Idle');mix.update(.2)
  $('rank').textContent='Penjaga '+names[i];$('portrait').src=names[i]+'.png'
- controls();$('loading').style.display='none';say(['Geser bulatan kiri untuk jalan. Seret langit untuk melihat.','Ketuk Lompat dua kali untuk melompat lebih tinggi!','Ketuk Terbang. Tahan Naik untuk menuju awan!'][i],5400)
- }catch(err){console.error(err);$('progress').textContent='Belum berhasil dimuat. Ketuk untuk coba lagi.';$('progress').onclick=()=>change(i)}
+ controls();$('progress').textContent='Membuka desa…';say(['Geser bulatan kiri untuk jalan. Seret langit untuk melihat.','Ketuk Lompat dua kali untuk melompat lebih tinggi!','Ketuk Terbang. Tahan Naik untuk menuju awan!'][i],5400)
+ }catch(err){console.error(err);$('progress').textContent='Penjaga belum siap.';$('retry').hidden=false}
  finally{loading=false}
 }
 function controls(){
@@ -140,7 +140,11 @@ $('book').onclick=()=>{show('<h2>Buku Petualangan</h2><div class="guide"><p><b>B
  backupButtons(keep=>keep===false?(saving=false):rememberTrip())
  $('reset').onclick=()=>{panel.close();home()}}
 $('map').onclick=()=>{
- show('<img src="map.png" alt="Pilih tujuan di Rainbow Village">'+places.map(([n,,,a,b],i)=>'<button class="pin" aria-label="'+n+'" data-id="'+i+'" style="left:'+a+'%;top:'+b+'%">'+(visited.has(i)?'<span style="background:white;border-radius:100%;padding:.2em">⭐</span>':'')+'</button>').join('')+'<i class="me" style="left:'+(y>63&&island(x,z)<28?85:clamp(50+x*.255,3,97))+'%;top:'+(y>63&&island(x,z)<28?22:clamp(60+z*(z<0?.36:.205),3,97))+'%"></i>',true)
+ show('<div id="mapWait" role="status">Membuka peta…</div><img id="atlasMap" src="map.png"  alt="Pilih tujuan di Rainbow Village">'+places.map(([n,,,a,b],i)=>'<button class="pin" aria-label="'+n+'" data-id="'+i+'" style="left:'+a+'%;top:'+b+'%">'+(visited.has(i)?'<span style="background:white;border-radius:100%;padding:.2em">⭐</span>':'')+'</button>').join('')+'<i class="me" style="left:'+(y>63&&island(x,z)<28?85:clamp(50+x*.255,3,97))+'%;top:'+(y>63&&island(x,z)<28?22:clamp(60+z*(z<0?.36:.205),3,97))+'%"></i>',true)
+ const map=$('atlasMap'),wait=$('mapWait')
+ map.onload=()=>{wait.hidden=true}
+ map.onerror=()=>{wait.textContent='Peta belum terbuka. Tutup dan coba lagi.'}
+ if(map.complete&&map.naturalWidth)wait.hidden=true
  panel.querySelectorAll('.pin').forEach(el=>el.onclick=()=>{goal=+el.dataset.id;panel.close();let p=places[goal];say(rank<p[5]?'Tempat ini terbuka di bab berikutnya.':'Ikuti panah ke '+p[0]+'!')})
 }
 $('view').onclick=()=>{zoom=zoom===1?1.65:zoom===1.65?.74:1;say(zoom===1?'Jarak biasa':zoom>1?'Kamera jauh':'Kamera dekat',1000)}
@@ -464,7 +468,10 @@ function welcome(){
 async function launch(){
  const intent=location.hash
  await startWorld()
- if(model){tick(0);chapterFrame(0);renderer.render(scene,camera)}
+ if(model){
+  tick(0);chapterFrame(0);renderer.render(scene,camera)
+  $('loading').style.display='none'
+ }
  if(!model||chapter===12||intent==='#lanjut'&&chapter>0)return
  if(intent==='#misi'){
   goal=-1

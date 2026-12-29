@@ -26,9 +26,18 @@ nav button,#view,#actions button{flex-direction:column;width:var(--s);height:var
 #actions button{position:absolute;width:calc(var(--s)*1.18);height:calc(var(--s)*1.18)}
 #actions #jump{right:0;bottom:0;width:calc(var(--s)*1.67);height:calc(var(--s)*1.67);color:white;background:linear-gradient(#ff99c2,#e84687);box-shadow:0 4px #b23171;font-size:clamp(14px,1.55vw,23px)}
 #run{left:0;bottom:0}#car{right:5%;top:0}#fly{left:4%;top:7%}#view{right:var(--gap);top:35%}
-#loading{background:#8ed8fa;display:grid;place-items:center;z-index:4}
-#loading img{width:100%;height:100%;object-fit:cover;position:absolute}
-#progress{position:absolute;bottom:5%}
+#loading{display:grid;place-items:center;z-index:4;text-align:center;background:radial-gradient(ellipse at 50% 38%,#fffaf2,transparent 58%),linear-gradient(#c8d3ff,#ffe1f1 70%,#e1c9ff)}
+#loading section{position:relative;display:grid;justify-items:center;gap:clamp(14px,4vh,36px)}
+#loading h1{font-size:clamp(24px,7vmin,58px);color:#773bb1;text-shadow:0 3px white;margin:0;letter-spacing:-.04em}
+.badge{position:relative;width:clamp(80px,31vmin,210px);aspect-ratio:1;background:#fff8ff;border-radius:50%;box-shadow:0 8px 30px #ad61c940}
+.badge:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fa7198,#ffc236,#fff69c,#61e8c7,#75cfff,#be7ffa,#fa7198);animation:spin 4s linear infinite}
+.badge:after{content:"✦";position:absolute;right:0;bottom:0;font-size:9vmin;color:#ffb629;text-shadow:0 2px white}
+.badge span{position:absolute;inset:5%;display:grid;place-items:center;border-radius:50%;background:#fff5fb;color:#ed74ac;font-size:10vmin}
+.badge img{position:absolute;inset:5%;width:90%;height:90%;border:3px solid white;border-radius:50%;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.badge:before{animation:none}}
+#progress{transform:none;white-space:normal;max-width:92vw}
+
 dialog{padding:1.4em;border:5px solid white;background:#fff7ed;color:inherit;box-shadow:0 8px #a472cd;border-radius:32px;max-height:92dvh;width:min(760px,92vw);overflow:auto;text-align:center}
 dialog,section,section *{touch-action:pan-y}dialog::backdrop{background:#31154988;backdrop-filter:blur(5px)}
 #close{position:sticky;top:0;float:right;z-index:4;width:44px;height:44px;margin:0 0 -44px;padding:0;font-size:29px}
@@ -40,7 +49,9 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 .guide b{color:#8a3eb0}.guide p{margin:.6em 0}
 #panel.atlas{width:min(98vw,147vh);padding:0;overflow:hidden;background:#fff;border-radius:18px}
 .atlas #close{position:absolute;right:10px;top:10px}
-.atlas img{display:block;width:100%}
+.atlas img{display:block;width:100%;aspect-ratio:1672/941}
+.atlas #mapWait{position:absolute;inset:0;display:grid;place-items:center;background:#ffeafa;z-index:2}
+#panel.atlas:has(#mapWait:not([hidden])) .pin{visibility:hidden}
 .atlas section{position:relative}
 .pin{position:absolute;transform:translate(-50%,-50%);background:transparent;box-shadow:none;border:none;width:23%;height:19%;padding:0}
 .pin:hover,.pin:focus-visible{outline:3px dashed white;background:#fff3}
@@ -85,5 +96,5 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 .picks,#palette{display:flex;flex-wrap:wrap;gap:.45em;margin:1em auto;justify-content:center}
 .picks button{margin:0}
 #palette button{width:2.25em;height:2.25em;padding:0;border:3px solid white;margin:0;text-shadow:0 1px white}
-#loading img{filter:grayscale(1)}
+
 @media(max-height:420px){dialog{padding:.7em}dialog h2{margin:.4em}.studios span{font-size:1.65em}.salon button{min-height:32px}.salon p{margin:.25em}.picks,#palette{margin:.6em auto}}

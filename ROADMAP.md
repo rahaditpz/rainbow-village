@@ -2,6 +2,11 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Performa pembukaan
+
+- [x] Unduh model Cilik lebih awal, gunakan potret di layar awal dan muat gambar besar hanya saat Peta dibuka.
+- [ ] Ukur di MatePad pada kunjungan pertama dan ulang. Periksa waktu menu muncul dan waktu buka Peta pertama.
+
 ## Arah RPG • keputusan terbaru
 
 Keputusan ini menggantikan pilihan mode bebas, kendaraan dan akses Studio di versi 2A. Versi utama tetap tersedia selama uji. Progres RPG mengikuti cerita. Pemain tetap boleh menjelajah dan berkreasi setelah fitur terbuka.
