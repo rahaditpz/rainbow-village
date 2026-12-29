@@ -7,7 +7,8 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 - [x] Gaun Gusty 3D disetujui. Pertahankan model yang sudah ada.
 - [x] [Konsep Hutan Peri, Labirin Lentera dan Arena Spark](konsep/hutan-peri.png) disetujui.
 - [ ] Buat ketiga lingkungan 3D sesuai konsep.
-- [ ] Desain Spark saat terjebak dan menjadi sahabat diajukan terpisah untuk persetujuan.
+- [x] Desain dasar Spark, Heartlight dan peran Angin Misterius disetujui.
+- [ ] Tinjau ilustrasi revisi pusaran angin sebelum membuat model 3D Spark.
 
 ## Gaun Gusty 3D dan pemutaran pembuka
 
