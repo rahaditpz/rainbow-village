@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Pratinjau • Busana Hutan Peri
+
+- Konsep Mantel Kunang-Kunang dan Gaun Peri disetujui. Pratinjau terpisah menampilkan lentera, tiga kunang-kunang, kelopak bertingkat dan pita belakang. Empat warna per busana berlaku selama halaman terbuka. Progres game tetap utuh.
+- 25 tes Node lulus di develop. Simulasi Chromium menguji rotasi, pergantian rambut dan pakaian, warna dan reset dalam tampilan tegak dan mendatar. Belum diuji di tablet fisik.
+
 ## Bab 3 • Model Spark disetujui
 
 - Pengguna menyetujui model 3D Spark. Dua ilustrasi busana diajukan di chat. Integrasi Spark ke misi dan Pet Studio masih tertunda.

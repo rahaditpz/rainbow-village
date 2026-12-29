@@ -61,3 +61,21 @@ test('Gaun Gusty memiliki jubah lebar dan geometri valid setelah bahan digabung'
  const box=new T.Box3().setFromObject(g)
  assert.ok(box.min.x<-.8&&box.max.x>.8&&box.min.y<-.65)
 })
+import {fairyFashion,palettes} from './docs/fairy-fashion.js'
+test('Busana Hutan Peri punya empat warna mandiri dan geometri yang valid',()=>{
+ for(const dress of [false,true]){
+  const outfit=fairyFashion(dress),materials=new Set()
+  outfit.update(.5)
+  outfit.root.traverse(m=>{
+   if(!m.isMesh)return
+   materials.add(m.material)
+   for(const attr of ['position','normal'])assert.ok(m.geometry.attributes[attr].array.every(Number.isFinite))
+  })
+  const read=()=>Array.from(materials,m=>m.color.getHexString())
+  const initial=read()
+  palettes[+dress].forEach((c,i)=>outfit.dye(i,'#ab123'+i))
+  for(let i=0;i<4;i++)assert.ok(read().includes('ab123'+i))
+  palettes[+dress].forEach((c,i)=>outfit.dye(i,c))
+  assert.deepEqual(read(),initial)
+ }
+})
