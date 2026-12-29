@@ -4,7 +4,7 @@ import {startGale,step,leap,pull,restart,phases,duration,safe,coverX,closeEnough
 import {millArena} from './gale-scene.js'
 import {hunt,calm,threadOK,threadStep,canDress} from './thread.js?v=gale1'
 import {garden} from './mentari.js?v=sun2'
-import {wardrobe,clean} from './wardrobe.js?v=autumn1'
+import {wardrobe,clean} from './wardrobe.js?v=peri1'
 import {companion,petStudio} from './pets.js?v=wind1'
 import {studios,unlocked,petState} from './rpg.js?v=wind1'
 import {dawn} from './dawn.js?v=prolog1'
@@ -443,7 +443,7 @@ function openBoutique(focus=mentari===9?'scarf':''){
  $('workText').textContent='Menyiapkan cermin…'
  requestedMode=4
  workTimeout=setTimeout(()=>{ $('workText').textContent='Cermin belum siap.';$('workRetry').hidden=false },15000)
- if(!boutique.hasAttribute('src'))boutique.src='./butik.html?v=autumn1&rpg=1'
+ if(!boutique.hasAttribute('src'))boutique.src='./butik.html?v=peri1&rpg=1'
  else window.mirrorReady()
 }
 window.mirrorReady=()=>{
@@ -556,6 +556,7 @@ function windFrame(dt){
   windFriend.position.set(x+cos(yaw)*1.4,y+.25+.12*sin(elapsed*3),z-sin(yaw)*1.4)
   windFriend.rotation.y=facing;windFriend.wave(elapsed)
  }else windFriend.visible=false
+ dressHero?.update(elapsed)
  if(scarf)scarf.rotation.y=.16*sin(elapsed*5)
  const [,,a,b,label]=activeTask()
  if(mentari===14&&windPet&&secondPet.active&&$('interact').hidden){
