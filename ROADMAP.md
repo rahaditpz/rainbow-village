@@ -2,9 +2,27 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Tiga fase cerita
+
+### Fase 1 — Penjaga Cilik · Disetujui
+
+Persahabatan dan keberanian menjadi tema Bab 1–7. Angin misterius membawa pergi tujuh sahabat penjaga warna. Pemain belajar meracik warna, membuka Studio secara bertahap dan menyelamatkan para bos yang kemudian bisa menemani mereka. Setiap sahabat yang kembali memulihkan satu warna desa.
+
+Sepanjang fase ini, sisipkan petunjuk kecil tentang angin tanpa membuka asal-usulnya. Setelah ketujuh sahabat selamat dan warna desa lengkap, Penjaga Cilik berevolusi menjadi Penjaga Muda. Saat desa merayakan kemenangan, Mimi menemukan benda kuno berlambang angin. Penemuan itu membuka cerita berikutnya.
+
+- [ ] Rinci misi tiap bab dan petunjuk yang mengarah ke penemuan Mimi. Dongeng pembuka pertama cukup memperkenalkan awal Fase 1.
+
+### Fase 2 — Penjaga Muda · Draf untuk dikembangkan
+
+Pemain menjelajah ke luar desa dan menelusuri masa lalu angin, alasan warna dicuri, jejak Penjaga Pelangi terdahulu dan sumber kekuatan sang tokoh utama. Salah satu kemungkinan adalah angin dahulu seorang penjaga yang kehilangan sesuatu yang berharga. Usulan akhir fase ini adalah penemuan kebenaran dan evolusi menjadi Penjaga Pelangi.
+
+### Fase 3 — Penjaga Pelangi · Draf untuk dikembangkan
+
+Dengan kekuatan penuh dan kemampuan terbang hingga ke awan, pemain berusaha menyelamatkan dunia di luar desa. Tema yang bisa digali meliputi kasih sayang, pengorbanan dan memaafkan. Salah satu pilihan akhir adalah menolong bos terakhir. Identitasnya dan penyelesaian konflik masih terbuka.
+
 ## Dongeng pembuka • Draf untuk dibahas
 
-**Disepakati** — Angin misterius punya latar belakang sendiri. Identitas, alasan mengambil warna dan kapan rahasianya terungkap masih terbuka.
+**Disepakati** — Angin misterius punya latar belakang sendiri. Identitas dan motifnya tetap rahasia sepanjang Fase 1.
 
 **Usulan alur sekitar 90 detik** — Desa Pelangi penuh warna → tujuh sahabat menjaga warna → angin membawa mereka pergi dan desa memucat → Mimi melihat cahaya kecil di air mancur → Penjaga Cilik meracik warna pertama, dengan kilasan evolusi → Mimi mengajak pemain menolong desa. Sambungkan adegan terakhir ke tugas pertama Bab 1.
 
@@ -90,8 +108,8 @@ Target desain awal mencakup 7 bab dan 35 misi utama. Nama, lokasi, dan mekanisme
 | 6 | Bukit Bintang | Eclipse · nila | Observatorium, rasi bintang dan burung hantu |
 | 7 | Pulau Pelangi | Tempest · ungu | Cincin awan, istana, naga awan dan warna ciptaan pemain untuk Nomi |
 
-- [ ] Evolusi Muda setelah tiga kemenangan. Tambahkan sinematik, lompatan ganda, kemampuan meluncur dan tongkat baru.
-- [ ] Evolusi Pelangi setelah enam kemenangan. Buat sinematik sayap terbuka yang berlanjut ke penerbangan bebas.
+- [ ] Evolusi Muda pada akhir Fase 1 setelah tujuh sahabat selamat. Tambahkan sinematik, lompatan ganda, kemampuan meluncur dan tongkat baru.
+- [ ] Usulan evolusi Pelangi pada akhir Fase 2. Buat sinematik sayap terbuka yang berlanjut ke penerbangan bebas.
 - [ ] Lanjutkan pemulihan warna per wilayah, album sinematik, dialog NPC dan petunjuk Mimi bertahap.
 - [ ] Hubungkan busana dan pony hasil kreasi ke model dunia 2A, serta tambahkan misi sampingan, rumah, koleksi pet dan rahasia.
 - [ ] Tinjau kebutuhan penyimpanan lintas perangkat di kemudian hari. Supabase ditunda.
