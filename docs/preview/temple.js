@@ -1,3 +1,4 @@
+import {speak} from './dialogue.js'
 import {bloom} from './garden.js'
 import {petals,paintNames,potion} from './chapter.js?v=bara2'
 import * as T from './three.js'
@@ -113,7 +114,7 @@ $('music').onclick=()=>{
  }catch{say('Pilihan musik hanya berlaku di kuil ini.')}
 }
 window.addEventListener('pagehide',()=>music.pause())
-function say(s,d=3){$('bubble').textContent=s;$('bubble').style.opacity=1;pauseUntil=t+d}
+function say(s,d=3){speak($('bubble'),s);$('bubble').style.opacity=1;pauseUntil=t+d}
 function resetInput(){dx=dz=0;joy=held=null;keys={};$('nub').style.transform='';$('fire').textContent='Sihir'}
 function dialog(title,body,buttons){
  resetInput()
@@ -124,6 +125,7 @@ function dialog(title,body,buttons){
   $('content').querySelector('.row').appendChild(el)
  }
  if(!panel.open)panel.showModal()
+ if(title.startsWith("Mimi"))speak($('content').querySelector("p"),body,true)
 }
 panel.oncancel=e=>e.preventDefault()
 function help(){dialog('Kuil Bara','Geser bulatan kiri. Sentuh obor merah, kuning, lalu biru. Lompat dari tepi batu saat berlari. Ketuk Sihir untuk menembak atau tahan agar lebih kuat.<br><br>Lingkaran api? Cepat menjauh atau pakai Perisai. Lompati gelombang. Saat Blaze terlindungi, racik hijau dari kuning dan biru. Saat badai datang, sentuh tiga bunga lalu ketuk Pelangi.',[['Lanjut']])}

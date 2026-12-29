@@ -7,7 +7,7 @@ export function dawn(scene,sky){
  Object.assign(sky.material.uniforms,uniforms)
  sky.material.fragmentShader='uniform float returnRadius,colourStage;'+sky.material.fragmentShader.replace(/}$/, `
  float lum=dot(gl_FragColor.rgb,vec3(.299,.587,.114));
- float blue=colourStage>5.?1.:step(5.,colourStage)*smoothstep(4.,55.,returnRadius);
+ float blue=colourStage>7.?smoothstep(0.,52.,returnRadius):colourStage>5.?1.:step(5.,colourStage)*smoothstep(4.,55.,returnRadius);
  gl_FragColor.rgb=mix(vec3(lum*.65+.31),gl_FragColor.rgb,blue);}`)
  scene.traverse(obj=>{
   const mat=obj.material
@@ -45,7 +45,7 @@ export function dawn(scene,sky){
     #include <dithering_fragment>
     float lum=dot(gl_FragColor.rgb,vec3(.299,.587,.114));
     float wave=max(smoothstep(58.,70.,returnRadius),smoothstep(-5.,0.,returnRadius-length(villageXZ)));
-    float revealed=reward<colourStage?1.:step(reward,colourStage)*wave;
+    float revealed=colourStage>7.?wave:reward<colourStage?1.:step(reward,colourStage)*wave;
     gl_FragColor.rgb=mix(vec3(lum*.64+.30),gl_FragColor.rgb,revealed);`)
   }
  })

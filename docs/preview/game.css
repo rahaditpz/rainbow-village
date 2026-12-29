@@ -140,3 +140,6 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 @media(orientation:portrait){#galeScore{top:13%}#galeHUD #galeHint{bottom:29%;max-width:none;width:78%}}
 #skipOrange{position:absolute;z-index:4;top:7%;right:3%;font-size:clamp(13px,1.45vw,21px)}
 #game.movie #bubble{bottom:8%}
+#skipIntro{position:absolute;z-index:4;top:7%;right:3%;font-size:clamp(13px,1.45vw,21px)}
+#chapterTitle{position:absolute;top:7%;left:50%;transform:translateX(-50%);border:2px solid #ffd589;border-radius:2em;background:#401c52e6;color:#fff4cd;font-size:clamp(14px,2vw,26px);padding:.46em 1em;white-space:nowrap}
+#game.movie #world{pointer-events:none}

@@ -2,6 +2,12 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Pembuka bab dan dialog NPC
+
+- [x] Pembuka 3D Bab 1 dan Bab 2 dengan tombol Lewati dan pemutaran ulang lewat Buku. Efek ketik pada percakapan NPC, ketuk untuk membaca langsung, pengaturan suara tersendiri.
+- [ ] Uji kenyamanan membaca dan volume di MatePad. Siapkan sinematik setiap kali bab baru dibuat.
+- [ ] Tinjau konsep Gaun Gusty berlapis daun dengan jubah berekor dan gesper tupai sebelum mengubah model. Bab 3 masih menunggu.
+
 ## Bab 2 • Musik Pusaran Kincir
 
 - [x] Gunakan lagu khusus Gusty di arena dan saat tanding ulang. Pertahankan lagu Blaze di Bab 1.

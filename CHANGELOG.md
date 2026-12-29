@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Pembuka bab dan suara ketik
+
+- Awal petualangan menampilkan desa kehilangan warna. Seusai hadiah Blaze, adegan kedua memperlihatkan kebun, Gusty dan pita merah. Adegan memakai mesin 3D dan teks tanpa narasi rekaman. Buku dapat memutarnya kembali tanpa mengubah misi.
+- Dialog NPC muncul bertahap dengan bunyi ketik pendek. Ketuk teks untuk mempercepat. Matikan efek suara lewat Buku. Preferensi gerakan terbatas menampilkan teks langsung.
+- 23 tes Node lulus. Simulasi sentuh Chromium memakai posisi dan waktu terkontrol untuk memeriksa kedua pembuka, dialog Mimi, pemicu suara, melewati adegan dan menonton ulang. Belum diuji secara fisik di tablet. Model Gaun Gusty belum diganti.
+
 ## Preview • Musik Gusty
 
 - Pusaran Kincir memakai MP3 yang dikirim untuk Gusty. Sampul, metadata sumber dan sekitar setengah detik hening di akhir dibuang tanpa enkode ulang audio. Musik mengikuti pengaturan pemain dan kembali ke lagu wilayah setelah pertarungan.
@@ -109,7 +115,7 @@ Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan 
 - Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
 
 ## Bab 1 • Kuil Bara dan Blaze • uji
-[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop d4d3168. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop a37f029. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
 
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.
