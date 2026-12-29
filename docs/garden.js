@@ -20,6 +20,12 @@ export function missionArt(parent){
  for(let i of [1,2,3,4,7]){
   const g=new T.Group();parent.add(g);icons[i]=g
   if(i===1||i===7){
+   piece(g,0xff82ae,0,-.91,0,.58,.68,.48)
+   piece(g,0xfff5da,0,-.91,.29,.43,.5,.22)
+   for(const side of [-1,1]){
+    piece(g,0xff80ae,side*.55,-.86,.15,.19,.33,.2).rotation.z=side*.55
+    piece(g,0xff94bd,side*.32,-1.45,.15,.29,.18,.36)
+   }
    for(const s of [-1,1]){
     piece(g,0xff8bb8,s*.29,.76,0,.21,.56,.22).rotation.z=-s*.18
     piece(g,0xffcfda,s*.29,.77,.144,.11,.4,.09).rotation.z=-s*.18

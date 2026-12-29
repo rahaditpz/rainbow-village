@@ -15,3 +15,15 @@ test('Bab pertama menjaga kompatibilitas dan membatasi nomor tahap',()=>{
  }
  for(const chapter of [-1,14,1.2,'5'])assert.throws(()=>parseBackup(JSON.stringify({...save,world:{...world,chapter}})))
 })
+import {petState,unlocked} from './docs/rpg.js'
+test('Batas studio di tiap misi',()=>{
+ for(let chapter=0;chapter<=13;chapter++){
+  assert.deepEqual([0,1,2,3,4,5].map(i=>unlocked(chapter,i)),[chapter>=5,chapter>=6,chapter===13,false,false,false])
+ }
+})
+test('Pet, hadiah dan pilihan teman tetap ada di cadangan',()=>{
+ const pet=petState({name:'Fifi',coat:3,pattern:2,active:false,treasure:true})
+ const v={...save,world:{...world,chapter:13,pet}}
+ assert.deepEqual(parseBackup(JSON.stringify(v)).world.pet,pet)
+ assert.deepEqual(petState({coat:90,name:'<a>'}),petState())
+})

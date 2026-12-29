@@ -58,7 +58,7 @@ const ranks=['Penjaga Cilik','Penjaga Muda','Penjaga Pelangi']
 const storyPos=s=>s.mode==null?[s.x,s.z]:stopAt[s.mode]
 const leftStar=l=>levels[l].findIndex((_,j)=>!stars.has(l+'-'+j))
 const bookTopics=[
- ['Desa 3D','Pilih Mulai cerita untuk membantu Mimi.','Ikuti panah. Saat sudah dekat, ketuk tombol misi di bawah Studio.','Mau bermain sendiri? Pilih Main bebas atau buka Studio.'],
+ ['Desa 3D','Pilih Mulai petualangan untuk membantu Mimi.','Ikuti panah. Saat sudah dekat, ketuk tombol misi di bawah Tas Ajaib.','Ketuk Tas Ajaib untuk melihat Studio yang sudah terbuka.'],
  ['Color Lab','Pilih Bebas untuk mencoba warna atau pilih angka untuk tantangan.','Ketuk cat atau seret ke piring. Dua bulatan sama berarti dua tetes.','Salah warna? Ketuk Urungkan. Ketuk Bersihkan untuk mulai lagi.'],
  ['Toko kue','Pilih bentuk kue. Ketuk Krim atau Dasar, lalu pilih warna.','Pilih hiasan, lalu ketuk kuemu. Geser hiasan untuk memindahkannya.','Ketuk Simpan. Untuk pesanan, ikuti contoh di atas kue lalu ketuk Sajikan.'],
  ['Magic Lab','Lihat warna dan jumlah tetes yang diminta. Ketuk Petunjuk jika lupa.','Ketuk cat satu per satu. Kalau salah, ketuk Urungkan.','Ketuk telur untuk menetaskan teman baru.'],
@@ -98,7 +98,7 @@ function guide(tab=0,index=0){
   right='<h3>'+name+'</h3><p>'+tip+'</p>'+go
  }else if(tab===2){
   const [topic,...lines]=bookTopics[index]
-  left='<h3>Aku mau belajar…</h3><div class="chips">'+bookTopics.map(([n],i)=>btn(n,'guide(2,'+i+')',i===index)).join('')+'</div>'
+  left='<h3>Aku mau belajar…</h3><div class="chips">'+bookTopics.slice(0,3).map(([n],i)=>btn(n,'guide(2,'+i+')',i===index)).join('')+'</div>'
   right='<h3>'+topic+'</h3>'+lines.map((t,i)=>'<p class="instruction"><span>'+(i+1)+'</span>'+t+'</p>').join('')+btn('Tanya Mimi','guide()',true)
  }else if(tab===3){
   const all=levels.flat().concat('011'),g=all[index]
@@ -106,7 +106,7 @@ function guide(tab=0,index=0){
   right='<div class="sample">'+dot(mix(g))+'</div><h3>'+labels[g]+'</h3><p>Ketuk dari kiri ke kanan.</p>'+recipeLine(g)+btn('Coba di Color Lab','practice('+index+')',true)
  }else{
   left='<small>Penjaga di desa</small><img style="width:17cqw;border-radius:50%" src="./'+form+'.png"><h3>Penjaga '+form+'</h3>'
-  right='<h3>Petualanganku</h3><p>'+new Set(saved?.visited||[]).size+' dari 7 kristal jelajah</p><p>Kristal ini boleh kamu cari kapan saja. Untuk membantu Mimi, ikuti Bab 1.</p>'+btn('Ke desa 3D','leaveStudio()',true)+btn('Album busana','shutBook();gallery()')
+  right='<h3>Petualanganku</h3><p>'+new Set(saved?.visited||[]).size+' dari 7 kristal jelajah</p><p>Kristal ini boleh kamu cari kapan saja. Untuk membantu Mimi, ikuti Bab 1.</p>'+btn('Ke desa 3D','leaveStudio()',true)
  }
  book.innerHTML='<div class="spine"><div class="tabs">'+['Tanya Mimi','Cerita','Cara main','Resep','Aku'].map((n,j)=>btn(n,'guide('+j+')',j===tab)).join('')+btn('Tutup ×','shutBook()')+'</div><div class="leaves"><div>'+left+'</div><div>'+right+'</div></div></div>'
 }

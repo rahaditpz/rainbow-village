@@ -6,9 +6,10 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 
 Keputusan ini menggantikan pilihan mode bebas, kendaraan dan akses Studio di versi 2A. Versi utama tetap tersedia selama uji. Progres RPG mengikuti cerita. Pemain tetap boleh menjelajah dan berkreasi setelah fitur terbuka.
 
-- [ ] Bab 1 dimulai dengan desa tanpa warna. Mimi memberi panduan, lalu pemain mencari tiga bahan, membuka Color Lab, membuat kue di Sweet Bakery dan menyelesaikan teka-teki air mancur. Kalahkan Blaze di Kuil Bara untuk memulihkan warna.
-- [ ] Tas Ajaib menampilkan Studio yang belum terbuka dalam warna abu-abu dengan petunjuk. Beri Mimi tubuh, animasi dan dialog. Pertahankan pertemuan dengannya setelah cerita selesai.
-- [ ] Menyelamatkan boss membuka wujud pet dan Pet Studio. Hias, beri nama dan pilih satu pendamping. Fire Spark milik Blaze membuka semak berduri dan jalan ke hadiah. Lanjutkan dengan makan, bermain, elus, motif, sayap, jejak dan bantuan tempur.
+- [x] Bab 1 dimulai dengan desa tanpa warna. Mimi memberi panduan, lalu pemain mencari tiga bahan, membuka Color Lab, membuat kue di Sweet Bakery dan menyelesaikan teka-teki air mancur. Kalahkan Blaze di Kuil Bara untuk memulihkan warna.
+- [x] Tas Ajaib menampilkan Studio yang belum terbuka dalam warna abu-abu dengan petunjuk. Mimi punya tubuh, nama dan dialog, termasuk sesudah kemenangan.
+- [x] Blaze menjadi pendamping setelah menang. Pet Studio mengatur nama, warna, motif, aksesori dan pilihan ikut atau istirahat. Elus, main dan kue mendapat respons singkat. Fire Spark membuka semak berduri dan hadiah mahkota.
+- [ ] Hubungkan kue ke inventaris Bakery. Tambahkan sayap, jejak, bantuan tempur dan pergantian antarpet saat tersedia lebih dari satu boss.
 - [ ] Usulan Bab 2 di Kebun Mentari. Cari jejak pony, gunakan Blaze, beri makan dan pulihkan warna surai. Pony Studio menggantikan Bengkel setelah pony percaya. Ajarkan kendali berkuda, lompat dan dash. Uji Windrush Canyon dengan lari otomatis, jalur bercabang, gerbang campur warna, checkpoint dan pengejaran Gusty. Uji ulang lintasan, pengantaran, peti dan festival setelah bab selesai.
 - [ ] Bab 3 membuka Fashion Studio dan sinkronisasi busana 3D. Bab 4 membuka Magic Lab untuk ramuan. Pet berasal dari boss. Bahan quest dicari di dunia, kreasi biasa tidak menghabiskan persediaan.
 - [ ] Kemampuan pet berikutnya mencakup angin Gusty, cahaya Spark, akar Thorn, air Aqua, penglihatan bulan Eclipse dan portal Tempest. Buat rahasia di wilayah lama untuk tiap kemampuan.
@@ -16,7 +17,7 @@ Keputusan ini menggantikan pilihan mode bebas, kendaraan dan akses Studio di ver
 
 ## Bab 1 • Pagi yang Kehilangan Warna • versi uji
 
-- [x] Layar masuk, Buku Studio dan Buku Petualangan mengacu pada satu Bab 1. Album dan koleksi tetap tersedia.
+- [x] Layar masuk, Buku Studio dan Buku Petualangan mengacu pada satu Bab 1. Koleksi lama tetap tersimpan. Studio yang belum terbuka tidak bisa diakses dalam RPG.
 - [ ] Uji kemudahan memilih cerita atau bermain bebas di tablet bersama pemain baru.
 - [x] Mimi, tiga bahan obat, merah muda di Color Lab, kue stroberi di Sweet Bakery dan teka-teki air mancur.
 - [x] Gerbang Kuil Bara, obor berurutan, lintasan lava dengan batu bergerak, dua slime dan dua kunci dengan checkpoint.
@@ -30,7 +31,7 @@ Keputusan ini menggantikan pilihan mode bebas, kendaraan dan akses Studio di ver
 - [ ] Siapkan tema berbeda untuk setiap boss berikutnya dan tinjau sebelum pemasangan.
 - [ ] Setelah persetujuan, terbitkan ke versi utama.
 
-## Sudah tersedia di 2A
+## Arsip fitur 2A sebelum RPG
 
 - [x] Dunia 3D dengan Desa Pelangi, Kebun Mentari, Hutan Peri, Pantai Mutiara, Gua Kristal, Bukit Bintang, dan Pulau Pelangi. Ada satu kristal eksplorasi per wilayah.
 - [x] Model dan animasi Cilik, Muda, dan Pelangi. Pemilihan bebas lewat potret selama masa uji.

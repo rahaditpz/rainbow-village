@@ -1,6 +1,6 @@
 // Stable checkpoint numbers are part of version 1 of the save format.
 export const steps=[
- ['Pagi yang Kehilangan Warna','Angin merah menyapu desa! Mimi memanggil dari dekat air mancur. Ayo cari dia!'],
+ ['Pagi yang Kehilangan Warna','Angin mencuri semua warna desa! Mimi memanggil dari dekat air mancur. Ayo cari dia!'],
  ['Temui Mimi','Cari kelinci merah muda dekat air mancur.',-5,9],
  ['Daun embun','Mimi terluka! Cari daun di antara pohon dekat toko kue.',-12,-5],
  ['Bunga matahari','Cari bunga kuning di seberang jembatan barat.',-114,4],
@@ -13,7 +13,7 @@ export const steps=[
  ['Kunci bulan','Lompati batu-batu di atas lava. Usir slime di seberang dengan sihir.'],
  ['Badai merah','Kalahkan Blaze dan bebaskan warna merah!'],
  ['Warna kembali','Ikuti kristal merah pulang.'],
- ['Sahabat baru','Desa sudah cerah lagi. Blaze kecil sekarang ikut bertualang bersamamu!']
+ ['Sahabat baru','Desa sudah cerah! Hias Blaze di Pet Studio. Cari semak ungu di dekat air mancur.']
 ]
 export function advance(key,from){
  const t=JSON.parse(localStorage.getItem(key))

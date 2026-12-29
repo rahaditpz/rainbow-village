@@ -2,6 +2,13 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 1 RPG • Warna kembali dan Pet Studio
+
+- Pemandangan pucat sejak awal. Karakter, tujuan dan kontrol tetap berwarna. Setelah Kuil Bara, gelombang dari air mancur memulihkan warna. Progres lama yang sudah menang tetap menang. Gunakan Sahabat baru lalu Putar kenangan untuk melihatnya lagi.
+- Tas Ajaib menggantikan menu mode bebas. Color Lab, Sweet Bakery dan Pet Studio terbuka pada tahap 5, 6 dan 13. Tautan Studio memeriksa tahap yang sama. Penjaga Cilik digunakan selama Bab 1. Koleksi lama tetap disimpan. Mobil dan pilihan evolusi dinonaktifkan dalam RPG.
+- Mimi menjadi NPC di air mancur. Blaze bisa menemani pemain dan membuka mahkota dengan Fire Spark. Pilihan pet disertakan dalam cadangan. Tombol kue memberi reaksi tanpa menggunakan persediaan.
+- Uji Node memeriksa penyimpanan dan batas akses. Simulasi kuil selesai sampai menang. Uji Chromium lokal terpisah memeriksa adegan sebelum dan setelah kemenangan, transisi warna, muat ulang, kedua tugas Studio, kunci akses, kustomisasi pet dan hadiah. Uji langsung di MatePad masih menunggu.
+
 ## Keputusan desain • RPG dan pet
 
 Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan mobil dalam rencana Bab 2. Lihat rincian serta status di ROADMAP.md. Perubahan dokumen ini belum mengubah permainan.
