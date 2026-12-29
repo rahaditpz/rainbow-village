@@ -1,6 +1,8 @@
+import './paint.js'
+import {collection} from './companions.js'
 import * as T from './three.js'
 import {piece,fox} from './blaze.js'
-import {palette,accessories,patterns,petState} from './rpg.js'
+import {petState} from './rpg.js?v=craft1'
 import {bloom} from './garden.js?v=rpg1'
 const $=id=>document.getElementById(id)
 export function companion(){
@@ -25,12 +27,18 @@ export function companion(){
  piece(decor[2],0xffcd43,0,.547,0,.402,.136,.32)
  const flower=bloom(decor[3],0xffffff)
  flower.position.set(.46,.49,.38);flower.scale.setScalar(.28)
- decor[1].traverse(o=>{if(o.material)parts.push([o,'accent'])})
+ for(const [g,k] of [[decor[1],'bow'],[decor[2],'crown'],[marks[1],'dots'],[marks[2],'stripes']]){
+  g.children.forEach(o=>parts.push([o,k]))
+ }
+ flower.children.slice(0,6).forEach(o=>parts.push([o,'flower']))
  piece(decor[1],0xffdf44,0,.61,.52,.09)
  const collar=piece(f,0xffffff,0,.72,.06,.598,.12,.57);parts.push([collar,'accent'])
  piece(f,0xffce39,0,.665,.644,.106,.12,.064)
  f.dress=p=>{
-  for(const [o,k] of parts)o.material.color.set(palette[p[k]])
+  for(const [o,k] of parts){
+   o.material.color.set(p[k])
+   if(k==='flower')o.material.emissive.set(p[k])
+  }
   decor.forEach((o,i)=>o.visible=i===p.accessory)
   marks.forEach((o,i)=>o.visible=i===p.pattern)
  }
@@ -38,13 +46,16 @@ export function companion(){
 }
 export function petStudio(renderer,pet,show,commit,restore){
  const draft={...pet}
- show(`<div class="salon"><div><h2>Pet Studio</h2><canvas width="420" height="360" id="petView" aria-label="Elus Blaze"></canvas>
- <input aria-label="Nama pet" maxlength="14" id="petName"><p id="petHint">🔥 Fire Spark · Membuka semak berduri</p>
- <button id="petActive"></button><div class="picks" style="margin:.6em 0"><button id="pat">Elus</button><button id="playPet">Main</button><button id="treat">Kue</button></div></div>
- <div><strong>Blaze · 1 dari 7</strong><p>🦊　🔒　🔒　🔒　🔒　🔒　🔒</p>
- <div class="picks" id="part"></div><div id="palette"></div>
- <div class="picks" id="style"></div><div class="picks" id="pattern"></div>
- <button class="primary" id="petSave">Simpan</button></div></div>`)
+ show(`<div class="salon">
+ <div class="petLeft"><strong>Pet Studio</strong>
+ <canvas width="420" height="360" id="petView" aria-label="Elus Blaze"></canvas>
+ <input aria-label="Nama pet" maxlength="14" id="petName">
+ <button id="petActive"></button><p id="petHint" aria-live="polite">🔥 Fire Spark · Buka semak berduri</p></div>
+ <div class="petRight"><div id="friends">${collection()}</div>
+ <div class="picks" id="part"></div><div class="picks" id="style"></div>
+ <div id="paintBox"><div id="recipe"></div><div id="palette"></div></div>
+ <div class="picks" id="petActions"><button id="undoPet">Urungkan</button><button id="clearPet">Bersihkan</button><button class="primary" id="petSave">Simpan</button></div></div></div>`)
+ $('panel').classList.add('petPanel')
  const preview=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.1,15),p=companion()
  const light=new T.DirectionalLight(0xfff9ee,2);light.position.set(2,5,5)
  preview.add(p,light,new T.HemisphereLight(0xffffff,0xffdeed,2))
@@ -64,26 +75,73 @@ export function petStudio(renderer,pet,show,commit,restore){
  function react(text){
   pose+=1.8;$('petHint').textContent=text;render()
  }
- $('pat').onclick=canvas.onclick=()=>react('💕 Aah, enak sekali!')
- $('playPet').onclick=()=>react('🐾 Tangkap ekorku kalau bisa!')
- $('treat').onclick=()=>react('🧁 Nyam! Terima kasih kuenya!')
  $('petName').value=pet.name
- let slot='coat'
- function picks(id,labels,selected,choose){
+ const hint=t=>$('petHint').textContent=t
+ for(const el of $('friends').children)el.onclick=()=>{
+  const i=Number(el.dataset.pet)
+  hint(i?el.title+' · Terkunci sampai Bab '+(i+1):'Blaze · Fire Spark membuka semak berduri.')
+ }
+ canvas.onclick=()=>react('💕 Aah, enak sekali!')
+ const groups=[
+  [['Bulu','coat'],['Ekor','tail'],['Mata','eye']],
+  [['Kalung','accent'],['Pita','bow'],['Mahkota','crown'],['Bunga','flower'],['Lepas',null]],
+  [['Polos',null],['Bintik','dots'],['Garis','stripes']]
+ ]
+ const {mix,names,paints}=villagePaint
+ const recipes={},original={...pet},history=[]
+ let tab=0
+ const selected=[0,draft.accessory, draft.pattern]
+ function picks(id,labels,active,choose){
   const row=$(id);row.replaceChildren()
   labels.forEach((n,i)=>{
-   const b=document.createElement('button');b.textContent=n;b.className=i===selected?'primary':''
-   b.onclick=()=>{choose(i);refresh()};row.append(b)
+   const b=document.createElement('button');b.textContent=n;b.className=i===active?'primary':''
+   b.onclick=()=>choose(i);row.append(b)
   })
  }
+ function slot(){return groups[tab]?.[selected[tab]]?.[1]}
+ function remember(){history.push([{...draft},structuredClone(recipes),tab,[...selected]]);if(history.length>60)history.shift()}
+ function select(i){
+  if(tab===1&&i===2&&!draft.treasure){hint('🔒 Buka peti dengan Fire Spark dulu!');return}
+  if(tab===1&&i!==0||tab===2)remember()
+  selected[tab]=i
+  if(tab===1&&i!==0)draft.accessory=i===4?0:i
+  if(tab===2)draft.pattern=i
+  hint(slot()?'Ketuk beberapa warna untuk '+groups[tab][i][0].toLowerCase()+'.':'Pilih hiasan untuk diwarnai.')
+  refresh()
+ }
+ const rgb=c=>'rgb('+c.join(',')+')'
+ function paint(i){
+  const key=slot()
+  if(!key)return
+  const drops=recipes[key]??=[]
+  if(drops.length>=12)return hint('Sudah 12 tetes. Urungkan atau bersihkan dulu, ya!')
+  remember()
+  drops.push(i)
+  draft[key]='#'+mix(drops).map(n=>n.toString(16).padStart(2,'0')).join('')
+  hint(drops.length+' tetes · '+names[i]+' ditambahkan')
+  refresh()
+ }
+ $('palette').innerHTML=paints.map((c,i)=>`<button aria-label="${names[i]}" style="background:${rgb(c)}"></button>`).join('')
+ Array.from($('palette').children).forEach((b,i)=>b.onclick=()=>paint(i))
+ $('undoPet').onclick=()=>{
+  const [state,old,t,s]=history.pop()
+  Object.assign(draft,state);for(const k of Object.keys(recipes))delete recipes[k]
+  Object.assign(recipes,old);tab=t;Object.assign(selected,s);hint('Satu langkah kembali.');refresh()
+ }
+ $('clearPet').onclick=()=>{
+  const k=slot();if(!k)return
+  remember();recipes[k]=[];draft[k]=original[k];hint('Warna kembali seperti semula.');refresh()
+ }
  function refresh(){
-  const keys=['coat','tail','eye','accent']
-  picks('part',['Bulu','Ekor','Mata','Kalung'],keys.indexOf(slot),i=>slot=keys[i])
-  picks('style',accessories,draft.accessory,i=>draft.accessory=i)
-  if(!draft.treasure){const crown=$('style').children[2];crown.textContent='🔒 Mahkota';crown.onclick=()=>{$('petHint').textContent='Buka peti dengan Fire Spark dulu!'}}
-  picks('pattern',patterns,draft.pattern,i=>draft.pattern=i)
-  $('palette').innerHTML=palette.map((c,i)=>`<button aria-label="${['Jingga','Merah muda','Ungu','Biru','Hijau','Kuning','Krem','Ungu tua'][i]}" style="background:${c}">${draft[slot]===i?'✓':''}</button>`).join('')
-  Array.from($('palette').children).forEach((b,i)=>b.onclick=()=>{draft[slot]=i;refresh()})
+  const k=slot(),drops=recipes[k]||[]
+  picks('part',['Tubuh','Aksesori','Motif','Rawat'],tab,i=>{tab=i;refresh()})
+  if(tab===3){
+   picks('style',['Elus','Main','Kue'],-1,i=>react(['💕 Aah, enak sekali!','🐾 Tangkap ekorku kalau bisa!','🧁 Nyam! Terima kasih kuenya!'][i]))
+  }else picks('style',groups[tab].map(([n],i)=>tab===1&&i===2&&!draft.treasure?'🔒 '+n:n),selected[tab],select)
+  $('paintBox').hidden=!k
+  $('recipe').innerHTML=k?`<span>${drops.map(i=>'<i style="background:'+rgb(paints[i])+'"></i>').join('')||'Campur warna'}</span> → <i style="background:${draft[k]}"></i>`:''
+  $('undoPet').disabled=!history.length
+  $('clearPet').disabled=!drops.length
   $('petActive').textContent=draft.active?'✓ Temani aku':'Istirahat di desa'
   render()
  }

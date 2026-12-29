@@ -13,7 +13,11 @@ export const accessories=['Polos','Pita','Mahkota','Bunga']
 export const patterns=['Polos','Bintik','Garis']
 export function petState(p={}){
  const idx=(v,n,f=0)=>Number.isInteger(v)&&v>=0&&v<n?v:f
+ const colour=(v,f)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:Number.isInteger(v)&&v>=0&&v<8?palette[v]:f
+ const accent=colour(p?.accent,palette[1])
  return {name:typeof p?.name==='string'&&/^[A-Za-z0-9 ]{1,14}$/.test(p.name)&&p.name.trim()||'Blaze',
- coat:idx(p?.coat,8),tail:idx(p?.tail,8,5),eye:idx(p?.eye,8,7),accent:idx(p?.accent,8,1),
+ coat:colour(p?.coat,palette[0]),tail:colour(p?.tail,palette[5]),eye:colour(p?.eye,palette[7]),accent,
+ bow:colour(p?.bow,accent),crown:colour(p?.crown,'#ffcd43'),flower:colour(p?.flower,'#ffffff'),
+ dots:colour(p?.dots,'#ffe887'),stripes:colour(p?.stripes,'#ffe887'),
  accessory:idx(p?.accessory,4),pattern:idx(p?.pattern,3),active:p?.active!==false,treasure:p?.treasure===true}
 }
