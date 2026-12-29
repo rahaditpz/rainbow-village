@@ -5,7 +5,9 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 ## Bab 3 • Malam Tanpa Lampu
 
 - [x] Gaun Gusty 3D disetujui. Pertahankan model yang sudah ada.
-- [ ] Menunggu persetujuan visual Hutan Peri, Labirin Lentera dan Arena Spark. Ilustrasi sudah diajukan di chat. Belum ada implementasi Bab 3 dari konsep ini.
+- [x] [Konsep Hutan Peri, Labirin Lentera dan Arena Spark](konsep/hutan-peri.png) disetujui.
+- [ ] Buat ketiga lingkungan 3D sesuai konsep.
+- [ ] Desain Spark saat terjebak dan menjadi sahabat diajukan terpisah untuk persetujuan.
 
 ## Gaun Gusty 3D dan pemutaran pembuka
 
