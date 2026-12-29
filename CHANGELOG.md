@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 1 • Merah kembali bersama Blaze
+
+- Hanya warna merah latar yang pulih. Gelombang dari air mancur mengembalikan warna bunga, atap dan garis merah pelangi. Karakter serta petunjuk interaktif tetap berwarna.
+- Kemenangan yang sudah tersimpan langsung menggunakan aturan ini. Format simpan tidak berubah. Tas Ajaib menampilkan satu dari tujuh warna.
+- Uji Chromium lokal memeriksa adegan awal, akhir, muat ulang dan Putar kenangan. Tahap visual berikutnya disimulasikan tanpa membuka bab baru. Sembilan tes Node lolos. Belum diuji di MatePad.
+
 ## Bab 1 RPG • Warna kembali dan Pet Studio
 
 - Pemandangan pucat sejak awal. Karakter, tujuan dan kontrol tetap berwarna. Setelah Kuil Bara, gelombang dari air mancur memulihkan warna. Progres lama yang sudah menang tetap menang. Gunakan Sahabat baru lalu Putar kenangan untuk melihatnya lagi.
@@ -31,7 +37,7 @@ Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan 
 - Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
 
 ## Bab 1 • Kuil Bara dan Blaze • uji
-[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 8a76d40. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 551f34a. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
 
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.

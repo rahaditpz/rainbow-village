@@ -653,7 +653,7 @@ $('.panel>p:last-child').hidden=true
 function leaveStudio(){location.replace('./#lanjut')}
 </script><script type="module">
 import {unlocked,studioSlot} from './rpg.js'
-import {steps,trail} from './chapter.js?v=rpg1'
+import {steps,trail} from './chapter.js?v=red1'
 import {worldKey} from './save.js'
 window.studioStory={steps,trail,worldKey,allowed:i=>{
  try{return unlocked(JSON.parse(localStorage.getItem(worldKey))?.chapter,studioSlot[i])}catch{return false}
