@@ -2,6 +2,10 @@
 
 **Disetujui** — Studio terbuka setelah menolong penjahit di Bab 2. [Koleksi per bab](FASE-1.md#koleksi-busana-per-bab) berlanjut sampai Bab 7. Gaya dan warna yang disimpan harus tampil di dunia 3D. Rincian berikut masih draf desain.
 
+## Pilihan dasar di prototipe
+
+Kepang, Kuncir, Bob, Cepol, Ombak dan Tinggi tersedia bersama dua gaun dengan pilihan Bunga, Bintang dan Mutiara. Bot dan pita masing-masing satu model. Pilih bagian lalu ketuk cat atau seret ke cermin maupun contoh warna. Melepas di luar sasaran membatalkan tetesan. Pilihan tambahan di bagian usulan tetap rencana.
+
 ## Butik Mentari • Konsep visual disetujui
 
 - Tata letak tablet mendatar 16:9. Rumah jahit bernuansa kayu hangat, merah muda dan emas dengan bunga matahari dan pemandangan kincir Kebun Mentari.

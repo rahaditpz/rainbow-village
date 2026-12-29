@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Butik Mentari • Enam gaya rambut dan seret cat
+
+- Lengkapi empat potongan rambut dan tiga motif sesuai Studio lama. Nomor Ombak dan Cepol dipertahankan untuk album lama. Palet mendukung ketuk serta seret ke cermin atau hasil campuran.
+- 16 tes Node di develop lulus. Simulasi Chromium 1200 × 675 dan 850 × 360 mencakup render enam gaya, ganti motif, seret sentuh dan mouse, batal, lepas di luar, urungkan, album dan pemulihan setelah muat ulang. Belum diuji di MatePad.
+
 ## Preview • Prototipe Butik Mentari
 
 - Tambahkan halaman mandiri dengan latar ilustrasi, Penjaga Cilik 3D, gaya Ombak dan Cepol, gaun Cilik dan Mentari, pewarnaan bagian, album enam gaya dan tampilan desa. Simpan contoh di slot lokal terpisah. Belum terhubung ke misi.
@@ -83,7 +88,7 @@ Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan 
 - Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
 
 ## Bab 1 • Kuil Bara dan Blaze • uji
-[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 2a675c0. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop f9a80a6. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
 
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.

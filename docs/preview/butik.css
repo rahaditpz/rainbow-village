@@ -39,3 +39,18 @@ main.view #stage{inset:0;width:100%}
 .view section,.view #shade,.view #village{display:none}
 aside{position:absolute;bottom:3%;left:0;right:0;text-align:center}
 aside button{margin:.2em;padding:.5em 1.3em}
+#styleName{display:flex;align-items:center;justify-content:center;gap:.42em}
+#title{font-size:.96em;white-space:nowrap}
+#motifs{flex:1;gap:.28em;font-size:.86em}
+#motifs button{padding:.3em .16em}
+#styles.hair{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.38em}
+#styles.hair button{padding-left:40%;font-size:.87em}
+#styles.hair img{width:46%;object-fit:contain}
+#styles.hair .on:after{display:none}
+#droplet{pointer-events:none;position:fixed;transform:translate(-50%,-80%);width:2.4em;height:2.4em;border:3px solid white;z-index:8;border-radius:50%;box-shadow:0 .25em .35em #59245577;background-image:radial-gradient(circle at 30% 25%,white 0 9%,transparent 12%)}
+.mixing #stage:after{content:"Teteskan di sini";position:absolute;pointer-events:none;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff6de;padding:.42em 1em;border-radius:2em}
+.over #stage:after{background:#ff3683;color:white}
+.over canvas{filter:drop-shadow(0 0 .4em #fff)}
+.mixing #recipe{background:#ffffff99;border-radius:2em}
+#styles.hair button.on{background:linear-gradient(#ff85ac,#c92268);text-shadow:0 1px #851d44}
+#colors,#colors button{touch-action:none}

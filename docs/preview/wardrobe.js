@@ -1,10 +1,13 @@
 import * as T from './three.js'
-export const base={hair:0,dress:1,roots:'#773cb9',ends:'#c06bdf',cloth:'#ffbf26',edge:'#fff4d9',pattern:'#fffefa',boot:'#9357cd',trim:'#ffe090',bow:'#ff4492',star:'#ffca20'}
+export const hairNames=['Ombak','Cepol','Kepang','Kuncir','Bob','Tinggi']
+export const motifs=['Bunga','Bintang','Mutiara']
+const lengths={hair:hairNames.length,dress:2,motif:motifs.length}
+export const base={motif:0,hair:0,dress:1,roots:'#773cb9',ends:'#c06bdf',cloth:'#ffbf26',edge:'#fff4d9',pattern:'#fffefa',boot:'#9357cd',trim:'#ffe090',bow:'#ff4492',star:'#ffca20'}
 export const key='rv:mentari:study:1'
 export function clean(raw){
  const v={...base}
  for(const k of Object.keys(base)){
-  if(typeof base[k]==='number'){if([0,1].includes(raw?.[k]))v[k]=raw[k]}
+  if(typeof base[k]==='number'){if(Number.isInteger(raw?.[k])&&raw[k]>=0&&raw[k]<lengths[k])v[k]=raw[k]}
   else if(/^#[a-f0-9]{6}$/i.test(raw?.[k]))v[k]=raw[k]
  }
  return v
@@ -54,20 +57,15 @@ export function wardrobe(root){
    if(id==='ffce25')bind(m,'cloth')
    if(id==='8d40b9')bind(m,'edge')
    if(id==='fff5ee'||id==='ffbf30'){
-    // Flower petals and the lower hem share a material. Split triangles by height.
+    // Keep the old piping and buckle. Replace the stitched flowers with selectable motifs.
     const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone(),p=g.attributes.position
-    o.geometry=g
-    const col=new T.BufferAttribute(new Float32Array(3*p.count),3)
-    g.setAttribute('color',col);m.color.set(0xffffff);m.vertexColors=true
-    jobs.push(v=>{
-     const hem=new T.Color(v.edge),petal=new T.Color(v.pattern),gold=new T.Color(0xffbd28)
-     for(let i=0;i<p.count;i+=3){
-      const y=(p.getY(i)+p.getY(i+1)+p.getY(i+2))/3
-      const color=id==='ffbf30'?gold:y<-.222?hem:petal
-      for(let j=i;j<i+3;j++)col.setXYZ(j,color.r,color.g,color.b)
-     }
-     col.needsUpdate=true;o.visible=id==='ffbf30'||!v.dress
-    })
+    const keep=[]
+    for(let i=0;i<p.count;i+=3){
+     const y=(p.getY(i)+p.getY(i+1)+p.getY(i+2))/3
+     if(y<-.222||y>-.12)keep.push(i,i+1,i+2)
+    }
+    g.setIndex(keep);o.geometry=g
+    if(id==='fff5ee'){bind(m,'edge');jobs.push(v=>o.visible=!v.dress)}
    }
    if(id==='a5532c')jobs.push(v=>o.visible=!v.dress)
   }
@@ -100,6 +98,54 @@ export function wardrobe(root){
   }
   gradient(lock,-.04,.29,1);hair.add(lock)
  }
+ // IDs 0 and 1 belong to existing saved looks. New cuts share the animated head.
+ const cuts=hairNames.map(()=>new T.Group())
+ cuts[0]=waves;cuts[1]=hair
+ head.add(...cuts.slice(2))
+ function strand(parent,points,widths,top,bottom,brightness=1){
+  const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)))
+  const g=new T.TubeGeometry(path,36,14/100,14,false)
+  const p=g.attributes.position,center=new T.Vector3(),v=new T.Vector3()
+  for(let i=0;i<=36;i++){
+   const t=i/36,u=t*(widths.length-1),n=Math.floor(u)
+   const r=T.MathUtils.lerp(widths[n],widths[n+1]??widths[n],u-n)
+   path.getPointAt(t,center)
+   for(let j=0;j<=14;j++){
+    const k=i*15+j
+    v.fromBufferAttribute(p,k).sub(center).multiplyScalar(r/.14).add(center)
+    p.setXYZ(k,v.x,v.y,v.z)
+   }
+  }
+  g.computeVertexNormals()
+  const o=new T.Mesh(g,new T.MeshStandardMaterial({roughness:.62,side:T.DoubleSide}))
+  gradient(o,bottom,top,brightness);parent.add(o)
+ }
+ const [,,braids,twins,bob,high]=cuts
+ for(const s of [-1,1]){
+  // Alternating loops frame the face, with ribbons at the ends.
+  for(let i=0;i<10;i++){
+   const t=i/9,side=i%2?1:-1
+   const loop=oval(braids,'roots',s*(.262+.062*sin(t*2.45)+.012*side),.326-.057*i,.085+.044*t,.05,.078,.055,.49*s*side)
+   loop.material=mat(i<6?'roots':'ends')
+  }
+  oval(braids,'bow',s*.304,-.239,.13,.058,.024,.054)
+  oval(braids,'star',s*.304,-.239,.181,.022,.023,.016)
+  strand(braids,[[s*.304,-.23,.13],[s*.315,-.319,.124],[s*.371,-.39,.124]],[.02,.06,.001],-.3,-.39)
+  for(const j of [0,1]){
+   strand(twins,[[s*.21,.331,-.13],[s*.407,.351,-.14],[s*(.48-.08*j),.17,-.13-.12*j],[s*(.435-.1*j),-.06,-.12-.16*j],[s*(.475-.08*j),-.249-.035*j,-.16-.117*j],[s*(.58-.26*j),-.318-.11*j,-.11-.12*j]],[.035,.114,.127,.094,.07,.001],.25,-.34,1+.16*j)
+  }
+  oval(twins,'bow',s*.319,.345,-.14,.042,.123,.122,.36*s)
+  // Round bob with curved ends under the ears.
+  strand(bob,[[s*.21,.42,-.1],[s*.261,.265,-.054],[s*.27,.098,-.059],[s*.247,-.042,-.031],[s*.187,-.078,.014]],[.024,.086,.097,.074,.002],.24,-.09)
+ }
+ const cap=oval(bob,'roots',0,.151,-.176,.329,.295,.203)
+ cap.geometry=cap.geometry.clone()
+ cap.material=cap.material.clone()
+ gradient(cap,-.9,.43,1)
+ oval(high,'bow',.09,.59,-.194,.147,.095,.135,-.47)
+ for(const j of [0,1,2]){
+  strand(high,[[.075,.58,-.19],[.202,.706,-.26],[.348+.041*j,.59,-.309],[.395+.04*j,.29,-.347-.07*j],[.33+.067*j,.086,-.4-.083*j],[.406+.047*j,-.166+.055*j,-.418],[.514+.067*j,-.12+.05*j,-.358]],[.045,.103,.146,.125,.099,.07,.001],.49,-.131,1+.12*j)
+ }
  // Pleated double skirt, separate piping and raised floral embroidery.
  function tier(r1,r2,y1,y2,k){
   const pos=[],idx=[],N=120
@@ -123,15 +169,39 @@ export function wardrobe(root){
   }
   oval(parent,'#ffa614',0,0,.008,size*.41,size*.41,.014)
  }
- for(let i=0;i<16;i++){
-  const a=i*PI/8,group=new T.Group()
-  group.position.set(.416*sin(a),-.143,.332*cos(a))
-  group.rotation.order='YXZ';group.rotation.y=a;group.rotation.x=-.57
-  skirt.add(group);flower(group,.036,'pattern')
+ const starShape=new T.Shape()
+ for(let i=0;i<10;i++){
+  const a=i*PI/5,r=i%2?.51:1
+  starShape[i?'lineTo':'moveTo'](sin(a)*r,cos(a)*r)
  }
+ starShape.closePath()
+ const starGeo=new T.ExtrudeGeometry(starShape,{depth:.12,bevelSize:.04,bevelThickness:.04,bevelSegments:2})
+ const patterns=[0,1].map(d=>motifs.map((_,index)=>{
+  const group=new T.Group()
+  torso.add(group)
+  for(let i=0;i<16;i++){
+   const a=i*PI/8,spot=new T.Group()
+   const r=d?.412:.362
+   spot.position.set(r*sin(a),d?-.143:-.18,(d?.8:.79)*r*cos(a))
+   spot.rotation.order='YXZ';spot.rotation.y=a;spot.rotation.x=-.57
+   group.add(spot)
+   if(index===0)flower(spot,.035,'pattern')
+   if(index===1){
+    const star=new T.Mesh(starGeo,mat('pattern'))
+    star.scale.setScalar(.047);spot.add(star)
+   }
+   if(index===2){
+    oval(spot,'pattern',0,0,0,.028,.028,.025)
+    oval(spot,'#ffffff',-.009,.01,.021,.007,.007,.005)
+   }
+  }
+  return group
+ }))
  const badge=new T.Group();skirt.add(badge);badge.position.set(0,.058,.201);flower(badge,.066,'#ffcd25');badge.children[8].material=mat('#9c4b24')
  return v=>{
-  hair.visible=!!v.hair;waves.visible=!v.hair;skirt.visible=!!v.dress
+  cuts.forEach((group,i)=>group.visible=i===v.hair)
+  patterns.forEach((row,d)=>row.forEach((group,i)=>group.visible=d===v.dress&&i===v.motif))
+  skirt.visible=!!v.dress
   const bag=get('Daisy_bag');if(bag)bag.visible=!v.dress
   for(const fn of jobs)fn(v)
  }
