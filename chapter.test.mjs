@@ -42,3 +42,30 @@ test('Tiga bunga di luar pusaran, jauh dari titik mulai dan tidak di belakang Bl
   assert(Math.abs(x)>4||z> -23)
  }
 })
+import {startGale,step,leap,pull,restart} from './docs/gale.js'
+test('Pusaran meminta dua perlindungan berbeda dan dua lompatan',()=>{
+ const s=startGale()
+ const wait=t=>{for(let i=0;i<t*100;i++)step(s,.01,0,0)}
+ s.x=-4;wait(6.1);assert.equal(s.points,1)
+ wait(6);assert.equal(s.hp,4)
+ s.x=4;wait(6);assert.equal(s.phase,1)
+ wait(3);assert.equal(s.hp,3)
+ wait(3.3);leap(s);wait(.7);assert.equal(s.points,1)
+ wait(3.4);leap(s);wait(.8);assert.equal(s.phase,2)
+})
+test('Tarik perlu benang, jarak dan waktu. Kemenangan hanya sekali',()=>{
+ const s=startGale()
+ Object.assign(s,{phase:2,time:3,z:0})
+ assert.equal(pull(s),false)
+ s.mixed=true;assert.equal(pull(s),false)
+ s.z=-2;s.time=1;assert.equal(pull(s),false)
+ s.time=4;assert.equal(pull(s),true)
+ assert.equal(pull(s),false)
+ step(s,.05,1,1);assert.equal(s.x,0)
+})
+test('Kehabisan hati mengulang dari tahap yang sama',()=>{
+ const s=startGale()
+ Object.assign(s,{phase:2,hp:1,time:5.99,mixed:true})
+ step(s,.05,0,0);assert.equal(s.hp,0)
+ restart(s);assert.equal(s.hp,5);assert.equal(s.phase,2);assert.ok(s.mixed)
+})

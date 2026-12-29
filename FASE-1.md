@@ -4,7 +4,7 @@ Draf cerita Fase 1 untuk ditinjau. Kerangka tujuh penyelamatan, evolusi dan temu
 
 ## Versi uji Bab 2
 
-Misi tersedia setelah kemenangan Blaze. Ikuti pita hingga rumah jahit Lili dan ambil tiga kain ketika angin reda. Setelah meracik benang, pemain memakai busana pilihan dan selendang. Versi uji memakai tiga lingkaran untuk latihan dan pusaran sebelum mengulurkan selendang. Arena terpisah dan rintangan jerami dalam draf belum dibuat.
+Misi tersedia setelah kemenangan Blaze. Ikuti pita hingga rumah jahit Lili dan ambil tiga kain ketika angin reda. Setelah meracik benang, pemain memakai busana pilihan dan selendang. Setelah latihan di tiga lingkaran, masuk ke arena kincir. Berlindung dua kali di balik jerami, lompati dua gelombang dan racik oranye untuk menguatkan selendang. Dekati Gusty dan tarik saat ia turun.
 
 ## Koleksi busana per bab
 

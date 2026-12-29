@@ -2,11 +2,16 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 2 • Pusaran Kincir
+
+- [x] Pertarungan di arena kincir setelah latihan selendang. Berlindung, lompat, racik oranye dan tarik Gusty. Buku menjeda aksi. Tanding ulang tersedia dari tugas Gusty selamat tanpa hadiah ganda.
+- [ ] Uji keterbacaan arah, waktu lompatan dan performa di MatePad. Pilih musik khusus Gusty setelah persetujuan. Cerita berikutnya masih ditunda.
+
 ## Bab 2 • Pita yang Terbang • Preview
 
 - [x] Hubungkan simpanan setelah Blaze ke pita merah, jembatan, semak, Lili dan tiga kain. Buka butik setelah kain dikembalikan. Racik benang, pakai busana di dunia RPG dan simpan album di cadangan.
 - [x] Tiga lompatan saat angin reda, penyelamatan Gusty, pemulihan oranye, motif Pusaran dan dua pet yang bisa dipilih dan dihias.
-- [ ] Uji pembacaan arah, waktu lompatan, model bergerak dan memori di MatePad. Tinjau arena kincir, adegan penyelamatan dan musik khusus Gusty. Tiup daun saat ini hanya efek visual. Siapkan kelanjutan menuju Hutan Peri.
+- [ ] Uji pembacaan arah, waktu lompatan, model bergerak dan memori di MatePad. Tinjau adegan penyelamatan di perangkat. Tiup daun saat ini hanya efek visual. Siapkan kelanjutan menuju Hutan Peri.
 
 ## Butik Mentari • Pilihan dasar
 

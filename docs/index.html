@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Rainbow Village • Jelajah Dunia</title>
-<link rel="stylesheet" href="game.css?v=wind1">
+<link rel="stylesheet" href="game.css?v=gale1">
 <link rel="preload" as="fetch" href="./Cilik-motion.glb" crossorigin>
 <link rel="modulepreload" href="./three.js">
 <link rel="modulepreload" href="./GLTFLoader.js">
@@ -12,6 +12,9 @@
 <button id="quest">Bab 1</button><div id="place">Desa Pelangi</div>
 <nav><button id="map" data-icon="map">Peta</button><button id="book" data-icon="book">Buku</button><button id="audio" data-icon="music" aria-label="Musik"></button><button id="full" data-icon="full" aria-label="Layar penuh"></button></nav>
 <div id="direction"><b id="needle">➤</b> <span id="dest"></span></div>
+<div id="galeHUD" hidden>
+<span id="lives"></span><div id="galeScore"><strong id="galeTitle"></strong><div><i id="galeClock"></i></div></div>
+<button id="galeBook">Buku</button><button id="castWind">Racik</button><div id="galeHint"></div></div>
 <div id="stick"><i id="nub"></i></div>
 <div id="actions"><button id="car" data-icon="car">Mobil</button><button id="fly" data-icon="fly">Terbang</button><button id="run" data-icon="run">Lari</button><button id="jump" data-icon="jump">Lompat</button></div>
 <button id="view" data-icon="camera" aria-label="Atur kamera"></button>
@@ -21,4 +24,4 @@
 <div id="loading"><section><h1>Rainbow Village</h1><div class="badge"><span aria-hidden="true">♥</span><img src="Cilik.png" alt="" decoding="async"></div>
 <strong id="progress" role="status">Menyiapkan Desa Pelangi…</strong>
 <button id="retry" hidden onclick="location.reload()">Coba lagi</button></section></div>
-</main><script type="module" src="game.js?v=wind1"></script></body></html>
+</main><script type="module" src="game.js?v=gale1"></script></body></html>

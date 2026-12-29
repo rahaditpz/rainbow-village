@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Pertarungan Gusty
+
+- Ganti tantangan waktu terakhir di kebun dengan arena tiga tahap. Lima hati dan kesempatan mengulang tahap saat hati habis. Kemenangan pertama memulihkan oranye dan membuka Gusty serta motif Pusaran. Simpanan lama yang sudah selesai bisa tanding ulang.
+- 21 tes Node lulus di develop. Simulasi sentuh di Chromium lokal dengan posisi dan waktu yang diatur menguji tiga tahap, racikan salah dan benar, penyelamatan serta masuk dan keluar dari tanding ulang. Belum diuji di MatePad. Musik masih mengikuti wilayah.
+
 ## Preview • Pita yang Terbang
 
 - Bab 2 dimulai sesudah gelombang merah. Progres memakai field mentari di simpanan dunia. Butik RPG dan album terpisah dari prototipe. Tombol Pakai membawa gaya pilihan ke model Cilik di desa. Gusty memberi motif Pusaran dan menjadi pilihan di Pet Studio.

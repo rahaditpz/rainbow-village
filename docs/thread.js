@@ -13,7 +13,7 @@ export const hunt=[
  ['Latihan angin','Masuk ke lingkaran di tanah. Ketuk Lompat saat cincin menyala hijau!',-134,2,'Lompat!'],
  ['Pusaran kecil','Lompat saat cincin hijau untuk meniup pusaran pertama!',-140,-2,'Lompat!'],
  ['Pusaran besar','Satu pusaran lagi! Lompat saat cincin hijau.',-149,-3,'Lompat!'],
- ['Selamatkan Gusty','Saat Gusty turun, ketuk Ulurkan selendang agar ia bisa berpegangan!',-145,-1,'Ulurkan selendang'],
+ ['Selamatkan Gusty','Dekati kincir. Masuk arena untuk menolong Gusty dari pusaran!',-145,-1,'Masuk arena'],
  ['Gusty selamat','Oranye sudah kembali! Pilih temanmu di Pet Studio. Bab berikutnya menuju Hutan Peri.']
 ]
 export const canDress=(chapter,step)=>chapter===13&&step>=9
