@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hutan Peri · Rainbow Village</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{background:#141332;margin:0;overflow:hidden;font:800 clamp(13px,2.9vmin,22px) system-ui;color:#fff8dc}
+canvas{display:block;width:100vw;height:100dvh}
+header,footer{position:fixed;left:2.2%;right:2.2%;display:flex;align-items:center;gap:.6em;pointer-events:none}
+header{top:3%}footer{bottom:5%;align-items:end}
+button,article,#pad,#note{font:inherit;border:.11em solid #ffe4a4;border-radius:3em;background:#291d51e6;color:inherit;box-shadow:0 .18em #35195382;padding:.65em 1em}
+button,#pad{pointer-events:auto;cursor:pointer}
+button:active{transform:translateY(.12em)}
+article{margin-right:auto;border-radius:1.35em;padding:.55em 1.15em}
+strong{font-size:1.16em}small{color:#ffdd8f;display:block}
+#pad{width:7.6em;height:7.6em;background:#c9bdff4a;border-color:white;display:grid;place-items:center;margin-right:auto}
+i{width:3.65em;height:3.65em;border-radius:50%;background:radial-gradient(at 40% 28%,white,#c989ff);border:2px solid white;box-shadow:0 .3em #49157580}
+#jump,#wind,dialog button{background:linear-gradient(#ff9ec3,#bc3279);border-color:white;color:white}
+#jump{height:5.4em;width:5.4em;padding:0}
+#note{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);max-width:46%;text-align:center;font-size:.92em;pointer-events:none}
+#wind{background:linear-gradient(#ffea8a,#ffac40);color:#46213a;position:absolute;bottom:7.5em;right:0}
+dialog{color:#482453;background:#fff7e8;border:.32em solid #d095eb;border-radius:2em;text-align:center;width:min(92vw,32em);max-height:91dvh;touch-action:pan-y}
+dialog::backdrop{background:#11082699}dialog p{font-weight:600;line-height:1.45;touch-action:pan-y}
+h2{margin:.2em}
+@media(max-aspect-ratio:1/1){#note{bottom:12em;max-width:92%;width:max-content}header{gap:.3em}button{padding:.65em}#wind{bottom:7em}}
+</style>
+<canvas></canvas>
+<header><article><strong>Hutan Peri</strong><small id="count">Bab 3 · Malam Tanpa Lampu</small></article><button id="music" aria-label="Musik" aria-pressed="false">♫</button><button id="book">Buku</button></header>
+<footer><div id="pad"><i></i></div><button id="wind" hidden>Tiup, Gusty!</button><button id="jump">Lompat</button></footer>
+<div id="note">Menyiapkan hutan…</div>
+<dialog><h2>Buku Mimi</h2><p>Lentera di hutan padam. Yuk, ikuti 8 kunang-kunang! Dekati yang paling terang sampai ia terbang pergi.</p><p>Geser bulatan kiri untuk berjalan. Geser lebih jauh untuk berlari. Usap layar untuk melihat sekeliling. Seberangi jembatan, lalu minta Gusty meniup kabut di dekat pohon ungu.</p><button id="close">Ayo!</button> <button id="reset">Ulangi</button></dialog>
+<audio loop preload="none" src="./sound/fairies.m4a"></audio>
+<script type="module" src="./hutan.js"></script>
+</html>

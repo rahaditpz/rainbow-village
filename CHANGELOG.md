@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Pratinjau • Hutan Peri 3D
+
+- Jalur malam dengan rumah bunga, jamur bercahaya, sungai, jembatan, air terjun dan pohon ungu. Penjaga Cilik memakai Gaun Gusty. Musik Hutan Peri diaktifkan lewat tombol nada. Buku Mimi berisi petunjuk dan tombol ulang.
+- Setelah delapan kunang-kunang, panggil Gusty untuk menyingkap urutan daun, bunga dan bulan. Pratinjau berakhir di sana. Tidak membaca atau menulis progres RPG.
+- 28 tes Node lulus di develop. Simulasi Chromium memeriksa delapan titik dengan memindahkan karakter ke tiap titik, membuka kabut dan melihat lentera. Uji dua sentuhan mencapai titik pertama dengan joystick dan tombol lompat, lalu mengulang dari Buku. Belum diuji pada MatePad fisik.
+
 ## Bab 3 • Ruang Coba Hutan Peri
 
 - Kedua model 3D disetujui. Butik dan pratinjau memakai model yang sama. Gambar hadiah kini berasal dari masing-masing model. Dalam RPG keduanya tetap terkunci sampai misi Bab 3 tersedia.
