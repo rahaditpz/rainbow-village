@@ -56,3 +56,6 @@ aside button{margin:.2em;padding:.5em 1.3em}
 #colors,#colors button{touch-action:none}
 
 .reward #styleName:has(#motifs:not([hidden])) #title{display:none}
+#styles button:has(small) img{height:80%}
+#styles small{position:absolute;bottom:3%;left:0;width:100%;font-size:.88em;color:#592455;text-shadow:0 1px white}
+#tabs button{min-width:0;font-size:.82em}

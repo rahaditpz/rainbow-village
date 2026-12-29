@@ -37,3 +37,11 @@ test('Nomor gaya album lama tetap sama, motif bawaan Bunga',()=>{
  }
  assert.deepEqual(clean({hair:6,motif:4}),base)
 })
+import {gustyDress} from './docs/wardrobe.js'
+test('Selendang lama muncul dan Gaun Gusty menjaga rambut dan aksesori',()=>{
+ const old=clean({hair:3,boot:'#aa3355'})
+ assert.equal(old.scarf,1)
+ const reward=gustyDress({...old,scarf:0,silk:'#abcdef'})
+ assert.deepEqual([reward.dress,reward.motif,reward.hair,reward.boot],[2,3,3,'#aa3355'])
+ assert.deepEqual(clean(JSON.parse(JSON.stringify(reward))),reward)
+})

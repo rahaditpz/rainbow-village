@@ -138,3 +138,5 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 #castWind:disabled{opacity:.65}
 #galeHUD #galeHint{top:auto;bottom:3%;max-width:47%;background:#fff9ef;color:#572653}
 @media(orientation:portrait){#galeScore{top:13%}#galeHUD #galeHint{bottom:29%;max-width:none;width:78%}}
+#skipOrange{position:absolute;z-index:4;top:7%;right:3%;font-size:clamp(13px,1.45vw,21px)}
+#game.movie #bubble{bottom:8%}

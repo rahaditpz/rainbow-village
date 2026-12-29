@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Gaun Gusty dan oranye kembali
+
+- Setelah menjahit, butik membuka Selendang. Pemain dapat mewarnainya dan melepasnya setelah menang. Hadiah Gaun Gusty menambah model ketiga dengan nomor baru. Gaya lama tetap bisa dimuat.
+- Pertarungan memutar lagu Blaze jika musik aktif. Setelah menang, kamera mengikuti Gusty dari kincir ke desa selama sekitar 10 detik waktu game. Dari Gusty selamat, pemain lama bisa memutar adegan atau mencoba gaun tanpa bertanding ulang.
+- 22 tes Node lulus. Simulasi Chromium dengan data tiruan, posisi dan waktu terkontrol mencakup jahit, Pakai, pemutaran audio, kemenangan, adegan, hadiah dan simpanan lama. Belum diuji di MatePad.
+
 ## Preview • Pertarungan Gusty
 
 - Ganti tantangan waktu terakhir di kebun dengan arena tiga tahap. Lima hati dan kesempatan mengulang tahap saat hati habis. Kemenangan pertama memulihkan oranye dan membuka Gusty serta motif Pusaran. Simpanan lama yang sudah selesai bisa tanding ulang.

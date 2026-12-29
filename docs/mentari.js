@@ -1,6 +1,6 @@
 import * as T from './three.js'
 import {piece} from './blaze.js'
-import {ground,obstacles} from './land.js?v=red1'
+import {ground,obstacles} from './land.js?v=sun2'
 import {hunt,calm} from './thread.js'
 import {bloom} from './garden.js?v=rpg1'
 import {squirrel} from './squirrel.js'

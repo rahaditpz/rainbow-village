@@ -110,7 +110,7 @@ export function build(scene){
  for(let s of [-1,1]){
  house(s*13,-13,s<0?red:blue,1.08);house(s*27,-14,s<0?violet:0xff9859,.86)
  house(s*23,14,s<0?0xe666b0:0x57c9bd)
- for(let i=0;i<6;i++){let z=5+i*4.6,x=s*(7+1.1*sin(i));tree(x,z,.75+i*.065,i%2?0xf889b6:0x52bd7c)
+ for(let i=0;i<6;i++){let z=5+i*4.6,x=s*(7+1.1*sin(i));tree(x,z,.75+i*.065,i===0?0xff902e:i%2?0xf889b6:0x52bd7c)
  for(let j=0;j<5;j++)flower(x-s*(1+random()*2),ground(x,z)+.16,z+j*.57,red,.44)}
  }
  rainbow(0,4.8,-16,9)
@@ -118,7 +118,7 @@ export function build(scene){
  obstacles.push([0,0,4.6,6,1])
  cyl(cream,0,4,0,.7,2,.7);cyl(0xffdfa5,0,5,0,2.1,.44,2.1);cyl(0x58d7fc,0,5.28,0,1.9,.19,1.9)
  let jewel=mesh(geo.gem,0x62edff,0,6.7,0);jewel.scale.set(.84,1.44,.84)
- for(let i=0;i<26;i++){let a=i*tau/26;flower(5.3*sin(a),2.89,5.3*cos(a),i%2?red:cream,.6)}
+ for(let i=0;i<26;i++){let a=i*tau/26;flower(5.3*sin(a),2.89,5.3*cos(a),i%2?red:0xff872b,.6)}
  // Windmill and strawberry garden
  let fy=ground(-145,-9);house(-145,-9,0xf25c55,1.05,fy,true)
  let mill=add(new T.Group());mill.position.set(-145,fy+10,-5)
