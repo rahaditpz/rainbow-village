@@ -535,7 +535,9 @@ return svg(['#ff9eb1','#ffce87','#fff09a','#8fe4c6','#b49af9'].map((c,j)=>'<circ
 }
 function home(){leaveStudio()}
 function modal(t,body){
+if(t==='Pesan Mimi')body='<p>'+body+'</p>'
 pop.hidden=false;pop.innerHTML='<div class=panel><h2>'+t+'</h2>'+body+'<p><button onclick="pop.hidden=true">Tutup</button></p></div>'
+if(embedded&&(t==='Pesan Mimi'||t==='Mimi senang!'))parent.studioSpeech?.(pop.querySelector('p'))
 }
 const goods=['Bunga gula','Gaun bintang','Bintang di desa']
 function shop(){

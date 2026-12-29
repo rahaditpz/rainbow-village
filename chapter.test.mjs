@@ -69,3 +69,16 @@ test('Kehabisan hati mengulang dari tahap yang sama',()=>{
  step(s,.05,0,0);assert.equal(s.hp,0)
  restart(s);assert.equal(s.hp,5);assert.equal(s.phase,2);assert.ok(s.mixed)
 })
+import {openings,shotAt} from './docs/intro.js'
+test('Pembuka setiap bab berganti adegan dan berakhir tepat waktu',()=>{
+ assert.equal(openings.length,2)
+ openings.forEach(({shots},id)=>{
+  let t=0
+  shots.forEach(([line,length],i)=>{
+   assert.equal(shotAt(id,t+.001).i,i)
+   assert.equal(shotAt(id,t+length-.001).line,line)
+   t+=length
+  })
+  assert.equal(shotAt(id,t+.001),null)
+ })
+})
