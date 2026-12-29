@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Pembukaan lebih ringan
+
+- Gambar peta 3,55 MB kini diminta ketika pemain membuka Peta. Layar awal memakai potret karakter yang juga dipakai menu. Model Cilik dan dependensi utama dimuat paralel sejak HTML dibaca.
+- Simulasi Chromium lokal 412 × 852, 5 Mbps, latensi 100 ms, cache kosong. Tombol mulai tampil sekitar 6,9 detik pada versi sebelumnya dan 3,8–4,0 detik pada dua uji versi baru. Peta termuat dan indikator hilang. Hasil perangkat asli belum diukur. Sembilan tes Node lulus.
+
 ## Bab 1 • Merah kembali bersama Blaze
 
 - Hanya warna merah latar yang pulih. Gelombang dari air mancur mengembalikan warna bunga, atap dan garis merah pelangi. Karakter serta petunjuk interaktif tetap berwarna.
