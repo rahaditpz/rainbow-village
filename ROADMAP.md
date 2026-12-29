@@ -2,10 +2,15 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 3 • Jalur Hutan Peri
+
+- [x] [Pratinjau Hutan Peri](https://rahaditpz.github.io/rainbow-village/preview/hutan.html) terpisah dari RPG. Delapan kunang-kunang memandu pemain melewati jembatan. Gusty meniup kabut dan lentera berkedip bergantian.
+- [ ] Uji di MatePad. Hubungkan ke akhir Bab 2, gaya pemain, cerita peri tersesat, mantel dan progres RPG. Buat Labirin Lentera dan Arena Spark.
+
 ## Bab 3 • Model busana disetujui
 
 - [x] Mantel Kunang-Kunang dan Gaun Peri disetujui dalam 3D. Butik menampilkan kedua model sebagai hadiah terkunci. [Ruang coba](https://rahaditpz.github.io/rainbow-village/preview/butik.html?gaun=peri) memakai empat bagian warna, album sementara dan simulasi gerak.
-- [ ] Buat Hutan Peri, Labirin Lentera dan Arena Spark. Hubungkan akses mantel setelah Gusty meniup kabut, lalu buka Gaun Peri setelah Spark selamat. Uji di MatePad.
+- [ ] Hubungkan akses mantel setelah Gusty meniup kabut, lalu buka Gaun Peri setelah Spark selamat. Uji di MatePad.
 
 ## Bab 3 • Busana Hutan Peri
 
@@ -26,7 +31,7 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 
 - [x] Gaun Gusty 3D disetujui. Pertahankan model yang sudah ada.
 - [x] [Konsep Hutan Peri, Labirin Lentera dan Arena Spark](konsep/hutan-peri.png) disetujui.
-- [ ] Buat ketiga lingkungan 3D sesuai konsep.
+- [ ] Lanjutkan dari pratinjau Hutan Peri ke Labirin Lentera dan Arena Spark.
 - [x] Desain dasar Spark, Heartlight dan peran Angin Misterius disetujui.
 - [x] Revisi pusaran Angin Misterius disetujui.
 
