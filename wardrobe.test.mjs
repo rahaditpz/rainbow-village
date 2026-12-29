@@ -79,3 +79,13 @@ test('Busana Hutan Peri punya empat warna mandiri dan geometri yang valid',()=>{
   assert.deepEqual(read(),initial)
  }
 })
+import {forestLook} from './docs/wardrobe.js'
+test('Mantel dan Gaun Peri mempertahankan gaya rambut, bot dan empat warna saat dimuat ulang',()=>{
+ for(const dress of [3,4]){
+  const v=forestLook({...base,hair:4,boot:'#333333'},dress)
+  assert.deepEqual([v.cloth,v.edge,v.pattern,v.light],palettes[dress-3])
+  assert.deepEqual([v.hair,v.boot,v.scarf],[4,'#333333',0])
+  v.light='#fcca12'
+  assert.deepEqual(clean(JSON.parse(JSON.stringify(v))),v)
+ }
+})

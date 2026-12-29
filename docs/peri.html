@@ -33,8 +33,8 @@ footer button{font-size:.92em;background:#ffffff18}
 <script type="module">
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {wardrobe,base} from './wardrobe.js'
-import {fairyFashion,palettes} from './fairy-fashion.js'
+import {wardrobe,base} from './wardrobe.js?v=peri1'
+import {palettes} from './fairy-fashion.js'
 const canvas=document.querySelector('canvas'),hint=document.getElementById('hint')
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
 const camera=new T.OrthographicCamera(),scene=new T.Scene()
@@ -59,8 +59,7 @@ scene.add(hero)
 const get=n=>hero.getObjectByName(n)
 get('Mimi').visible=get('Kuas_Pelangi').visible=false
 const style=wardrobe(hero)
-const outfits=[false,true].map(fairyFashion)
-for(const f of outfits)get('Torso').add(f.root)
+
 const mixer=new T.AnimationMixer(hero)
 mixer.clipAction(animations.find(c=>c.name==='Idle')).play()
 const buttons=document.querySelectorAll('nav button'),inputs=document.querySelectorAll('input')
@@ -69,9 +68,9 @@ let hair=0,index=0,angle=0,drag
 function select(i){
  index=i
  buttons.forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
- outfits.forEach((o,j)=>o.root.visible=i===j)
- inputs.forEach((el,j)=>{el.value=colors[i][j];outfits[i].dye(j,el.value)})
- style({...base,hair,dress:3,scarf:0,cloth:colors[i][i?1:2],edge:colors[i][i?0:1]})
+ inputs.forEach((el,j)=>{el.value=colors[i][j]})
+ const [cloth,edge,pattern,light]=colors[i]
+ style({...base,hair,dress:i+3,scarf:0,cloth,edge,pattern,light})
  hint.textContent='Geser untuk memutar · Ketuk warna untuk mencoba'
 }
 buttons.forEach((el,i)=>el.onclick=()=>select(i))
@@ -93,7 +92,7 @@ renderer.setAnimationLoop(ms=>{
  const t=reduced.matches?0:ms*.001
  mixer.update(reduced.matches?0:Math.min(.06,clock.getDelta()))
  hero.rotation.y=angle
- outfits[index].update(t)
+ style.update(t)
  renderer.render(scene,camera)
 })
 </script></html>

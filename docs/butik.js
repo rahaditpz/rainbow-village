@@ -1,17 +1,19 @@
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {wardrobe,gustyDress,clean,saved,key,hairNames,motifs} from './wardrobe.js?v=autumn1'
+import {wardrobe,forestLook,gustyDress,clean,saved,key,hairNames,motifs} from './wardrobe.js?v=peri1'
 import './paint.js'
 const $=id=>document.getElementById(id),main=document.querySelector('main'),dialog=document.querySelector('dialog')
 const {names,paints,mix}=globalThis.villagePaint
 const tabs=[
  ['💇','Rambut',hairNames,{roots:'Pangkal',ends:'Ujung'},'hair'],
- ['👗','Gaun',['Penjaga Cilik','Gaun Mentari','Gaun Gusty'],{cloth:'Kain',edge:'Tepi',pattern:'Motif'},'dress'],
+ ['👗','Gaun',['Penjaga Cilik','Gaun Mentari','Gaun Gusty','Mantel Kunang-Kunang','Gaun Peri'],{cloth:'Kain',edge:'Tepi',pattern:'Motif'},'dress'],
  ['👢','Sepatu',['Bot Bintang'],{boot:'Bot',trim:'Hiasan'}],
  ['🎀','Pita',['Pita Bintang'],{bow:'Pita',star:'Bintang'}],
  ['🧣','Selendang',['Lepas','Selendang Angin'],{silk:'Kain'},'scarf']
 ]
 const embedded=parent!==window&&location.search.includes('rpg=1')
+const fitting=!embedded&&new URLSearchParams(location.search).get('gaun')==='peri'
+const forestParts={cloth:'Kain',edge:'Tepi',pattern:'Lapisan',light:'Cahaya'}
 const showroom=!embedded&&new URLSearchParams(location.search).get('gaun')==='gusty'
 if(showroom){
  main.classList.add('displayGown')
@@ -21,14 +23,19 @@ if(showroom){
  main.append(caption)
 }
 let v=showroom?gustyDress({}):embedded?clean():saved(),tab=1,part='cloth',drops={},past=[],angle=0,mode='Idle',out=false,world,animate,ground,hero,apply,mixer,clips,scene,renderer,friend
-let gusty=false,album=[]
-if(!embedded&&!showroom)try{album=JSON.parse(localStorage.getItem(key+':album')||'[]').slice(0,6).map(clean)}catch{}
+if(fitting){
+ main.classList.add('reward')
+ v=forestLook({},3)
+ main.querySelector('h1').textContent='Ruang Coba Hutan Peri'
+}
+let gusty=fitting,album=[]
+if(!embedded&&!showroom&&!fitting)try{album=JSON.parse(localStorage.getItem(key+':album')||'[]').slice(0,6).map(clean)}catch{}
 function popup(title,body){
  $('heading').textContent=title;$('message').replaceChildren(body)
  if(!dialog.open)dialog.showModal()
 }
 $('close').onclick=()=>dialog.close()
-$('help').onclick=()=>popup('Buku Mimi','Pilih Selendang untuk mewarnai kainnya. Setelah Gusty selamat, cari Gaun Gusty di Gaun. Ketuk gambar untuk mencoba gaya. Pilih bagian. Ketuk cat atau seret ke cermin untuk mencampur warna. Geser karakter untuk memutar. Pakai menyimpan gaya dan membawamu ke desa. Album menyimpan enam gaya favorit. '+(embedded?'Kembali untuk membatalkan perubahan.':'Ini ruang coba terpisah dari misi.')+'')
+$('help').onclick=()=>popup('Buku Mimi','Mantel Kunang-Kunang membantu peri mengikutimu. Gaun Peri adalah hadiah dari Spark. Pilih Selendang untuk mewarnai kainnya. Setelah Gusty selamat, cari Gaun Gusty di Gaun. Ketuk gambar untuk mencoba gaya. Pilih bagian. Ketuk cat atau seret ke cermin untuk mencampur warna. Geser karakter untuk memutar. Pakai menyimpan gaya dan membawamu ke desa. Album menyimpan enam gaya favorit. '+(fitting?'Di ruang coba, gaya hilang saat halaman dimuat ulang.':embedded?'Kembali untuk membatalkan perubahan.':'Ini ruang coba terpisah dari misi.')+'')
 function button(parent,label,fn){
  const b=document.createElement('button');b.innerHTML=label;b.onclick=fn;parent.append(b);return b
 }
@@ -63,16 +70,19 @@ function thumbs(){
  function capture(look,i){
   apply(look)
   const [h,x,y]=[[1.34,0,1.53],[1.14,0,.89],[.77,.03,.32],[.43,.185,1.73],[2.21,0,.97],[.93,0,1.1]][i]
-  fit(h,x,y,6,1);renderer.render(scene,camera)
+  fit(look.dress>=3&&i===1?1.51:h,x,y,6,1);renderer.render(scene,camera)
   ctx.clearRect(0,0,176,176);ctx.drawImage(renderer.domElement,0,0,176,176)
   return temp.toDataURL()
  }
- const images=tabs.map((t,i)=>()=>t[2].map((_,j)=>capture(i===1&&j===2?gustyDress({hair:1}):{...clean(),[t[4]]:j,hair:i===0?j:1},i===4?5:i)))
+ const images=tabs.map((t,i)=>()=>t[2].map((_,j)=>capture(i===1&&j>=3?forestLook({hair:1},j):i===1&&j===2?gustyDress({hair:1}):{...clean(),[t[4]]:j,hair:i===0?j:1},i===4?5:i)))
  return {images,capture}
 }
 let preview
 function refresh(){
  const t=tabs[tab]
+ const forest=tab===1&&v.dress>=3
+ const parts=forest?forestParts:t[3]
+ if(!Object.hasOwn(parts,part))part=Object.keys(parts)[0]
  if(typeof preview.images[tab]==='function'){
   const prev=hero.rotation.y
   hero.rotation.y=0;friend.visible=false
@@ -84,9 +94,9 @@ function refresh(){
  for(const [i,b] of [...$('tabs').children].entries())b.classList.toggle('on',i===tab)
  $('styles').replaceChildren()
  $('styles').classList.toggle('hair',tab===0)
- $('motifs').hidden=tab!==1
+ $('motifs').hidden=tab!==1||forest
  $('motifs').replaceChildren()
- if(tab===1)(gusty?[...motifs,'Pusaran']:motifs).forEach((label,i)=>{
+ if(tab===1&&!forest)(gusty?[...motifs,'Pusaran']:motifs).forEach((label,i)=>{
   const b=button($('motifs'),['✿ ','★ ','● ','🌀 '][i]+label,()=>{
    if(i!==v.motif){remember();v.motif=i}
    part='pattern';refresh()
@@ -95,6 +105,11 @@ function refresh(){
  })
  const current=v[t[4]]||0
  t[2].forEach((name,i)=>{
+  if(tab===1&&i>=3&&!fitting){
+   const hint=i===3?'Ikuti kunang-kunang dan bantu Gusty membuka jalan di Hutan Peri.':'Selamatkan Spark untuk mendapat gaun ini.'
+   button($('styles'),'<img alt="'+name+'" src="'+preview.images[1][i]+'"><span>🔒</span>',()=>popup(name,'Bab 3 segera hadir. '+hint)).className='lock'
+   return
+  }
   if(tab===1&&i===2&&!gusty){
    button($('styles'),'<img alt="Gaun Gusty" src="'+preview.images[1][2]+'"><span>🔒</span>',()=>popup('Gaun Gusty','Selamatkan Gusty di kincir untuk mendapat gaun ini!')).className='lock'
    return
@@ -102,18 +117,26 @@ function refresh(){
   if(tab===4&&!gusty&&!i)return
   const b=button($('styles'),'<img alt="'+name+'" src="'+preview.images[tab][i]+'">',()=>{
    if(t[4]&&current!==i){remember()
-    if(tab===1&&i===2){v=gustyDress(v);for(const k of ['cloth','pattern','edge'])delete drops[k]}
+    if(tab===1&&(i>=2||current>=3)){
+     if(i>=3)v=forestLook(v,i)
+     else if(i===2)v=gustyDress(v)
+     else {
+      const {cloth,edge,pattern}=clean()
+      v={...v,dress:i,cloth,edge,pattern,motif:0}
+     }
+     for(const k of Object.keys(forestParts))delete drops[k]
+    }
     else v[t[4]]=i
     refresh()}
   })
   if(tab===0)b.append(name)
-  if(tab===1||tab===4){const label=document.createElement('small');label.textContent=name;b.append(label)}
+  if(tab===1||tab===4){const label=document.createElement('small');label.textContent=tab===1?['Cilik','Mentari','Gusty','Mantel','Peri'][i]:name;b.append(label)}
   if(current===i)b.className='on'
  })
- if(tab===1)button($('styles'),'<img alt="Gaun Peri" src="'+preview.images[1][1]+'"><span>🔒</span>',()=>popup('Gaun Peri','Bantu peri di Hutan Peri pada Bab 3 untuk mendapatkan gaun ini.')).className='lock'
+
  $('title').textContent='✿  '+t[2][current]+'  ✿'
  $('parts').replaceChildren()
- for(const [k,label] of Object.entries(t[3]))button($('parts'),label,()=>{part=k;refresh()}).className=part===k?'on':''
+ for(const [k,label] of Object.entries(parts))button($('parts'),label,()=>{part=k;refresh()}).className=part===k?'on':''
  $('recipe').innerHTML=((drops[part]||[]).map(i=>'<i style="background:rgb('+paints[i]+')"></i>').join('')||'Campur warna')+' → <i style="background:'+v[part]+'"></i>'
  $('undo').disabled=!past.length
 }
@@ -122,7 +145,7 @@ function openAlbum(){
  const row=document.createElement('div')
  function save(i){
   const list=album.slice();list[i]={...v}
-  try{if(embedded)parent.keepAlbum(list);else localStorage.setItem(key+':album',JSON.stringify(list));album=list;openAlbum()}catch{popup('Mimi','Album belum bisa disimpan di perangkat ini.')}
+  try{if(embedded)parent.keepAlbum(list);else if(!fitting)localStorage.setItem(key+':album',JSON.stringify(list));album=list;openAlbum()}catch{popup('Mimi','Album belum bisa disimpan di perangkat ini.')}
  }
  resetPose()
  album.forEach((look,i)=>{
@@ -210,7 +233,7 @@ async function start(){
  window.onresize=resize
  tabs.forEach(([icon,n],i)=>button($('tabs'),'<span>'+icon+'</span>'+n,()=>{tab=i;part=Object.keys(tabs[i][3])[0];refresh()}))
  colorButtons()
- $('clear').onclick=()=>{remember();drops[part]=[];v[part]=clean()[part];refresh()}
+ $('clear').onclick=()=>{remember();drops[part]=[];v[part]=(tab===1&&v.dress>=3?forestLook(v,v.dress):clean())[part];refresh()}
  $('undo').onclick=()=>{if(past.length){({v,drops,part,tab}=past.pop());refresh()}}
  $('prev').onclick=()=>angle-=Math.PI/4
  $('next').onclick=()=>angle+=Math.PI/4
@@ -221,6 +244,7 @@ async function start(){
  $('album').onclick=openAlbum
  $('wear').onclick=()=>{
   if(embedded)return parent.finishLook(v)
+  if(fitting)return village()
   try{localStorage.setItem(key,JSON.stringify(v))}catch{return popup('Mimi','Gaya belum bisa disimpan. Periksa penyimpanan perangkatmu.')}
   village()
  }
@@ -247,6 +271,7 @@ async function start(){
  }
  renderer.setAnimationLoop(t=>{
   if(embedded&&!frameElement?.offsetWidth)return
+  apply.update(t*.001)
   mixer.update(Math.min(.06,clock.getDelta()))
   hero.rotation.y=angle
   if(out){

@@ -1,9 +1,10 @@
+import {fairyFashion,palettes} from './fairy-fashion.js'
 import {autumn} from './gusty-dress.js'
 import * as T from './three.js'
 export const hairNames=['Ombak','Cepol','Kepang','Kuncir','Bob','Tinggi']
 export const motifs=['Bunga','Bintang','Mutiara']
-const lengths={hair:hairNames.length,dress:3,scarf:2,motif:motifs.length+1}
-export const base={scarf:1,silk:"#ff731c",motif:0,hair:0,dress:1,roots:'#773cb9',ends:'#c06bdf',cloth:'#ffbf26',edge:'#fff4d9',pattern:'#fffefa',boot:'#9357cd',trim:'#ffe090',bow:'#ff4492',star:'#ffca20'}
+const lengths={hair:hairNames.length,dress:5,scarf:2,motif:motifs.length+1}
+export const base={light:"#ffdb4b",scarf:1,silk:"#ff731c",motif:0,hair:0,dress:1,roots:'#773cb9',ends:'#c06bdf',cloth:'#ffbf26',edge:'#fff4d9',pattern:'#fffefa',boot:'#9357cd',trim:'#ffe090',bow:'#ff4492',star:'#ffca20'}
 export const key='rv:mentari:study:1'
 export function clean(raw){
  const v={...base}
@@ -15,6 +16,10 @@ export function clean(raw){
 }
 export function gustyDress(look){
  return {...clean(look),dress:2,motif:3,cloth:'#ff8735',edge:'#ffd15c',pattern:'#fff5ce'}
+}
+export function forestLook(look,dress){
+ const [cloth,edge,pattern,light]=palettes[dress-3]
+ return {...clean(look),dress,scarf:0,cloth,edge,pattern,light}
 }
 export function saved(){
  try{return clean(JSON.parse(localStorage.getItem(key)))}catch{return clean()}
@@ -235,7 +240,26 @@ export function wardrobe(root){
   return group
  }))
  const badge=new T.Group();skirt.add(badge);badge.position.set(0,.058,.201);flower(badge,.066,'#ffcd25');badge.children[8].material=mat('#9c4b24')
- return v=>{
+ const forest=[]
+ let active
+ function apply(v){
+  active=null
+  if(v.dress===3||v.dress===4){
+   if(!forest[v.dress]){
+    const item=fairyFashion(v.dress===4)
+    torso.add(item.root)
+    forest[v.dress]=item
+   }
+   active=forest[v.dress]
+   active.dye(0,v.cloth)
+   active.dye(1,v.edge)
+   active.dye(2,v.pattern)
+   active.dye(3,v.light)
+   active.update(0)
+   // Match the original GLB bodice and collar to the outer layers.
+   v={...v,cloth:v.dress===4?v.edge:v.pattern,edge:v.dress===4?v.cloth:v.edge}
+  }
+  forest.forEach(item=>item.root.visible=item===active)
   cuts.forEach((group,i)=>group.visible=i===v.hair)
   patterns.forEach((row,d)=>row.forEach((group,i)=>group.visible=d===v.dress&&i===v.motif))
   skirt.visible=v.dress===1
@@ -246,4 +270,6 @@ export function wardrobe(root){
   const bag=get('Daisy_bag');if(bag)bag.visible=!v.dress
   for(const fn of jobs)fn(v)
  }
+ apply.update=t=>active?.update(t)
+ return apply
 }

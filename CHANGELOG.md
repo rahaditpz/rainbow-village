@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 3 • Ruang Coba Hutan Peri
+
+- Kedua model 3D disetujui. Butik dan pratinjau memakai model yang sama. Gambar hadiah kini berasal dari masing-masing model. Dalam RPG keduanya tetap terkunci sampai misi Bab 3 tersedia.
+- Nomor busana lama tetap. Mantel memakai nomor 3 dan Gaun Peri nomor 4. Warna cahaya terpisah dari kain, tepi dan lapisan. Ruang coba terpisah tidak menulis ke penyimpanan pemain.
+- 26 tes Node lulus di develop. Simulasi Chromium mencakup pencampuran, album sementara, gerakan di desa, kunci hadiah dan pratinjau. Belum diuji di perangkat fisik.
+
 ## Pratinjau • Busana Hutan Peri
 
 - Konsep Mantel Kunang-Kunang dan Gaun Peri disetujui. Pratinjau terpisah menampilkan lentera, tiga kunang-kunang, kelopak bertingkat dan pita belakang. Empat warna per busana berlaku selama halaman terbuka. Progres game tetap utuh.

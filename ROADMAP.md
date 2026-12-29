@@ -2,10 +2,15 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 3 • Model busana disetujui
+
+- [x] Mantel Kunang-Kunang dan Gaun Peri disetujui dalam 3D. Butik menampilkan kedua model sebagai hadiah terkunci. [Ruang coba](https://rahaditpz.github.io/rainbow-village/preview/butik.html?gaun=peri) memakai empat bagian warna, album sementara dan simulasi gerak.
+- [ ] Buat Hutan Peri, Labirin Lentera dan Arena Spark. Hubungkan akses mantel setelah Gusty meniup kabut, lalu buka Gaun Peri setelah Spark selamat. Uji di MatePad.
+
 ## Bab 3 • Busana Hutan Peri
 
 - [x] [Konsep kedua busana](konsep/busana-peri.png) disetujui. Buat [pratinjau 3D](https://rahaditpz.github.io/rainbow-village/preview/peri.html) pada Penjaga Cilik dengan rambut Ombak dan Cepol.
-- [ ] Tinjau model 3D di MatePad sebelum menghubungkan mantel ke Labirin Lentera dan gaun hadiah Spark ke Fashion Studio.
+- [x] Model 3D kedua busana disetujui.
 
 ## Bab 3 • Persetujuan Spark dan usulan busana
 
