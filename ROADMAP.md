@@ -2,6 +2,12 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 2 • Pita yang Terbang • Preview
+
+- [x] Hubungkan simpanan setelah Blaze ke pita merah, jembatan, semak, Lili dan tiga kain. Buka butik setelah kain dikembalikan. Racik benang, pakai busana di dunia RPG dan simpan album di cadangan.
+- [x] Tiga lompatan saat angin reda, penyelamatan Gusty, pemulihan oranye, motif Pusaran dan dua pet yang bisa dipilih dan dihias.
+- [ ] Uji pembacaan arah, waktu lompatan, model bergerak dan memori di MatePad. Tinjau arena kincir, adegan penyelamatan dan musik khusus Gusty. Tiup daun saat ini hanya efek visual. Siapkan kelanjutan menuju Hutan Peri.
+
 ## Butik Mentari • Pilihan dasar
 
 - [x] Enam gaya rambut, dua potongan gaun dengan tiga motif, satu bot dan satu pita. Cat bisa diketuk atau diseret untuk mewarnai bagian aktif.
@@ -10,11 +16,12 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 ## Butik Mentari • Prototipe terpisah
 
 - [x] [Cermin interaktif](https://rahaditpz.github.io/rainbow-village/preview/butik.html) dengan enam gaya rambut, dua gaun, cat per bagian dan album. Model yang sama berpindah ke panggung desa untuk menguji gerakan.
-- [ ] Tinjau [hasil render](https://rahaditpz.github.io/rainbow-village/preview/mentari/) dan uji sentuhan di MatePad. Cek perpotongan pakaian saat bergerak. Integrasi misi, penyimpanan RPG dan busana lain menunggu tinjauan.
+- [ ] Tinjau [hasil render](https://rahaditpz.github.io/rainbow-village/preview/mentari/) dan uji sentuhan di MatePad. Cek perpotongan pakaian saat bergerak. Busana lain menunggu tinjauan.
 
 ## Hadiah Fashion Studio • Arah disetujui
 
-- [ ] Buka Fashion Studio setelah menolong penjahit di Bab 2. Sesuaikan petunjuk di Tas dan Buku. Tambahkan [koleksi busana per bab](FASE-1.md#koleksi-busana-per-bab) hingga Bab 7.
+- [x] Buka Fashion Studio setelah menolong penjahit di Bab 2. Sesuaikan petunjuk di Tas dan Buku.
+- [ ] Tambahkan [koleksi busana per bab](FASE-1.md#koleksi-busana-per-bab) hingga Bab 7.
 - [ ] Uji penampilan setelah menyimpan, kembali ke dunia 3D dan membuka ulang permainan. Cocokkan rambut, warna, pakaian, sepatu dan aksesori dengan pilihan di Studio.
 - [ ] Uji pemahaman misi Bab 2 sebelum produksi.
 
@@ -71,7 +78,7 @@ Keputusan ini menggantikan pilihan mode bebas, kendaraan dan akses Studio di ver
 - [x] Tas Ajaib menampilkan Studio yang belum terbuka dalam warna abu-abu dengan petunjuk. Mimi punya tubuh, nama dan dialog, termasuk sesudah kemenangan.
 - [x] Blaze menjadi pendamping setelah menang. Pet Studio mengatur nama, warna, motif, aksesori dan pilihan ikut atau istirahat. Elus, main dan kue mendapat respons singkat. Fire Spark membuka semak berduri dan hadiah mahkota.
 - [ ] Hubungkan kue ke inventaris Bakery. Tambahkan sayap, jejak, bantuan tempur dan pergantian antarpet saat tersedia lebih dari satu boss.
-- [ ] Usulan Bab 2 di Kebun Mentari. Bantu penjahit bersama Blaze, buka Fashion Studio, buat selendang dan selamatkan Gusty di kincir.
+- [x] Bab 2 di Kebun Mentari. Bantu penjahit bersama Blaze, buka Fashion Studio, buat selendang dan selamatkan Gusty di kincir.
 - [ ] Bab 3 menambah motif kunang-kunang. Bab 4 membuka Magic Lab untuk ramuan. Pet berasal dari boss. Bahan quest dicari di dunia, kreasi biasa tidak menghabiskan persediaan.
 - [ ] Kemampuan pet berikutnya mencakup angin Gusty, cahaya Spark, akar Thorn, air Aqua, penglihatan bulan Eclipse dan portal Tempest. Buat rahasia di wilayah lama untuk tiap kemampuan.
 - [ ] Variasikan dungeon berikutnya dengan pola dan cahaya, menyelam, cermin, terbang lalu gabungan kemampuan. Gunakan musik khusus per boss setelah persetujuan.

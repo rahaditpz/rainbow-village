@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Pita yang Terbang
+
+- Bab 2 dimulai sesudah gelombang merah. Progres memakai field mentari di simpanan dunia. Butik RPG dan album terpisah dari prototipe. Tombol Pakai membawa gaya pilihan ke model Cilik di desa. Gusty memberi motif Pusaran dan menjadi pilihan di Pet Studio.
+- 18 tes Node di develop lulus. Simulasi Chromium lokal memakai data tiruan dan input gerak melalui kode game untuk menempuh jalur. Waktu angin dikondisikan untuk menguji aksi. Periksa muat ulang, pet, motif hadiah serta progres Color Lab dan Bakery. Belum diuji di perangkat fisik. Bab 2 memakai tantangan waktu di kebun dan musik wilayah yang ada.
+
 ## Butik Mentari • Enam gaya rambut dan seret cat
 
 - Lengkapi empat potongan rambut dan tiga motif sesuai Studio lama. Nomor Ombak dan Cepol dipertahankan untuk album lama. Palet mendukung ketuk serta seret ke cermin atau hasil campuran.

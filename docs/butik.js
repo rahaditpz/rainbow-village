@@ -1,6 +1,6 @@
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {wardrobe,clean,saved,key,hairNames,motifs} from './wardrobe.js?v=cuts2'
+import {wardrobe,clean,saved,key,hairNames,motifs} from './wardrobe.js?v=wind1'
 import './paint.js'
 const $=id=>document.getElementById(id),main=document.querySelector('main'),dialog=document.querySelector('dialog')
 const {names,paints,mix}=globalThis.villagePaint
@@ -10,15 +10,16 @@ const tabs=[
  ['👢','Sepatu',['Bot Bintang'],{boot:'Bot',trim:'Hiasan'}],
  ['🎀','Pita',['Pita Bintang'],{bow:'Pita',star:'Bintang'}]
 ]
-let v=saved(),tab=1,part='cloth',drops={},past=[],angle=0,mode='Idle',out=false,world,animate,ground,hero,apply,mixer,clips,scene,renderer,friend
-let album=[]
-try{album=JSON.parse(localStorage.getItem(key+':album')||'[]').slice(0,6).map(clean)}catch{}
+const embedded=parent!==window&&location.search.includes('rpg=1')
+let v=embedded?clean():saved(),tab=1,part='cloth',drops={},past=[],angle=0,mode='Idle',out=false,world,animate,ground,hero,apply,mixer,clips,scene,renderer,friend
+let gusty=false,album=[]
+if(!embedded)try{album=JSON.parse(localStorage.getItem(key+':album')||'[]').slice(0,6).map(clean)}catch{}
 function popup(title,body){
  $('heading').textContent=title;$('message').replaceChildren(body)
  if(!dialog.open)dialog.showModal()
 }
 $('close').onclick=()=>dialog.close()
-$('help').onclick=()=>popup('Buku Mimi','Ketuk gambar untuk mencoba gaya. Pilih bagian. Ketuk cat atau seret ke cermin untuk mencampur warna. Geser karakter untuk memutar. Pakai menyimpan gaya dan membawamu ke desa. Album menyimpan enam gaya favorit. Ini ruang coba terpisah dari misi.')
+$('help').onclick=()=>popup('Buku Mimi','Ketuk gambar untuk mencoba gaya. Pilih bagian. Ketuk cat atau seret ke cermin untuk mencampur warna. Geser karakter untuk memutar. Pakai menyimpan gaya dan membawamu ke desa. Album menyimpan enam gaya favorit. '+(embedded?'Kembali untuk membatalkan perubahan.':'Ini ruang coba terpisah dari misi.')+'')
 function button(parent,label,fn){
  const b=document.createElement('button');b.innerHTML=label;b.onclick=fn;parent.append(b);return b
 }
@@ -74,8 +75,8 @@ function refresh(){
  $('styles').classList.toggle('hair',tab===0)
  $('motifs').hidden=tab!==1
  $('motifs').replaceChildren()
- if(tab===1)motifs.forEach((label,i)=>{
-  const b=button($('motifs'),['✿ ','★ ','● '][i]+label,()=>{
+ if(tab===1)(gusty?[...motifs,'Pusaran']:motifs).forEach((label,i)=>{
+  const b=button($('motifs'),['✿ ','★ ','● ','🌀 '][i]+label,()=>{
    if(i!==v.motif){remember();v.motif=i}
    part='pattern';refresh()
   })
@@ -101,7 +102,7 @@ function openAlbum(){
  const row=document.createElement('div')
  function save(i){
   const list=album.slice();list[i]={...v}
-  try{localStorage.setItem(key+':album',JSON.stringify(list));album=list;openAlbum()}catch{popup('Mimi','Album belum bisa disimpan di perangkat ini.')}
+  try{if(embedded)parent.keepAlbum(list);else localStorage.setItem(key+':album',JSON.stringify(list));album=list;openAlbum()}catch{popup('Mimi','Album belum bisa disimpan di perangkat ini.')}
  }
  resetPose()
  album.forEach((look,i)=>{
@@ -199,10 +200,14 @@ async function start(){
  $('mirror').onlostpointercapture=()=>drag=null
  $('album').onclick=openAlbum
  $('wear').onclick=()=>{
+  if(embedded)return parent.finishLook(v)
   try{localStorage.setItem(key,JSON.stringify(v))}catch{return popup('Mimi','Gaya belum bisa disimpan. Periksa penyimpanan perangkatmu.')}
   village()
  }
- $('village').onclick=village
+ if(embedded){
+  $('village').textContent='← Kembali'
+  $('village').onclick=()=>parent.finishLook()
+ }else $('village').onclick=village
  $('back').onclick=()=>{
   out=false;hero.position.set(0,0,0);scene.add(hero);main.classList.remove('view')
   document.querySelector('aside').hidden=true;reset();resize();refresh()
@@ -210,7 +215,15 @@ async function start(){
  for(const n of ['Idle','Run','Jump'])$(n.toLowerCase()).onclick=()=>act(n)
  refresh();$('loading').hidden=true
  const clock=new T.Clock()
+ if(embedded){
+  window.tryOn=(look,list,won)=>{
+   gusty=won;main.classList.toggle('reward',won);album=list.map(clean);v=clean(look);reset();tab=1;part='cloth'
+   dialog.close();resize();refresh()
+  }
+  parent.mirrorReady()
+ }
  renderer.setAnimationLoop(t=>{
+  if(embedded&&!frameElement?.offsetWidth)return
   mixer.update(Math.min(.06,clock.getDelta()))
   hero.rotation.y=angle
   if(out){

@@ -35,5 +35,5 @@ test('Nomor gaya album lama tetap sama, motif bawaan Bunga',()=>{
   assert.equal(hairNames[look.hair],name)
   assert.equal(motifs[look.motif],'Bunga')
  }
- assert.deepEqual(clean({hair:6,motif:3}),base)
+ assert.deepEqual(clean({hair:6,motif:4}),base)
 })

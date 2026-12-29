@@ -57,7 +57,7 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 .atlas .pin b{position:absolute;left:50%;bottom:74%;transform:translateX(-50%);font-size:1em}
 .atlas .ready~.pin span{opacity:0}
 #workSheet{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:#ffeef8}
-#work{display:block;width:100%;height:100%;border:0}
+#work,#boutique{display:block;width:100%;height:100%;border:0}
 #preparing{display:grid;place-content:center;justify-items:center;gap:1rem;height:100%}
 .atlas section{position:relative}
 .pin{position:absolute;transform:translate(-50%,-50%);background:transparent;box-shadow:none;border:none;width:23%;height:19%;padding:0}
@@ -111,7 +111,7 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 .salon button.primary{background:linear-gradient(#a761da,#7838af);color:white;box-shadow:0 3px #552584}
 #friends{width:88%;align-self:flex-start}
 #friends button{position:relative;background:#ede4f4;padding:.15em;color:#58436c;width:13%;border-radius:28%;min-height:0}
-#friends button:first-child{background:#ffebae;color:#fb662f}
+#friends button.selected{background:#ffebae;color:#fb662f}
 #friends svg{width:100%;max-height:3em}
 #friends small{position:absolute;right:-.28em;bottom:-.2em;font-size:.78em}
 #recipe{min-height:2.7em;margin-bottom:.45em;background:#f9e6f1;border-radius:2em}
@@ -125,3 +125,4 @@ h2{margin:3px 40px 18px}p{line-height:1.5}
 #style{gap:.3em;flex-wrap:wrap}
 #style button{font-size:.92em;padding-inline:.52em}
 @media(orientation:portrait){.salon{display:flex;flex-direction:column;gap:1em}.petRight{min-height:0;gap:1em}.petLeft{display:grid;grid-template-columns:48% 50%}#petView{grid-area:1/1/5/2;max-height:29vh}.petLeft strong{margin-right:2em}#friends{align-self:center}#petName{justify-self:center}}
+#hud #interact.readyWind{background:#b7ffae;color:#194529;box-shadow:0 4px #318844}

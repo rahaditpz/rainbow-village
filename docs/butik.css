@@ -54,3 +54,5 @@ aside button{margin:.2em;padding:.5em 1.3em}
 .mixing #recipe{background:#ffffff99;border-radius:2em}
 #styles.hair button.on{background:linear-gradient(#ff85ac,#c92268);text-shadow:0 1px #851d44}
 #colors,#colors button{touch-action:none}
+
+.reward #styleName:has(#motifs:not([hidden])) #title{display:none}

@@ -2,6 +2,10 @@
 
 **Disetujui** — Studio terbuka setelah menolong penjahit di Bab 2. [Koleksi per bab](FASE-1.md#koleksi-busana-per-bab) berlanjut sampai Bab 7. Gaya dan warna yang disimpan harus tampil di dunia 3D. Rincian berikut masih draf desain.
 
+## Integrasi Bab 2 di preview
+
+Butik RPG membaca gaya aktif dan album dari simpanan dunia. Prototipe mandiri memakai slot lain. Kembalikan tiga kain ke Lili untuk membuka butik. Setelah membuat benang oranye, pilih warna pakaian sesuka hati. Pakai menerapkan pilihan pada karakter dan memberi selendang. Menyelamatkan Gusty menambah motif Pusaran pada kedua gaun.
+
 ## Pilihan dasar di prototipe
 
 Kepang, Kuncir, Bob, Cepol, Ombak dan Tinggi tersedia bersama dua gaun dengan pilihan Bunga, Bintang dan Mutiara. Bot dan pita masing-masing satu model. Pilih bagian lalu ketuk cat atau seret ke cermin maupun contoh warna. Melepas di luar sasaran membatalkan tetesan. Pilihan tambahan di bagian usulan tetap rencana.

@@ -1,12 +1,13 @@
 import './paint.js'
-import {collection} from './companions.js'
+import {collection} from './companions.js?v=wind1'
+import {squirrel} from './squirrel.js'
 import * as T from './three.js'
 import {piece,fox} from './blaze.js'
-import {petState} from './rpg.js?v=craft1'
+import {petState} from './rpg.js?v=wind1'
 import {bloom} from './garden.js?v=rpg1'
 const $=id=>document.getElementById(id)
-export function companion(){
- const f=fox(false),head=f.children[0],parts=[]
+export function companion(wind=false){
+ const f=wind?squirrel():fox(false),head=f.children[0],parts=[]
  f.traverse(o=>{
   if(!o.material)return
   const slot=({0xff6236:'coat',0xff8830:'tail'})[o.material.color.getHex()]||
@@ -44,19 +45,19 @@ export function companion(){
  }
  return f
 }
-export function petStudio(renderer,pet,show,commit,restore){
+export function petStudio(renderer,pet,show,commit,restore,wind=false,both=false,switchPet){
  const draft={...pet}
  show(`<div class="salon">
  <div class="petLeft"><strong>Pet Studio</strong>
- <canvas width="420" height="360" id="petView" aria-label="Elus Blaze"></canvas>
+ <canvas width="420" height="360" id="petView" aria-label="Elus ${wind?'Gusty':'Blaze'}"></canvas>
  <input aria-label="Nama pet" maxlength="14" id="petName">
- <button id="petActive"></button><p id="petHint" aria-live="polite">🔥 Fire Spark · Buka semak berduri</p></div>
- <div class="petRight"><div id="friends">${collection()}</div>
+ <button id="petActive"></button><p id="petHint" aria-live="polite">${wind?'🍃 Angin Gusty · Tiup daun':'🔥 Fire Spark · Buka semak berduri'}</p></div>
+ <div class="petRight"><div id="friends">${collection(both,Number(wind))}</div>
  <div class="picks" id="part"></div><div class="picks" id="style"></div>
  <div id="paintBox"><div id="recipe"></div><div id="palette"></div></div>
  <div class="picks" id="petActions"><button id="undoPet">Urungkan</button><button id="clearPet">Bersihkan</button><button class="primary" id="petSave">Simpan</button></div></div></div>`)
  $('panel').classList.add('petPanel')
- const preview=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.1,15),p=companion()
+ const preview=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.1,15),p=companion(wind)
  const light=new T.DirectionalLight(0xfff9ee,2);light.position.set(2,5,5)
  preview.add(p,light,new T.HemisphereLight(0xffffff,0xffdeed,2))
  preview.background=new T.Color(0xffedef)
@@ -79,6 +80,11 @@ export function petStudio(renderer,pet,show,commit,restore){
  const hint=t=>$('petHint').textContent=t
  for(const el of $('friends').children)el.onclick=()=>{
   const i=Number(el.dataset.pet)
+  if(both&&i<2){
+   if(i!==Number(wind))switchPet(i)
+   else hint(i?'Gusty · Angin menerbangkan daun!':'Blaze · Fire Spark membuka semak berduri.')
+   return
+  }
   hint(i?el.title+' · Terkunci sampai Bab '+(i+1):'Blaze · Fire Spark membuka semak berduri.')
  }
  canvas.onclick=()=>react('💕 Aah, enak sekali!')

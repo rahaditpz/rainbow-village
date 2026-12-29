@@ -43,3 +43,19 @@ test('Racikan Pet dan Color Lab memperhitungkan jumlah tetes',()=>{
  assert.deepEqual(mix([0,3]),[250,154,166])
  assert.notDeepEqual(mix([0,2,2]),mix([0,2]))
 })
+import {threadStep,canDress,threadOK,calm,hunt} from './docs/thread.js'
+test('Bab 2 tetap terpisah dari titik simpan Blaze',()=>{
+ assert.equal(threadStep(undefined),0)
+ for(let mentari=0;mentari<hunt.length;mentari++){
+  const data={...save,world:{...world,chapter:13,mentari,look:{cloth:'#ffeebb'},looks:[],secondPet:petState({name:'Gusty'})}}
+  assert.deepEqual(parseBackup(JSON.stringify(data)),data)
+  assert.equal(canDress(13,mentari),mentari>=9)
+  assert.equal(canDress(12,mentari),false)
+ }
+ for(const mentari of [-1,15,'9',1.2])assert.throws(()=>parseBackup(JSON.stringify({...save,world:{...world,mentari}})))
+})
+test('Benang oranye dan jendela angin',()=>{
+ for(const d of [[0,1],[1,0]])assert.ok(threadOK(d))
+ for(const d of [[0],[0,2],[0,0],[0,1,2]])assert.ok(!threadOK(d))
+ assert.equal(calm(1),false);assert.equal(calm(3),true);assert.equal(calm(5),false)
+})
