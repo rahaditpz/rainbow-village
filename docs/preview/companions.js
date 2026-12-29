@@ -8,6 +8,6 @@ const figures=[
  ['Eclipse','<path d="M9 5L20 13 28 13 37 5 36 21Q39 28 30 32L33 42 12 42 16 32Q6 29 8 20Z M25 42Q43 47 41 31C35 12 55 10 49 21Q44 24 47 31 52 49 26 46Z"/>'],
  ['Tempest','<path d="M16 35Q1 35 2 43L6 27 1 18 15 24 20 30 19 22 12 5 23 13 26 3 29 13 40 5 33 22 32 30 37 24 51 18 46 27 50 43Q47 35 36 35L32 44 20 44Z"/>']
 ]
-export function collection(){
- return figures.map(([name,path],i)=>`<button type="button" aria-label="${name}${i?' terkunci':''}" title="${name}" data-pet="${i}"><svg viewBox="0 0 52 52" fill="currentColor">${path}</svg>${i?'<small>🔒</small>':''}</button>`).join('')
+export function collection(open=false,chosen=0){
+ return figures.map(([name,path],i)=>`<button class="${i===chosen?'selected':''}" type="button" aria-label="${name}${i>Number(open)?' terkunci':''}" title="${name}" data-pet="${i}"><svg viewBox="0 0 52 52" fill="currentColor">${path}</svg>${i>Number(open)?'<small>🔒</small>':''}</button>`).join('')
 }

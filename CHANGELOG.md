@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Preview • Pita yang Terbang
+
+- Bab 2 dimulai sesudah gelombang merah. Progres memakai field mentari di simpanan dunia. Butik RPG dan album terpisah dari prototipe. Tombol Pakai membawa gaya pilihan ke model Cilik di desa. Gusty memberi motif Pusaran dan menjadi pilihan di Pet Studio.
+- 18 tes Node di develop lulus. Simulasi Chromium lokal memakai data tiruan dan input gerak melalui kode game untuk menempuh jalur. Waktu angin dikondisikan untuk menguji aksi. Periksa muat ulang, pet, motif hadiah serta progres Color Lab dan Bakery. Belum diuji di perangkat fisik. Bab 2 memakai tantangan waktu di kebun dan musik wilayah yang ada.
+
 ## Butik Mentari • Enam gaya rambut dan seret cat
 
 - Lengkapi empat potongan rambut dan tiga motif sesuai Studio lama. Nomor Ombak dan Cepol dipertahankan untuk album lama. Palet mendukung ketuk serta seret ke cermin atau hasil campuran.
@@ -88,7 +93,7 @@ Prioritaskan Bab 1, Tas Ajaib, pemulihan desa dan Pet Studio. Pony menggantikan 
 - Uji Node dan simulasi kuil sampai kemenangan lolos. Tampilan racikan dan tiga bunga saat 0/3 diperiksa di Chromium 960 × 540. Uji sentuhan MatePad masih menunggu.
 
 ## Bab 1 • Kuil Bara dan Blaze • uji
-[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop f9a80a6. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
+[Mainkan versi uji](https://rahaditpz.github.io/rainbow-village/preview/) dari develop 55c6221. Folder docs/preview memakai penyimpanan tersendiri. Versi utama tetap 2A.
 
 
 - Tombol Bab 1 membuka cerita opsional di dunia 3D. Lanjutkan melalui tombol misi, termasuk saat kembali dari Studio atau kuil.

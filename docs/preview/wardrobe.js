@@ -1,7 +1,7 @@
 import * as T from './three.js'
 export const hairNames=['Ombak','Cepol','Kepang','Kuncir','Bob','Tinggi']
 export const motifs=['Bunga','Bintang','Mutiara']
-const lengths={hair:hairNames.length,dress:2,motif:motifs.length}
+const lengths={hair:hairNames.length,dress:2,motif:motifs.length+1}
 export const base={motif:0,hair:0,dress:1,roots:'#773cb9',ends:'#c06bdf',cloth:'#ffbf26',edge:'#fff4d9',pattern:'#fffefa',boot:'#9357cd',trim:'#ffe090',bow:'#ff4492',star:'#ffca20'}
 export const key='rv:mentari:study:1'
 export function clean(raw){
@@ -176,7 +176,11 @@ export function wardrobe(root){
  }
  starShape.closePath()
  const starGeo=new T.ExtrudeGeometry(starShape,{depth:.12,bevelSize:.04,bevelThickness:.04,bevelSegments:2})
- const patterns=[0,1].map(d=>motifs.map((_,index)=>{
+ const spiral=new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({length:32},(_,i)=>{
+  const a=i*.34,r=.004+.0012*i
+  return new T.Vector3(r*Math.cos(a),r*Math.sin(a),.01)
+ })),42,.0055,6,false)
+ const patterns=[0,1].map(d=>[...motifs,'Pusaran'].map((_,index)=>{
   const group=new T.Group()
   torso.add(group)
   for(let i=0;i<16;i++){
@@ -190,6 +194,7 @@ export function wardrobe(root){
     const star=new T.Mesh(starGeo,mat('pattern'))
     star.scale.setScalar(.047);spot.add(star)
    }
+   if(index===3)spot.add(new T.Mesh(spiral,mat('pattern')))
    if(index===2){
     oval(spot,'pattern',0,0,0,.028,.028,.025)
     oval(spot,'#ffffff',-.009,.01,.021,.007,.007,.005)

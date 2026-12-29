@@ -81,14 +81,14 @@ function guide(tab=0,index=0){
  let saved
  try{saved=JSON.parse(localStorage.getItem(studioStory.worldKey))}catch{}
  const step=studioStory.steps[saved?.chapter]?Number(saved.chapter):0
- const [name,tip]=studioStory.steps[step]
+ const [name,tip]=step===13?studioStory.hunt[studioStory.threadStep(saved.mentari)]:studioStory.steps[step]
  const form=['Cilik','Muda','Pelangi'][saved?.rank]||'Cilik'
  const inTask=town.hidden&&((step===5&&mode===0&&!level)||(step===6&&mode===1&&!order))
  const go=btn(inTask?'Lanjut di sini':!step?'Mulai cerita':step===13?'Kembali ke desa':'Lanjutkan misi',inTask?'shutBook()':'followStory()',true)
  let left='',right=''
  if(tab===0){
-  left='<small>BAB 1 · Pagi yang Kehilangan Warna</small><div class="portrait">'+pet(0)+'</div><h3>'+(!step?'Halo, aku Mimi!':name)+'</h3>'
-  right='<small>'+(!step?'Mulai di desa':step===13?'Bab 1 selesai!':'Misi sekarang')+'</small><h3>'+(!step?'Bantu Mimi':name)+'</h3><p>'+tip+'</p>'+go+btn('Tutup buku','shutBook()')
+  left='<small>'+(step===13?'BAB 2 · Pita yang Terbang':'BAB 1 · Pagi yang Kehilangan Warna')+'</small><div class="portrait">'+pet(0)+'</div><h3>'+(!step?'Halo, aku Mimi!':name)+'</h3>'
+  right='<small>'+(!step?'Mulai di desa':step===13?'Kebun Mentari':'Misi sekarang')+'</small><h3>'+(!step?'Bantu Mimi':name)+'</h3><p>'+tip+'</p>'+go+btn('Tutup buku','shutBook()')
  }else if(tab===1){
   const trail=studioStory.trail
   left='<h3>Urutan Bab 1</h3><div class="checklist">'+trail.map(([n,title],i)=>{
@@ -106,7 +106,7 @@ function guide(tab=0,index=0){
   right='<div class="sample">'+dot(mix(g))+'</div><h3>'+labels[g]+'</h3><p>Ketuk dari kiri ke kanan.</p>'+recipeLine(g)+btn('Coba di Color Lab','practice('+index+')',true)
  }else{
   left='<small>Penjaga di desa</small><img style="width:17cqw;border-radius:50%" src="./'+form+'.png"><h3>Penjaga '+form+'</h3>'
-  right='<h3>Petualanganku</h3><p>'+new Set(saved?.visited||[]).size+' dari 7 kristal jelajah</p><p>Kristal ini boleh kamu cari kapan saja. Untuk membantu Mimi, ikuti Bab 1.</p>'+btn('Ke desa 3D','leaveStudio()',true)
+  right='<h3>Petualanganku</h3><p>'+new Set(saved?.visited||[]).size+' dari 7 kristal jelajah</p><p>Kristal ini boleh kamu cari kapan saja. Buka Tugasku untuk petunjuk Mimi.</p>'+btn('Ke desa 3D','leaveStudio()',true)
  }
  book.innerHTML='<div class="spine"><div class="tabs">'+['Tanya Mimi','Cerita','Cara main','Resep','Aku'].map((n,j)=>btn(n,'guide('+j+')',j===tab)).join('')+btn('Tutup ×','shutBook()')+'</div><div class="leaves"><div>'+left+'</div><div>'+right+'</div></div></div>'
 }

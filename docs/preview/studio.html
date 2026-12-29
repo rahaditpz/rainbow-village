@@ -641,17 +641,18 @@ let m=mode;enter(m)
 modal(title,'<div class="prize" style="width:19cqw;margin:auto">'+svg(body)+'</div><p>'+btn+'</p><p>★ +'+reward+' koin</p><div class=row>'+option(visiting?'Ke kota':'Ke desa','home()')+option('Main lagi','pop.hidden=true',true)+'</div>')
 $('.panel>p:last-child').hidden=true
 }
-</script><link rel="stylesheet" href="adventure.css"><script src="guardian.js"></script><script src="adventure.js?v=rpg1"></script><link rel="stylesheet" href="story.css"><script src="story.js?v=craft1"></script><script>
+</script><link rel="stylesheet" href="adventure.css"><script src="guardian.js"></script><script src="adventure.js?v=rpg1"></script><link rel="stylesheet" href="story.css"><script src="story.js?v=wind1"></script><script>
 const embedded=window.parent!==window&&location.search.includes('embed=1')
 function leaveStudio(mission=false){
  if(embedded)return parent.backFromCraft(mission)
  location.replace(mission?'./#misi':'./#lanjut')
 }
 </script><script type="module">
-import {unlocked,studioSlot} from './rpg.js?v=craft1'
+import {unlocked,studioSlot} from './rpg.js?v=wind1'
 import {steps,trail} from './chapter.js?v=red1'
+import {hunt,threadStep} from './thread.js'
 import {worldKey} from './save.js'
-window.studioStory={steps,trail,worldKey,allowed:i=>{
+window.studioStory={hunt,threadStep,steps,trail,worldKey,allowed:i=>{
  try{return unlocked(JSON.parse(localStorage.getItem(worldKey))?.chapter,studioSlot[i])}catch{return false}
 }}
 // Keep classic collections and completed tasks, but don't run the retired quest.

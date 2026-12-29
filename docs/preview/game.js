@@ -1,8 +1,11 @@
-import {companion,petStudio} from './pets.js?v=craft1'
-import {studios,unlocked,petState} from './rpg.js?v=craft1'
+import {hunt,calm,threadOK,threadStep,canDress} from './thread.js'
+import {garden} from './mentari.js'
+import {wardrobe,clean} from './wardrobe.js?v=wind1'
+import {companion,petStudio} from './pets.js?v=wind1'
+import {studios,unlocked,petState} from './rpg.js?v=wind1'
 import {dawn} from './dawn.js?v=red1'
 import {missionArt} from "./garden.js?v=rpg1"
-import {worldKey,validTrip,backupButtons} from './save.js?v=rpg1'
+import {worldKey,validTrip,backupButtons} from './save.js?v=wind1'
 import {steps,trail} from './chapter.js?v=red1'
 import {piece,fox} from './blaze.js'
 import * as T from './three.js'
@@ -52,9 +55,9 @@ scene.traverse(o=>{
 })
 const tint=dawn(scene,sky)
 let saving=true,saveWarning=false
-function rememberTrip(){
- if(!model||loading||!saving||sheet.open)return false
- try{localStorage.setItem(worldKey,JSON.stringify({chapter:replaying?13:chapter,pet,x,y,z,yaw,pitch,facing,rank,car,fast,flying,goal,visited:[...visited],zoom,muted}));return true}catch{
+function rememberTrip(albumOnly=false){
+ if(!model||loading||!saving||(sheet.open&&albumOnly!==true))return false
+ try{localStorage.setItem(worldKey,JSON.stringify({chapter:replaying?13:chapter,mentari,look,looks,windPet,secondPet,pet,x,y,z,yaw,pitch,facing,rank,car,fast,flying,goal,visited:[...visited],zoom,muted}));return true}catch{
  if(!saveWarning)say('Progres belum tersimpan. Periksa penyimpanan browser.',5500)
  saveWarning=true;return false
  }
@@ -63,10 +66,10 @@ function rememberTrip(){
 const work=$('work'),sheet=$('workSheet')
 let requestedMode=null,workTimeout
 function warmStudio(){
- if(chapter>=5&&!work.hasAttribute('src'))work.src='./studio.html?v=craft1&embed=1'
+ if(chapter>=5&&!work.hasAttribute('src'))work.src='./studio.html?v=wind1&embed=1'
 }
 function displayStudio(){
- if(!sheet.open||requestedMode===null||!work.contentWindow?.startCraft)return
+ if(!sheet.open||requestedMode===null||requestedMode===4||!work.contentWindow?.startCraft)return
  const mode=requestedMode
  work.contentWindow.startCraft(mode,chapter===mode+5)
  requestedMode=null
@@ -75,7 +78,7 @@ function displayStudio(){
  work.hidden=false
 }
 function openStudio(i){
- if(!unlocked(chapter,i)||i>1||!rememberTrip())return
+ if(!available(i)||i>1||!rememberTrip())return
  panel.close();clear();music.pause()
  sheet.showModal();work.hidden=true;$('preparing').hidden=false
  $('workText').textContent='Menyiapkan '+studios[i][1]+'…'
@@ -87,6 +90,7 @@ function openStudio(i){
 function closeStudio(mission=false){
  if(!sheet.open)return
  clearTimeout(workTimeout);requestedMode=null
+ boutique.hidden=true
  work.contentWindow?.pauseCraft?.()
  try{
   const saved=JSON.parse(localStorage.getItem(worldKey))
@@ -98,23 +102,30 @@ function closeStudio(mission=false){
 }
 work.onload=displayStudio
 $('workExit').onclick=()=>closeStudio()
-$('workRetry').onclick=()=>{work.removeAttribute('src');$('workRetry').hidden=true;warmStudio()}
+$('workRetry').onclick=()=>{if(requestedMode===4){boutique.removeAttribute('src');closeStudio();openBoutique();return}work.removeAttribute('src');$('workRetry').hidden=true;warmStudio()}
 sheet.oncancel=e=>{e.preventDefault();closeStudio()}
 window.backFromCraft=closeStudio
-function salon(){
- petStudio(renderer,pet,show,p=>{
-  pet=p;friend.dress(pet);panel.close()
-  if(rememberTrip())say(pet.name+(pet.active?' ikut bersamamu!':' menunggu di desa.'))
- },()=>renderer.render(scene,camera))
+function salon(which){
+ if(typeof which!=='number')which=Number(windPet)
+ const gust=which===1&&mentari===14
+ petStudio(renderer,gust?secondPet:pet,show,p=>{
+  windPet=gust
+  if(gust){secondPet=p;windFriend.dress(p)}
+  else {pet=p;friend.dress(p)}
+  panel.close()
+  if(rememberTrip())say(p.name+(p.active?' ikut bersamamu!':' menunggu di desa.'))
+ },()=>renderer.render(scene,camera),gust,mentari===14,i=>{panel.close();salon(i)})
 }
+function available(i){return i===4?canDress(chapter,mentari):unlocked(chapter,i)}
 $('studio').onclick=()=>{
  if(loading)return
- const tiles=studios.map(([icon,name],i)=>`<button class="${unlocked(chapter,i)?'':'locked'}" data-slot="${i}"><span>${icon}</span>${unlocked(chapter,i)?'':'🔒 '}${name}</button>`).join('')
+ const tiles=studios.map(([icon,name],i)=>`<button class="${available(i)?'':'locked'}" data-slot="${i}"><span>${icon}</span>${available(i)?'':'🔒 '}${name}</button>`).join('')
  const herbs=['Daun','Bunga','Embun'].filter((_,i)=>chapter>2+i)
- show(`<h2>Tas Ajaib</h2><div class="studios">${tiles}</div><p id="bagTip">${chapter>=5?'✓ Obat Mimi':herbs.length?'🌿 '+herbs.join(' · ')+' ('+herbs.length+'/3)':'Ketuk gembok untuk bertanya kepada Mimi.'}${chapter>=8?'　🪄 Tongkat':''}${chapter>=10?'　🗝 '+(chapter>=11?2:1)+'/2':''}${chapter===13?'　🔴 Merah · 1 dari 7 warna':''}</p><div class="chapter"><button id="ask">Tanya Mimi</button><button id="manual">Buku</button></div>`)
+ show(`<h2>Tas Ajaib</h2><div class="studios">${tiles}</div><p id="bagTip">${chapter>=5?'✓ Obat Mimi':herbs.length?'🌿 '+herbs.join(' · ')+' ('+herbs.length+'/3)':'Ketuk gembok untuk bertanya kepada Mimi.'}${chapter>=8?'　🪄 Tongkat':''}${chapter>=10?'　🗝 '+(chapter>=11?2:1)+'/2':''}${mentari===14?'　🍊 Oranye · 2 dari 7 warna':chapter===13?'　🔴 Merah · 1 dari 7 warna':''}</p><div class="chapter"><button id="ask">Tanya Mimi</button><button id="manual">Buku</button></div>`)
  for(const tile of panel.querySelectorAll('[data-slot]'))tile.onclick=()=>{
   const i=Number(tile.dataset.slot)
-  if(!unlocked(chapter,i)){$('bagTip').textContent='Mimi • '+studios[i][3];return}
+  if(!available(i)){$('bagTip').textContent='Mimi • '+studios[i][3];return}
+  if(i===4)return fashion()
   if(i===2)return salon()
   openStudio(i)
  }
@@ -178,7 +189,7 @@ window.onblur=clear
 function show(html,atlas=false){clear();panel.className=atlas?'atlas':'';$('content').innerHTML=html;panel.showModal()}
 $('close').onclick=()=>panel.close()
 $('avatar').onclick=()=>show('<h2>Penjaga Cilik</h2><p>Bantu Mimi memulihkan desa. Wujud Muda dan Pelangi hadir di bab berikutnya.</p>')
-$('book').onclick=()=>{show('<h2>Buku Petualangan</h2><div class="guide"><p><b>Bab 1 · Urutan cerita</b><br>'+trail.map(([,title],i)=>(i+1)+'. '+title).join(' → ')+'</p><p><b>Langkahmu</b> '+steps[chapter][1]+'</p><p><b>Cara lanjut</b> Ketuk tombol di bawah Tas Ajaib. Ikuti panah emas, lalu ketuk nama misi saat sudah dekat. Buka nama misi untuk membaca petunjuk Mimi. Setelah memasuki kuil, buka Buku di sana untuk belajar bertarung.</p><p><b>Tas Ajaib</b> Kumpulkan daun, bunga dan embun. Lalu buka Color Lab. Buat merah muda untuk membuka Sweet Bakery. Setelah menyelamatkan Blaze, buka Pet Studio. Pilih Temani aku dan cari semak ungu dekat air mancur. Ketuk Fire Spark!</p><p><b>7 kristal jelajah (boleh dilewati)</b> Buka Peta dan ketuk nama tempat. Ikuti panah kecil. Dekati kristal emas yang melayang.</p><p><b>Bergerak</b> Geser bulatan kiri. Sambil berlari, ketuk Lompat. Sentuh Lari untuk ganti ke Jalan. Di komputer pakai WASD dan spasi.</p><p><b>Melihat</b> Seret layar ke samping atau atas dan bawah. Ketuk kamera untuk mengubah jarak.</p><p>Progres disimpan otomatis di browser ini. Buat cadangan sebelum menghapus data browser atau pindah tablet.</p></div><div class="saves"><button id="backup">Unduh cadangan</button><label>Pulihkan cadangan<input id="restore" type="file" accept=".json,application/json"></label></div><p id="saveNote" role="status"></p><button id="reset">Kembali ke desa bila tersangkut</button>')
+$('book').onclick=()=>{show('<h2>Buku Petualangan</h2><div class="guide"><p><b>Bab 1 · Urutan cerita</b><br>'+trail.map(([,title],i)=>(i+1)+'. '+title).join(' → ')+'</p><p><b>Langkahmu</b> '+activeTask()[1]+'</p>'+(chapter===13?'<p><b>Bab 2 · Pita yang Terbang</b><br>Ikuti pita ke barat. Bantu Lili, lalu campur merah dan kuning. Di butik pilih Pakai. Saat cincin hijau, lompat! Ulurkan selendang saat Gusty turun.</p>':'')+'<p><b>Cara lanjut</b> Ketuk tombol di bawah Tas Ajaib. Ikuti panah emas, lalu ketuk nama misi saat sudah dekat. Buka nama misi untuk membaca petunjuk Mimi. Setelah memasuki kuil, buka Buku di sana untuk belajar bertarung.</p><p><b>Tas Ajaib</b> Kumpulkan daun, bunga dan embun. Lalu buka Color Lab. Buat merah muda untuk membuka Sweet Bakery. Setelah menyelamatkan Blaze, buka Pet Studio. Pilih Temani aku dan cari semak ungu dekat air mancur. Ketuk Fire Spark!</p><p><b>7 kristal jelajah (boleh dilewati)</b> Buka Peta dan ketuk nama tempat. Ikuti panah kecil. Dekati kristal emas yang melayang.</p><p><b>Bergerak</b> Geser bulatan kiri. Sambil berlari, ketuk Lompat. Sentuh Lari untuk ganti ke Jalan. Di komputer pakai WASD dan spasi.</p><p><b>Melihat</b> Seret layar ke samping atau atas dan bawah. Ketuk kamera untuk mengubah jarak.</p><p>Progres disimpan otomatis di browser ini. Buat cadangan sebelum menghapus data browser atau pindah tablet.</p></div><div class="saves"><button id="backup">Unduh cadangan</button><label>Pulihkan cadangan<input id="restore" type="file" accept=".json,application/json"></label></div><p id="saveNote" role="status"></p><button id="reset">Kembali ke desa bila tersangkut</button>')
  backupButtons(keep=>keep===false?(saving=false):rememberTrip())
  $('reset').onclick=()=>{panel.close();home()}}
 $('map').onclick=()=>{
@@ -201,7 +212,13 @@ function flight(){
 $('fly').onclick=flight
 function jump(){
  if(flying)return
-
+ if(!air&&chapter===13&&mentari>=10&&mentari<=12){
+  const [,,a,b]=activeTask()
+  if(hypot(x-a,z-b)<=2.5){
+   if(calm(elapsed)){flightStep=mentari;vy=13;air=true;kind='';play('Jump',true);return}
+   say('Tunggu cincin hijau, lalu lompat!')
+  }
+ }
  if(!air||rank>0&&boost===1&&!drop){vy=10;boost=air?2:1;air=true;kind='';play('Jump',true)}
 }
 for(let id of ['run','jump']){
@@ -337,6 +354,7 @@ piece(chest,0xffcc26,0,.69,.57,.15,.18,.06,box)
 const spark=piece(scene,0xffdb47,0,0,0,.29)
 spark.material.emissive.setHex(0xff6200)
 function fireSpark(){
+ if(windPet){windPet=false;pet.active=true}
  if(!pet.active){say('Pilih Temani aku di Pet Studio dulu.');return}
  if(fireTime)return
  fireTime=.01;say(pet.name+' • Fire Spark! 🔥')
@@ -348,6 +366,7 @@ function epilogue(dt){
  const nearBush=secret.visible&&hypot(x-secret.position.x,z-secret.position.z)<4.4
  const nearMimi=!done?chapter>=2&&chapter<12&&chapter!==7&&hypot(x+5,z-9)<3.8:hypot(x+5,z-9)<3.8
  const action=$('interact')
+ action.classList.remove('readyWind')
  action.hidden=!(nearBush||nearMimi)
  if(nearBush){
   action.textContent=pet.active?'🔥 Fire Spark':'🐾 Pet Studio'
@@ -373,8 +392,176 @@ function progressTo(n){
  const unlockedName=n===5?'Color Lab':n===8?'Tongkat sihir':''
  say((unlockedName?unlockedName+' terbuka! ':'')+steps[n][1],6000)
 }
+let mentari=0,look=null,looks=[],dressHero,windPet=false,secondPet=petState({name:'Gusty',coat:'#ff9c31',tail:'#f77122'}),windFriend
+let updateGarden,leafTime=0,flameTime=0,rescueTime=0,burstTime=0,flightStep=-1,scarf
+const boutique=$('boutique')
+function makeGarden(){
+ if(updateGarden)return
+ updateGarden=garden(scene)
+ if(!windFriend){
+  windFriend=companion(true);windFriend.scale.setScalar(.58);windFriend.visible=false
+  scene.add(windFriend)
+ }
+ windFriend.dress(secondPet)
+}
+function styleHero(){
+ if(!look)return
+ dressHero??=wardrobe(model.scene)
+ dressHero(look)
+ if(!scarf){
+  scarf=new T.Group()
+  model.scene.getObjectByName('Torso').add(scarf)
+  piece(scarf,0xff8526,0,.313,0,.19,.047,.177)
+  for(const s of [-1,1])piece(scarf,0xff9935,s*.18,.22,-.24,.059,.03,.24,box).rotation.x=-.45
+ }
+}
+function openBoutique(){
+ if(!canDress(chapter,mentari)||!rememberTrip())return
+ panel.close();clear();sheet.showModal();work.hidden=true
+ $('preparing').hidden=false;$('workRetry').hidden=true
+ $('workText').textContent='Menyiapkan cermin…'
+ requestedMode=4
+ workTimeout=setTimeout(()=>{ $('workText').textContent='Cermin belum siap.';$('workRetry').hidden=false },15000)
+ if(!boutique.hasAttribute('src'))boutique.src='./butik.html?v=wind1&rpg=1'
+ else window.mirrorReady()
+}
+window.mirrorReady=()=>{
+ if(!sheet.open||requestedMode!==4||!boutique.contentWindow?.tryOn)return
+ clearTimeout(workTimeout);requestedMode=null;$('preparing').hidden=true;boutique.hidden=false
+ boutique.contentWindow.tryOn(look,looks,mentari===14)
+}
+window.keepAlbum=list=>{
+ if(!sheet.open||boutique.hidden)return
+ looks=list.slice(0,6).map(clean)
+ if(!rememberTrip(true))throw Error('album')
+}
+window.finishLook=outfit=>{
+ if(!sheet.open||boutique.hidden)return
+ if(outfit){look=clean(outfit);styleHero()}
+ closeStudio()
+ if(!outfit)return
+ if(mentari===9)advanceWind()
+ else if(rememberTrip())say('Busanamu sudah dipakai!')
+}
+function advanceWind(){
+ if(mentari>=14)return
+ mentari++;goal=-1;panel.close()
+ if(mentari===14){
+  burstTime=.001;windPet=true;secondPet.active=true
+  show('<h2>Gusty selamat!</h2><p>🍊 Oranye kembali • 2 dari 7 warna</p><p>Gusty • Terima kasih! Aku punya motif Pusaran untukmu. Lihat, ada kunang-kunang menuju Hutan Peri!</p><div class="chapter"><button id="gustPet">Pet Studio</button><button id="orange">Lihat desa</button></div>')
+  $('gustPet').onclick=salon;$('orange').onclick=()=>{panel.close();home()}
+ }else if(mentari===9){
+  show('<h2>🌻 Fashion Studio terbuka!</h2><p>Lili • Terima kasih! Mau buat selendang untuk menolong Gusty? Kita perlu benang oranye.</p><button id="sew">Buat benang</button>')
+  $('sew').onclick=threadMenu
+ }else say('Mimi • '+hunt[mentari][1],6200)
+ rememberTrip()
+}
+function threadMenu(){
+ show('<h2>Benang oranye</h2><p>Lili • Campur dua tetes. Coba merah dan kuning!</p><div class="chapter" id="dyes"></div><p id="swatch">○ + ○</p><button id="weave" disabled>Jahit selendang</button>')
+ const drops=[]
+ for(const i of [0,1,2]){
+  const b=document.createElement('button')
+  b.textContent=['🔴 Merah','🟡 Kuning','🔵 Biru'][i]
+  b.onclick=()=>{
+   if(drops.length===2)drops.length=0
+   drops.push(i)
+   const color=villagePaint.mix(drops)
+   $('swatch').innerHTML=drops.map(n=>['🔴','🟡','🔵'][n]).join(' + ')+(drops.length===1?' + ○':'')+' → <i style="display:inline-block;border-radius:50%;background:rgb('+color+');width:2em;height:2em;vertical-align:middle"></i>'
+   $('weave').disabled=!threadOK(drops)
+   if(drops.length===2)$('swatch').append(threadOK(drops)?' Bagus!':' Coba lagi!')
+  }
+  $('dyes').append(b)
+ }
+ $('weave').onclick=()=>{if(threadOK(drops))openBoutique()}
+}
+function fashion(){mentari===9?threadMenu():openBoutique()}
+function activeTask(){return chapter===13?hunt[mentari]:steps[chapter]}
+function windMenu(){
+ const [name,tip,a,b,label]=activeTask()
+ const near=a!==undefined&&hypot(x-a,z-b)<(mentari>=10?2.5:3.8)
+ const button=mentari===9?'Fashion Studio':near?label:'Ikuti panah'
+ const extras='<button id="petOpen">Pet Studio</button><button id="replay">Kenangan Blaze</button>'
+ show('<h2>Bab 2 · '+name+'</h2><p>'+tip+'</p><div class="chapter">'+(mentari<14?'<button id="followWind" class="primary">'+button+'</button>':'')+extras+'</div>')
+ $('petOpen').onclick=salon
+ $('replay').onclick=()=>{panel.close();filmTime=0;replaying=true;chapter=12}
+ if($('followWind'))$('followWind').onclick=()=>{
+  goal=-1;panel.close()
+  if(mentari===9)return fashion()
+  if(!near)return say(tip)
+  if(mentari>=10&&mentari<=12)return jump()
+  windAction()
+ }
+}
+function windAction(){
+ if(rescueTime||chapter!==13||mentari>=14||mentari===9)return
+ const [,,a,b]=activeTask()
+ if(hypot(x-a,z-b)>(mentari>=10?2.5:3.8))return
+ if(mentari===3)pet.active=true
+ if((mentari>=5&&mentari<=7||mentari===13)&&!calm(elapsed))return say('Angin kencang! Tunggu warna hijau.')
+ if(mentari===3){
+  if(!flameTime){flameTime=.01;say(pet.name+' • Fire Spark!')}
+  return
+ }
+ if(mentari===13){
+  rescueTime=.01;clear();say('Pegang selendangnya, Gusty!')
+  return
+ }
+ if(mentari===4){
+  show('<h2>🧵 Lili si penjahit</h2><p>Gusty terjebak di kincir! Tiga kainku terbang. Bantu ambil saat angin reda, ya!</p><button id="agree">Aku bantu!</button>')
+  $('agree').onclick=advanceWind
+ }else advanceWind()
+}
+function windFrame(dt){
+ if(chapter!==13){
+  updateGarden?.(-1);if(windFriend)windFriend.visible=false
+  return
+ }
+ makeGarden()
+ leafTime=max(0,leafTime-dt)
+ updateGarden(mentari,elapsed,yaw,x,z,leafTime)
+ if(flameTime){
+  flameTime+=dt
+  spark.visible=true;spark.scale.setScalar(.36)
+  spark.position.copy(friend.position).lerp(new T.Vector3(-113,ground(-113,2),2),min(1,flameTime))
+  spark.position.y+=.7+sin(flameTime*PI)
+  if(flameTime>=1){flameTime=0;spark.visible=false;advanceWind()}
+ }
+ if(rescueTime){
+  rescueTime+=dt
+  scarf.scale.z=1+3*sin(PI*min(1,rescueTime))
+  if(rescueTime>=1){scarf.scale.z=1;rescueTime=0;advanceWind()}
+ }
+ if(burstTime){
+  burstTime+=dt;tint(burstTime*38,2)
+  if(burstTime>2.8)burstTime=0
+ }
+ if(windPet){
+  friend.visible=false;windFriend.visible=secondPet.active
+  windFriend.position.set(x+cos(yaw)*1.4,y+.25+.12*sin(elapsed*3),z-sin(yaw)*1.4)
+  windFriend.rotation.y=facing;windFriend.wave(elapsed)
+ }else windFriend.visible=false
+ if(scarf)scarf.rotation.y=.16*sin(elapsed*5)
+ const [,,a,b,label]=activeTask()
+ if(mentari===14&&windPet&&secondPet.active&&$('interact').hidden){
+  const gust=$('interact')
+  gust.hidden=false;gust.textContent='🍃 Tiup daun'
+  gust.onclick=()=>{if(!leafTime){leafTime=2;say(secondPet.name+' • Wuuus!',1400)}}
+ }
+ if(a===undefined||rescueTime||flameTime)return
+ if(flightStep===mentari&&air&&y>ground(x,z)+2.6){
+  flightStep=-1;advanceWind();return
+ }
+ const action=$('interact'),timed=mentari>=5&&mentari<=7||mentari>=10
+ if(hypot(x-a,z-b)>(mentari>=10?2.5:3.8))return
+ if(mentari>=10&&mentari<=12&&air)return
+ action.hidden=false
+ action.classList.toggle('readyWind',timed&&calm(elapsed))
+ action.textContent=timed&&!calm(elapsed)?'Tunggu…':label
+ action.onclick=mentari>=10&&mentari<=12?jump:windAction
+}
 function questMenu(){
- const [name,tip,a,b]=steps[chapter]
+ if(chapter===13)return windMenu()
+ const [name,tip,a,b]=activeTask()
  const near=a===undefined||Math.hypot(x-a,z-b,y-ground(a,b))<3.8
  let choices=''
  if(!chapter)choices='<button data-continue>Mulai cerita</button>'
@@ -404,9 +591,9 @@ $('quest').onclick=questMenu
 const wave=piece(scene,0xff6159,0,3,0,1,1,1,new T.TorusGeometry(1,.024,8,100))
 wave.rotation.x=-Math.PI/2;wave.material.emissive.setHex(0xff4540)
 function chapterFrame(dt){
- const [name,tip,a,b]=steps[chapter]
+ const [name,tip,a,b]=activeTask()
  if(previous!==chapter){
-  previous=chapter;warmStudio();tint(chapter===13?100:-10)
+  previous=chapter;warmStudio();tint(chapter===13?100:-10,mentari===14&&chapter===13?2:1)
   $('game').classList.toggle('movie',chapter===12)
  }
  const movie=chapter===12
@@ -432,16 +619,18 @@ function chapterFrame(dt){
   let d=hypot(x-a,z-b,y-ground(a,b))
   guideLight.position.set(a,ground(a,b)+2+.28*sin(elapsed*3),b)
   if(questArt[chapter]&&chapter!==npc){questArt[chapter].position.copy(guideLight.position);questArt[chapter].rotation.y=yaw}
-  if(d<3.8)label=chapter===8?'Masuk kuil':chapter===7?'Pecahkan teka-teki':chapter===1?'Sapa Mimi':'Ambil bahan'
+  if(chapter===13){if(hypot(x-a,z-b)<(mentari>=10?2.5:3.8))label=activeTask()[4]}
+  else if(d<3.8)label=chapter===8?'Masuk kuil':chapter===7?'Pecahkan teka-teki':chapter===1?'Sapa Mimi':'Ambil bahan'
   if(goal<0){
    $('direction').style.display='flex'
    $('needle').style.transform='rotate('+(atan2(a-x,z-b)+yaw-PI/2)+'rad)'
-   $('dest').textContent=d<3.8?'Ketuk '+label:name+' · '+Math.ceil(d)+' m'
+   $('dest').textContent=d<(chapter===13&&mentari>=10?2.5:3.8)?'Ketuk '+label:name+' · '+Math.ceil(d)+' m'
   }
  }
 
  if($('quest').textContent!==label)$('quest').textContent=label
  epilogue(dt)
+ windFrame(dt)
  if(!movie)return
  if(!filmTime){home();clear();say('Mimi • Lihat! Kristalnya pulang!',4400)}
  filmTime+=dt
@@ -462,7 +651,7 @@ function chapterFrame(dt){
   $('game').classList.remove('movie');clear();home();chapter=13;rememberTrip()
   if(replaying){replaying=false;say('Merah kembali ke desa!');return}
   say('Pet Studio terbuka!',5000)
-  show('<h2>🐾 Pet Studio terbuka!</h2><p>🔴 Merah kembali! 1 dari 7 warna.</p><p>Blaze • Terima kasih sudah menolongku! Boleh aku menemanimu?</p><p>Mimi • Coba Fire Spark di semak ungu dekat air mancur!</p><div class="chapter"><button id="dressFox" class="primary">Hias Blaze</button><button id="walkFox">Ke desa</button></div>')
+  show('<h2>🐾 Pet Studio terbuka!</h2><p>🔴 Merah kembali! 1 dari 7 warna.</p><p>Blaze • Terima kasih sudah menolongku! Boleh aku menemanimu?</p><p>Mimi • Ada pita merah di air mancur. Yuk, lihat!</p><div class="chapter"><button id="dressFox" class="primary">Hias Blaze</button><button id="walkFox">Ke desa</button></div>')
   $('dressFox').onclick=salon;$('walkFox').onclick=()=>panel.close()
  }
 }
@@ -477,9 +666,19 @@ async function startWorld(){
  visited=new Set(trip.visited.filter(i=>landmarks[i]))
  for(let i of visited)landmarks[i].visible=false
  $('count').textContent='★ '+visited.size+' / 7'
- chapter=trip.chapter??0;pet=petState(trip.pet);friend.dress(pet)
+ chapter=trip.chapter??0
+ if(chapter===13){
+  mentari=threadStep(trip.mentari)
+  if(mentari>=9){
+   look=trip.look||mentari>=10?clean(trip.look):null
+   looks=Array.isArray(trip.looks)?trip.looks.slice(0,6).map(clean):[]
+  }
+  if(mentari===14){windPet=!!trip.windPet;secondPet=petState(trip.secondPet??secondPet)}
+ }
+ pet=petState(trip.pet);friend.dress(pet)
  await change(0)
  if(!model)return
+ styleHero()
  car=flying=false;age=2
  if(flying)play('Fly')
  controls();say('Yuk, lanjut menjelajah!')
@@ -492,9 +691,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberTri
 setInterval(rememberTrip,4000)
 function welcome(){
  const complete=chapter===13
- const title=complete?'Merah kembali ke desa!':chapter?steps[chapter][0]:'Pagi yang Kehilangan Warna'
- const hint=complete?'Enam warna masih hilang. Temui Mimi di air mancur! Ada harta tersembunyi untuk '+pet.name+'!':chapter?steps[chapter][1]:'Angin misterius mengambil warna desa. Mimi menunggumu di dekat air mancur!'
- show('<div class="welcome"><img src="'+names[rank]+'.png" alt=""><div><small>BAB 1 · DESA PELANGI</small><h2>'+title+'</h2><p>'+(complete&&pet.treasure?'Ayo jalan-jalan bersama temanmu!':hint)+'</p></div></div><div class="chapter"><button class="primary" id="begin">'+(chapter?'Lanjutkan petualangan':'Mulai petualangan')+'</button><button id="learn">Buku Panduan</button><button id="settings">Pengaturan</button></div>')
+ const title=complete?activeTask()[0]:chapter?steps[chapter][0]:'Pagi yang Kehilangan Warna'
+ const hint=complete?activeTask()[1]:chapter?steps[chapter][1]:'Angin misterius mengambil warna desa. Mimi menunggumu di dekat air mancur!'
+ show('<div class="welcome"><img src="'+names[rank]+'.png" alt=""><div><small>'+(complete?'BAB 2 · PITA YANG TERBANG':'BAB 1 · DESA PELANGI')+'</small><h2>'+title+'</h2><p>'+hint+'</p></div></div><div class="chapter"><button class="primary" id="begin">'+(chapter?'Lanjutkan petualangan':'Mulai petualangan')+'</button><button id="learn">Buku Panduan</button><button id="settings">Pengaturan</button></div>')
  $('begin').onclick=()=>{
   panel.close();goal=-1
   if(!chapter){home();progressTo(1)}

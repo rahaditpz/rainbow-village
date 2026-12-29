@@ -3,7 +3,7 @@ const flag=x=>typeof x==='boolean'
 const between=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b
 const index=(x,a,b)=>Number.isInteger(x)&&between(x,a,b)
 export function validTrip(t){
- return t&&(t.chapter===undefined||index(t.chapter,0,13))&&index(t.rank,0,2)&&index(t.goal,-1,6)&&between(t.x,-260,260)&&between(t.z,-220,220)&&between(t.y,-16,120)&&
+ return t&&(t.mentari===undefined||index(t.mentari,0,14))&&(t.chapter===undefined||index(t.chapter,0,13))&&index(t.rank,0,2)&&index(t.goal,-1,6)&&between(t.x,-260,260)&&between(t.z,-220,220)&&between(t.y,-16,120)&&
  between(t.pitch,-1.3,1.4)&&Number.isFinite(t.yaw)&&Number.isFinite(t.facing)&&[.74,1,1.65].includes(t.zoom)&&
  [t.muted,t.fast,t.flying,t.car].every(flag)&&(!t.flying||t.rank===2&&!t.car)&&
  Array.isArray(t.visited)&&t.visited.length<=7&&t.visited.every(n=>index(n,0,6))

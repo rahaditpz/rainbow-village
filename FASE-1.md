@@ -2,6 +2,10 @@
 
 Draf cerita Fase 1 untuk ditinjau. Kerangka tujuh penyelamatan, evolusi dan temuan Mimi sudah disetujui. Judul, dialog, petunjuk dan mekanisme baru masih usulan. Lima misi per bab adalah kelompok kegiatan cerita. Nomor penyimpanan Bab 1 tetap berlaku.
 
+## Versi uji Bab 2
+
+Misi tersedia setelah kemenangan Blaze. Ikuti pita hingga rumah jahit Lili dan ambil tiga kain ketika angin reda. Setelah meracik benang, pemain memakai busana pilihan dan selendang. Versi uji memakai tiga lingkaran untuk latihan dan pusaran sebelum mengulurkan selendang. Arena terpisah dan rintangan jerami dalam draf belum dibuat.
+
 ## Koleksi busana per bab
 
 Arah hadiah disetujui untuk Fase 1. Fashion Studio terbuka setelah pemain membantu penjahit di Bab 2. Begitu pemain menyimpan penampilannya, karakter di dunia 3D mengikuti pilihan gaya rambut, warna, pakaian, sepatu dan aksesori.

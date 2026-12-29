@@ -2,8 +2,8 @@ export const studios=[
  ['🎨','Color Lab',5,'Kumpulkan tiga bahan obat untuk Mimi.'],
  ['🧁','Sweet Bakery',6,'Buat merah muda di Color Lab.'],
  ['🐾','Pet Studio',13,'Selamatkan Blaze di Kuil Bara.'],
- ['🦄','Pony Studio',99,'Temukan pony di Bab 2 nanti.'],
- ['👗','Fashion Studio',99,'Tunggu festival peri di Bab 3.'],
+ ['🦄','Pony Studio',99,'Poni menunggu di fase berikutnya.'],
+ ['👗','Fashion Studio',99,'Bantu Lili di Kebun Mentari pada Bab 2.'],
  ['🔮','Magic Lab',99,'Ramuan ajaib hadir di Bab 4.']
 ]
 export const unlocked=(chapter,i)=>Number.isInteger(chapter)&&chapter>=studios[i]?.[2]&&chapter<=13
