@@ -2,9 +2,9 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
-## Rancangan Fashion Studio 2.0
+## Butik Mentari • Konsep visual disetujui
 
-- [ ] Tinjau [cermin 3D, isi lemari dan misi pertama](FASHION-STUDIO.md). Uji dua gaya rambut dan dua busana di Studio serta desa sebelum memperluas koleksi.
+- [ ] Buat prototipe sesuai [acuan butik](FASHION-STUDIO.md). Bandingkan dua gaya rambut dan dua busana dari depan, samping dan belakang di cermin serta desa.
 
 ## Hadiah Fashion Studio • Arah disetujui
 
