@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 3 • Angin Misterius dan Spark
+
+- Angin Misterius mengurung Spark. Listrik adalah kekuatan alami Spark yang lepas saat ia takut. Revisi visual pusaran diajukan di chat.
+- Dokumentasi diperiksa dengan git diff --check. Belum ada perubahan game.
+
 ## Bab 3 • Persetujuan lingkungan
 
 - Ketiga lingkungan disetujui. Gambar acuan disimpan di folder konsep. Desain karakter Spark masih menunggu persetujuan.

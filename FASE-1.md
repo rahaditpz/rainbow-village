@@ -51,11 +51,13 @@ Oranye kembali ke atap dan kebun. Gusty bergabung di Pet Studio dan menghadiahka
 
 ## 3 · Malam Tanpa Lampu — Hutan Peri
 
+Angin Misterius mencuri warna kuning dan menjebak Spark dalam pusaran. Spark ketakutan. Listrik dari sayapnya menyambar lentera hingga padam. Di arena, daun yang terseret memperlihatkan pusaran angin. Percikan kuning berasal dari sayap Spark.
+
 1. Ikuti kunang-kunang ke hutan. Anak-anak peri tersesat karena lampu jalan padam.
 2. Panggil Gusty untuk meniup kabut. Perhatikan urutan lentera yang berkedip di baliknya.
 3. Buka motif kunang-kunang di Fashion Studio dan buat mantel bercahaya agar para peri bisa mengikuti pemain. Warna dan potongan bebas.
 4. Pandu peri pulang melewati labirin. Ulangi pola lentera dengan bantuan bentuk daun, bunga dan bulan.
-5. Spark ketakutan oleh kilatnya sendiri. Tiru kilatan pendeknya di lentera sampai ia mengenali jalan pulang. Kuning kembali ke lampu desa.
+5. Tiru kilatan pendek Spark di lentera untuk menenangkannya. Pecahkan pusaran Angin Misterius agar Spark bisa pulang. Kuning kembali ke lampu desa.
 
 Cahaya Spark memperlihatkan ukiran spiral di lentera tua. Di bawahnya ada kerang yang berbunyi seperti ombak. Seekor peri mengenalinya dari Pantai Mutiara.
 
