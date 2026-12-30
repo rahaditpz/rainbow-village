@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Arena Spark • Lompat dan sinematik
+
+- Hilangkan pengangkatan ganda oleh animasi dan fisika. Selaraskan durasi pose dengan waktu di udara, haluskan pendaratan dan batasi langkah waktu per bingkai saat melompat di arena.
+- Pembuka 7,5 detik sebelum pola pertama. Penutup 10 detik saat Spark bebas dan memberi Gaun Peri dalam kilau emas. Kedua adegan memakai model yang disetujui dan dapat dilewati.
+- 47 tes Node lulus di develop. Simulasi Chromium 800 × 410 mencakup pembuka, lompat, simulasi kondisi menang, perubahan gaun, Lewati dan Main lagi. Belum diuji di tablet fisik. Pratinjau tidak menyimpan hadiah RPG.
+
 ## Arena Spark • Perbaikan gerak tersendat
 
 - Sebelumnya gerak dan lompat terkunci di luar giliran menjawab. Kini keduanya aktif juga saat lampu berkedip dan antar ronde. Masuk lingkaran sebelum giliran tidak menjawab otomatis. Melepas atau membatalkan sentuhan mengembalikan joystick ke tengah.
