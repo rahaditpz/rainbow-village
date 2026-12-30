@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 4 • Kontrol pantai dan gerakan Spark
+
+- Sebelumnya masuk air sebelum menyapa penyu memutus input joystick. Sekarang pemain dapat menyusuri pasir sambil menahan joystick. Heartlight memulai jendela surut di tiap bagian setelah penyu menyapa. Buku diperbarui.
+- Spark menyusul dari belakang bahu, memiringkan badan saat berbelok dan mengepak lebih cepat saat bergerak. Kamera tidak lagi menentukan posisinya.
+- Semua 11 berkas tes Node lulus termasuk penyimpanan. Chromium 780 × 280 dengan simulasi sentuh berhasil berbelok di tepi air tanpa mengangkat jari dan mengetuk Heartlight. Simulasi arah gerak mencapai 8/8 dan mengambil mutiara. Belum diuji di perangkat fisik. Hanya pratinjau.
+
 ## Bab 4 • Pantai Mutiara 3D
 
 - Setelah persetujuan konsep tiga lokasi, tahap pertama tersedia di preview/pantai.html. Spark menerangi dua kelompok batu. Ombak mengembalikan pemain ke pasir terakhir. Buku menjelaskan cara menyeberang.

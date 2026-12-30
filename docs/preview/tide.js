@@ -35,3 +35,16 @@ export function step(s,x,z){
 export function start(bank=0){
  return {bank,next:bank*4,time:0,lit:false}
 }
+
+// Keep steering along the shore until the next crossing is open.
+export function shore(s,x,z,u,w,jumping){
+ if(land(x,z)!==s.bank||land(u,w)===s.bank)return [u,w]
+ if(s.lit&&tide(s.time).safe){
+  const i=stoneAt(u,w)
+  if(jumping||i>=4*s.bank&&i<=s.next&&i<4*(s.bank+1))return [u,w]
+ }
+ if(s.bank===0)return [u,8]
+ if(s.bank===2)return [u,-16]
+ const dx=u-island[0],dz=w-island[1],k=2.549/Math.hypot(dx,dz)
+ return [island[0]+k*dx,island[1]+k*dz]
+}
