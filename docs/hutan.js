@@ -9,6 +9,31 @@ import {squirrel} from './squirrel.js'
 import {lanternFace,lanterns,buildForest,height as hill,walk as cross,trail,pathX} from './forest.js?v=smooth4'
 const $=id=>document.getElementById(id),canvas=$('world'),dialog=document.querySelector('dialog')
 const {abs,sin,cos,atan2,hypot,PI,min,max}=Math
+// Allow the first gesture during loading or the cinematic to unlock mobile audio.
+const audio=document.querySelector('audio'),musicButton=$('audio')
+const musicKey='rv:forest:music'
+let musicEnabled=true
+try{musicEnabled=sessionStorage.getItem(musicKey)!=='off'}catch{}
+audio.volume=.32
+function syncMusic(){
+ musicButton.classList.toggle('on',!audio.paused)
+ musicButton.setAttribute('aria-pressed',String(!audio.paused))
+}
+function startMusic(event){
+ if(!musicEnabled||!audio.paused||musicButton.contains(event?.target??null))return
+ audio.play().catch(syncMusic)
+}
+audio.onplay=audio.onpause=syncMusic
+musicButton.onclick=()=>{
+ musicEnabled=audio.paused
+ try{sessionStorage.setItem(musicKey,musicEnabled?'on':'off')}catch{}
+ if(musicEnabled)startMusic()
+ else audio.pause()
+}
+for(const event of ['pointerup','touchend','keydown','click']){
+ document.addEventListener(event,startMusic,{capture:true,passive:true})
+}
+startMusic()
 const area=new URLSearchParams(location.search).get('area')
 const maze=area==='labirin',battle=area==='spark'
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.06,130)
@@ -116,7 +141,7 @@ const shade=new T.Mesh(new T.CircleGeometry(.62,32),new T.MeshBasicMaterial({col
 scene.add(shade)
 const lamp=new T.PointLight(0xffdf9f,4,4);scene.add(lamp)
 let y,vy,air,fast=true,zoom=1,x,z,yaw,pitch,face,step,wind,blowing,t=0,dx=0,dy=0,stick,drag
-const keys=new Set(),pad=$('stick'),audio=document.querySelector('audio')
+const keys=new Set(),pad=$('stick')
 function stop(){
  keys.clear();stick=drag=null;dx=dy=0;pad.firstChild.style.transform=''
 }
@@ -154,13 +179,6 @@ $('full').hidden=!document.fullscreenEnabled
 $('full').onclick=async()=>{
  if(document.fullscreenElement)await document.exitFullscreen()
  else await document.documentElement.requestFullscreen().catch(()=>{})
-}
-audio.volume=.32
-$('audio').onclick=async()=>{
- if(audio.paused)await audio.play().catch(()=>{})
- else audio.pause()
- $('audio').classList.toggle('on',!audio.paused)
- $('audio').setAttribute('aria-pressed',String(!audio.paused))
 }
 $('avatar').onclick=$('quest').onclick=$('book').onclick=()=>{stop();dialog.showModal()}
 $('resume').onclick=$('close').onclick=()=>dialog.close()

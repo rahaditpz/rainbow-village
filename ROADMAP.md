@@ -2,6 +2,11 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Hutan Peri • Musik
+
+- [x] Musik aktif secara default di hutan, labirin, dan Arena Spark. Pengguna mengonfirmasi performa versi smooth4 di HP. Uji MatePad masih terbuka.
+- [ ] Ganti musik sementara di Arena Spark setelah lagu khusus disetujui dan diterima.
+
 ## Arena Spark • Performa saat diam dan bergerak
 
 - [x] Kurangi detail model arena, pakaian dan latar. Sesuaikan resolusi 3D saat laju bingkai rendah. Pertahankan kedua sinematik yang disetujui.
