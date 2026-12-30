@@ -2,15 +2,21 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 3 • Labirin Lentera
+
+- [x] Perbaikan lompat dan tampilan Hutan Peri diterima. Pertahankan kontrol yang sama di labirin.
+- [x] [Pratinjau Labirin Lentera](https://rahaditpz.github.io/rainbow-village/preview/hutan.html?area=labirin) tersedia langsung dan lewat tombol setelah Gusty membuka kabut. Nyalakan lentera sesuai urutan, lalu antar tiga peri pulang. Bantuan arah tersedia di Buku.
+- [ ] Tinjau labirin di tablet. Lanjutkan ke Arena Spark. Integrasi cerita, pembuatan mantel di butik, progres dan hadiah RPG masih tertunda.
+
 ## Bab 3 • Gerakan dan tampilan Hutan Peri
 
 - [x] Lingkungan Hutan Peri diterima. Samakan fisika lompat, jalan, lari, kamera dan tampilan kontrol dengan desa. Gunakan modul gerak dan ikon bersama.
-- [ ] Periksa gerakan dan tata letak di MatePad. Integrasi misi dengan RPG dan pembuatan Labirin Lentera masih tertunda.
+- [x] Gerakan dan tampilan Hutan Peri diterima pengguna.
 
 ## Bab 3 • Jalur Hutan Peri
 
 - [x] [Pratinjau Hutan Peri](https://rahaditpz.github.io/rainbow-village/preview/hutan.html) terpisah dari RPG. Delapan kunang-kunang memandu pemain melewati jembatan. Gusty meniup kabut dan lentera berkedip bergantian.
-- [ ] Uji di MatePad. Hubungkan ke akhir Bab 2, gaya pemain, cerita peri tersesat, mantel dan progres RPG. Buat Labirin Lentera dan Arena Spark.
+- [ ] Uji di MatePad. Hubungkan ke akhir Bab 2, gaya pemain, cerita peri tersesat, mantel dan progres RPG. Buat Arena Spark.
 
 ## Bab 3 • Model busana disetujui
 
@@ -36,7 +42,7 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 
 - [x] Gaun Gusty 3D disetujui. Pertahankan model yang sudah ada.
 - [x] [Konsep Hutan Peri, Labirin Lentera dan Arena Spark](konsep/hutan-peri.png) disetujui.
-- [ ] Lanjutkan dari pratinjau Hutan Peri ke Labirin Lentera dan Arena Spark.
+- [ ] Lanjutkan dari Labirin Lentera ke Arena Spark.
 - [x] Desain dasar Spark, Heartlight dan peran Angin Misterius disetujui.
 - [x] Revisi pusaran Angin Misterius disetujui.
 

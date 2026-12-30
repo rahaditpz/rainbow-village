@@ -12,7 +12,7 @@ export function walk(x,z,nx,nz){
  return [nx,nz]
 }
 export const trail=[15,10,6,1,-4,-9,-14,-19].map(z=>[pathX(z),z])
-export function buildForest(scene){
+export function buildForest(scene,maze){
  let seed=42
  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
  const V=(...p)=>new T.Vector3(...p)
@@ -59,6 +59,7 @@ export function buildForest(scene){
  const stars=[]
  for(let i=0;i<1350;i++)stars.push(...V(rand()-.5,rand()*.6,rand()-.5).normalize().multiplyScalar(84).toArray())
  sky.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(stars,3)),new T.PointsMaterial({color:0xffecff,size:.13,fog:false})))
+ if(!maze){
  // Uneven stone trail and low plants on the banks
  for(const z of [-17,29])add(box,0x236465,0,-.5,z,64,1,39)
  for(let z=-23;z<25;z+=.43){
@@ -86,6 +87,7 @@ export function buildForest(scene){
   }
  }
  for(let z=2;z<10;z+=.32)add(box,rand()<.5?0xbc8266:0xa76b62,0,height(z)-.111,z,3.67,.22,.31,Math.atan((height(z-.1)-height(z+.1))*5))
+ }
  function mushroom(x,z,r){
   add(pole,0x87ded3,x,r*.56,z,r*.21,r*1.18,r*.21)
   add(cap,0x37dada,x,r,z,r*.88,r*.68,r*.88,0,0,0,true)
@@ -128,6 +130,9 @@ export function buildForest(scene){
    if(magic)mist(0xde83ff,.5,end.x,end.y,end.z,7,7)
   }
  }
+ if(maze){
+  maze.garden({add,tree,mushroom,home,mist,ball,leaf,box,pole,rand})
+ }else{
  for(const s of [-1,1]){
   for(let j=0;j<12;j++){
    const z=24-j*5
@@ -173,8 +178,10 @@ export function buildForest(scene){
   add(ball,0x163853,i*2,0,-34,2,3+rand()*2,3)
   if(i<-3||i>0)add(ball,0x434870,i*2,.2,-25,2,1.6,2)
  }
+ }
  const lights=['leaf','flower','moon'].map((kind,i)=>{
-  const x=-2.46+(i-1)*2.75,z=-23.95,y=i===1?3.18:2.3
+  const [x,z]=maze?maze.targets[i]:[-2.46+(i-1)*2.75,-23.95],y=maze?1.85:i===1?3.18:2.3
+  if(maze)mist(0xffcd86,.32,x,y,z+.61,3.6,3.6)
   add(pole,0x443860,x,y*.5,z,.18,y,.18)
   add(pole,0x967891,x,.26,z,.64,.56,.64)
   for(const h of [-.68,.68])add(pole,0xba8274,x,y+h,z,.85,.14,.85)
@@ -202,12 +209,21 @@ export function buildForest(scene){
   panel.position.set(x,y,z);scene.add(panel)
   return {panel,glow}
  })
+ // Fade nearby hedges when they pass between the player and camera.
+ if(maze)matte.onBeforeCompile=shader=>{
+  shader.uniforms.arm=maze.arm
+  shader.fragmentShader='uniform float arm;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
+   #include <clipping_planes_fragment>
+   float fade=(1.-smoothstep(arm-1.,arm-.42,vViewPosition.z))*(1.-smoothstep(1.1,2.4,length(vViewPosition.xy*vec2(1.,.65))));
+   if(fade>.45) discard;
+  `)
+ }
  for(const {g,light,list} of bin.values()){
   const mesh=new T.InstancedMesh(g,light?lit:matte,list.length)
   list.forEach(([matrix,color],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,color)})
   scene.add(mesh)
  }
- const fire=trail.map(([x,z])=>{
+ const fire=maze?[]:trail.map(([x,z])=>{
   const m=mist(0xffaf33,.86,x,1,z,1.8,1.8)
   const core=new T.Mesh(new T.SphereGeometry(.106,12,8),new T.MeshBasicMaterial({color:0xfff9ab}))
   const wings=[]
@@ -218,7 +234,7 @@ export function buildForest(scene){
   }
   scene.add(core);return {m,core,wings}
  })
- const fog=Array.from({length:12},(_,i)=>mist(0xc2b2f7,.76,0,.7+i%3,-21.6+rand()*2,11,8,false))
+ const fog=maze?[]:Array.from({length:12},(_,i)=>mist(0xc2b2f7,.76,0,.7+i%3,-21.6+rand()*2,11,8,false))
  const dust=new T.BufferGeometry(),coords=[]
  for(let i=0;i<400;i++)coords.push(rand()*16-8,rand()*6,rand()*45-24)
  dust.setAttribute('position',new T.Float32BufferAttribute(coords,3))
@@ -230,8 +246,9 @@ export function buildForest(scene){
   const blink=wind===1?Math.floor((t-start)*.95)%5:-1
   if(wind<1)start=t
   lights.forEach(({panel,glow},i)=>{
-   const on=i===blink
-   panel.material.color.set(on?0xffce64:0x726887)
+   if(maze)panel.visible=panel.position.distanceTo(camera.position)>maze.arm.value-1.25
+   const on=maze?i<step:i===blink
+   panel.material.color.set(on?0xffce64:maze?0xc0a7da:0x726887)
    glow.material.opacity=on?.67:0
   })
   flies.position.set(sin(t*.7)*.34,.34*cos(t),0)

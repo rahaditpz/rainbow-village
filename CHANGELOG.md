@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Pratinjau • Labirin Lentera
+
+- Pengguna menerima gerakan dan tampilan Hutan Peri. Labirin memakai kamera, lompatan, musik dan kontrol yang sama. Mantel Kunang-Kunang otomatis dipakai khusus dalam pratinjau ini.
+- Urutan Daun, Bunga, Bulan mengikuti akhir hutan. Salah memilih tidak menghilangkan peri. Buku Mimi bisa menampilkan arah ke belokan berikutnya. Ulangi dimulai dari pintu labirin tanpa mengubah progres RPG.
+- 33 tes Node lulus di develop, termasuk navigasi dari setiap lorong. Simulasi Chromium memeriksa perpindahan dari hutan, pilihan salah, ketiga lentera, pulang dan ulang menggunakan posisi uji. Belum diuji di MatePad fisik.
+
 ## Perbaikan • Lompat dan kontrol Hutan Peri
 
 - Lompatan kini mengangkat karakter dengan kecepatan awal dan gravitasi desa. Bayangan mengikuti tanah dan karakter tetap bisa bergerak di udara. Kamera memiliki tiga jarak dan jangkauan pandang desa.
