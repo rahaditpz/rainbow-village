@@ -58,19 +58,13 @@ const ranks=['Penjaga Cilik','Penjaga Muda','Penjaga Pelangi']
 const storyPos=s=>s.mode==null?[s.x,s.z]:stopAt[s.mode]
 const leftStar=l=>levels[l].findIndex((_,j)=>!stars.has(l+'-'+j))
 const bookTopics=[
- ['Gerak','Geser bulatan kiri untuk berjalan. Ketuk Lari agar lebih cepat.','Ketuk Lompat untuk meloncat. Kalau dekat teman, ketuk Sapa.','Saat bingung, ketuk Buku lalu pilih Tugasku.'],
- ['Terbang','Kumpulkan 7 kristal cerita untuk menjadi Penjaga Pelangi.','Di luar rumah, ketuk Terbang. Geser bulatan untuk melayang di desa.','Ketuk Mendarat untuk turun. Buka Aku untuk berganti wujud.'],
- ['Kamera','Usap ke atas untuk melihat langit. Usap ke samping untuk menoleh.','Cubit layar untuk menjauh. Rentangkan dua jari untuk mendekat.','Ketuk Kamera untuk menghadap tujuan lagi.'],
- ['Mobil','Ketuk Mobil untuk memanggilnya. Kalau sudah dekat, ketuk Naik.','Tahan Gas. Geser bulatan ke kiri atau kanan untuk belok.','Tahan Rem untuk berhenti. Ketuk Turun untuk berjalan.'],
- ['Peta & tas','Ketuk Peta lalu pilih tempat. Titik ungu di peta besar itu kamu.','Ketuk Tas untuk melihat hadiah teman. Ketuk Pakai untuk memakainya.','Ingin lanjut cerita? Buka Tugasku, lalu ketuk Ayo ke sana.'],
+ ['Desa 3D','Pilih Mulai petualangan untuk membantu Mimi.','Ikuti panah. Saat sudah dekat, ketuk tombol misi di bawah Tas Ajaib.','Ketuk Tas Ajaib untuk melihat Studio yang sudah terbuka.'],
  ['Color Lab','Pilih Bebas untuk mencoba warna atau pilih angka untuk tantangan.','Ketuk cat atau seret ke piring. Dua bulatan sama berarti dua tetes.','Salah warna? Ketuk Urungkan. Ketuk Bersihkan untuk mulai lagi.'],
  ['Toko kue','Pilih bentuk kue. Ketuk Krim atau Dasar, lalu pilih warna.','Pilih hiasan, lalu ketuk kuemu. Geser hiasan untuk memindahkannya.','Ketuk Simpan. Untuk pesanan, ikuti contoh di atas kue lalu ketuk Sajikan.'],
- ['Magic Lab','Lihat warna dan jumlah tetes yang diminta. Ketuk Petunjuk jika lupa.','Ketuk cat satu per satu. Kalau salah, ketuk Urungkan.','Ketuk telur untuk menetaskan teman baru. Saat membuat obat, ikuti Tugasku.'],
+ ['Magic Lab','Lihat warna dan jumlah tetes yang diminta. Ketuk Petunjuk jika lupa.','Ketuk cat satu per satu. Kalau salah, ketuk Urungkan.','Ketuk telur untuk menetaskan teman baru.'],
  ['Baju','Ketuk Rambut lalu campur warna. Kamu juga bisa mewarnai Gaun, Sepatu, dan Pita.','Pilih rambut dan model baju di kanan. Ketuk Simpan untuk menyimpannya.','Pilih 6 Misi untuk mencoba tantangan. Ikuti contoh lalu ketuk Tampil.'],
  ['Bengkel','Pilih mobil. Ketuk Bodi atau Roda untuk mewarnainya.','Pilih hiasan atap dan roda. Ketuk stiker lalu ketuk mobil.','Ketuk Jalan! untuk menyimpan mobil dan melihatnya melaju.'],
- ['Rumah','Buka Peta lalu pilih Rumahku. Dekati kasur untuk tidur.','Dekati lemari untuk ganti baju. Ketuk Hias rumah untuk membeli perabot.','Ketuk Keluar untuk kembali ke kota.'],
- ['Teman','Kebun, hutan, pantai, dan bukit punya misi tambahan.','Sapa teman di sana. Ikuti titik kuning. Kembali ke temanmu setelah selesai.','Hadiah ada di Tas. Misi ini boleh dimainkan kapan saja.'],
- ['Tumbuh','Selesaikan enam tugas di tiap bab untuk mendapat satu kristal.','Tiga kristal membuatmu jadi Penjaga Muda. Tujuh membuatmu jadi remaja!','Di halaman Aku, kamu bisa memakai lagi penampilan yang sudah terbuka.']
+ ['Album','Buka Studio lalu pilih Album & teman.','Ketuk Album busana untuk melihat bajumu.','Ketuk Temanku untuk melihat teman dari telur.']
 ]
 function crystalIcon(i,lit=true){
 let c=lit?chapters[i][2]:'#d6cadf'
@@ -82,46 +76,42 @@ let page=0,leaf=0
 function shutBook(){book.hidden=true;book.replaceChildren()}
 function bookAction(title,code,primary=false){return '<button '+(primary?'class="plum"':'')+' onclick="'+code+'">'+title+'</button>'}
 function guide(tab=0,index=0){
-if(tab===0&&rank()===2)tab=4
-cancelDrag();page=tab;leaf=index;book.hidden=false
-let s=storySteps[tale.at],c=Math.min(6,Math.floor(tale.at/6)),ch=chapters[c],left='',right=''
-const btn=bookAction
-const chips=(items,m=tab)=>'<div class="chips">'+items.map((n,i)=>btn(n,'guide('+m+','+i+')',i===index)).join('')+'</div>'
-if(tab===0&&s){
-let g=s.code||(s.level&&levels[s.level][Math.max(0,leftStar(s.level))])
-let where=s.mode!=null?titles[s.mode]:s.z>40?'Pantai Mutiara':s.z< -30?'Bukit Bintang':s.x< -40?'Kebun Mentari':s.x>40?'Hutan Peri':'Desa Pelangi'
-let tip=s.tip
-if(s.code)tip=(tale.things.length?tale.things.join(' dan ')+' sudah siap. ':'')+'Ketuk satu warna untuk tiap tetes.'
-if(s.level)tip=leftStar(s.level)<0?'Semua bintang di level ini sudah kamu dapat!':s.tip
-if(s.kind==='talk'||s.kind==='gift')tip='Dekati '+petNames[ch[3]]+'. Ketuk '+s.label+' lalu baca pesannya.'
-left='<small>BAB '+(c+1)+' · '+ch[0]+'</small><div class="portrait">'+pet(ch[3])+'</div><h3>'+s.title+'</h3><div class="steps">'+Array.from({length:6},(_,i)=>'<span class="'+(i<tale.at%6?'past':i===tale.at%6?'now':'')+'">'+(i<tale.at%6?'✓':i+1)+'</span>').join('')+'</div><div>'+tale.at+' dari 42 tugas selesai</div>'
-
-let here=tale.active&&pop.hidden&&town.hidden&&$('#world').hidden&&mode===s.mode&&s.mode!=null&&(!s.level||s.level===level)&&(!s.code||level===0)
-right='<small>'+where+'</small><h3>Caranya</h3><p>'+tip+'</p>'+(g&&(!s.level||leftStar(s.level)>=0)?recipeLine(g):'')+
-btn(!tale.active?(tale.at?'Lanjut cerita':'Mulai cerita'):here?'Lanjut bermain':'Ayo ke sana →',here?'shutBook()':'followStory()',true)+
-(tale.active?btn('Main bebas','pauseStory()'):'')
-}else if(tab===1){
-let v=chapters[index]
-left='<h3>Tujuh kristal</h3><div class="chapterList">'+chapters.map(([n,,],i)=>btn(crystalIcon(i,tale.at>=(i+1)*6)+n+' <span>'+Math.max(0,Math.min(6,tale.at-i*6))+'/6</span>','guide(1,'+i+')',i===index)).join('')+'</div>'
-right='<small>BAB '+(index+1)+'</small><h3>'+v[0]+'</h3><div class="checklist">'+storySteps.slice(index*6,index*6+6).map((v,k)=>'<div class="'+(index*6+k===tale.at?'current':'')+'">'+(index*6+k<tale.at?'✓':k+1)+ '　'+v.title+'</div>').join('')+'</div>'+btn('Tugasku','guide()',true)
-}else if(tab===2){
-let [n,...lines]=bookTopics[index]
-left='<h3>Aku mau belajar…</h3>'+chips(bookTopics.map(t=>t[0]))
-right='<h3>'+n+'</h3>'+lines.map((t,i)=>'<p class="instruction"><span>'+(i+1)+'</span>'+t+'</p>').join('')+btn('Berikutnya →','guide(2,'+((index+1)%bookTopics.length)+')',true)
-}else if(tab===3){
-let all=levels.flat().concat('011')
-left='<h3>Resep warna</h3><div class="recipes">'+all.map((g,i)=>btn(dot(mix(g))+labels[g],'guide(3,'+i+')',i===index)).join('')+'</div>'
-let g=all[index]
-right='<div class="sample">'+dot(mix(g))+'</div><h3>'+labels[g]+'</h3><p>Ketuk dari kiri ke kanan.</p>'+recipeLine(g)+btn('Coba di Color Lab','practice('+index+')',true)
-}else{
-let n=rank()
-left='<small>'+tale.at+' / 42 TUGAS</small><h3>'+ranks[tale.age]+'</h3><div class="avatarPage">'+avatarPicture(tale.age)+'</div><div class="gems">'+chapters.map((_,i)=>crystalIcon(i,(i+1)*6<=tale.at)).join('')+'</div>'
-right='<h3>Lemari ajaib</h3>'+ranks.map((r,i)=>i<=n?btn(r+(i===tale.age?' ✓':''),'chooseAge('+i+')',i===tale.age):'<p>'+r+' · '+(i===1?3:7)+' kristal</p>').join('')+(n===2?btn('Pulau Pelangi','islandMenu()',true):'<p>Kerjakan enam tugas untuk satu kristal.</p>')+btn('Lihat tas cerita','guide(5)')
-if(tab===4)left+=btn('Lihat 3 wujud','evolutionGallery()')
-if(tab===5){right='<h3>Tas cerita</h3><p>'+ (tale.things.join(' · ')||'Belum ada benda. Yuk, mulai cerita!')+'</p>'+btn('Kembali','guide(4)')}
+ cancelDrag();page=tab;leaf=index;book.hidden=false
+ const btn=bookAction
+ let saved
+ try{saved=JSON.parse(localStorage.getItem(studioStory.worldKey))}catch{}
+ const step=studioStory.steps[saved?.chapter]?Number(saved.chapter):0
+ const third=step===13&&saved.mentari===14
+ const [name,tip]=third?(studioStory.nightTasks[saved.night?.stage]||studioStory.nightTasks[0]):step===13?studioStory.hunt[studioStory.threadStep(saved.mentari)]:studioStory.steps[step]
+ const form=['Cilik','Muda','Pelangi'][saved?.rank]||'Cilik'
+ const inTask=town.hidden&&((step===5&&mode===0&&!level)||(step===6&&mode===1&&!order))
+ const go=btn(inTask?'Lanjut di sini':!step?'Mulai cerita':step===13?'Kembali ke desa':'Lanjutkan misi',inTask?'shutBook()':'followStory()',true)
+ let left='',right=''
+ if(tab===0){
+  left='<small>'+(third?'BAB 3 · Malam Tanpa Lampu':step===13?'BAB 2 · Pita yang Terbang':'BAB 1 · Pagi yang Kehilangan Warna')+'</small><div class="portrait">'+pet(0)+'</div><h3>'+(!step?'Halo, aku Mimi!':name)+'</h3>'
+  right='<small>'+(!step?'Mulai di desa':third?'Hutan Peri':step===13?'Kebun Mentari':'Misi sekarang')+'</small><h3>'+(!step?'Bantu Mimi':name)+'</h3><p>'+tip+'</p>'+go+btn('Tutup buku','shutBook()')
+ }else if(tab===1){
+  const trail=studioStory.trail
+  left='<h3>Urutan Bab 1</h3><div class="checklist">'+trail.map(([n,title],i)=>{
+   const done=step>=(trail[i+1]?.[0]??13)
+   return '<div class="'+(!done&&step>=n?'current':'')+'">'+(done?'✓':i+1)+'　'+title+'</div>'
+  }).join('')+'</div>'
+  right='<h3>'+name+'</h3><p>'+tip+'</p>'+go
+ }else if(tab===2){
+  const [topic,...lines]=bookTopics[index]
+  left='<h3>Aku mau belajar…</h3><div class="chips">'+bookTopics.slice(0,3).map(([n],i)=>btn(n,'guide(2,'+i+')',i===index)).join('')+'</div>'
+  right='<h3>'+topic+'</h3>'+lines.map((t,i)=>'<p class="instruction"><span>'+(i+1)+'</span>'+t+'</p>').join('')+btn('Tanya Mimi','guide()',true)
+ }else if(tab===3){
+  const all=levels.flat().concat('011'),g=all[index]
+  left='<h3>Resep warna</h3><div class="recipes">'+all.map((g,i)=>btn(dot(mix(g))+labels[g],'guide(3,'+i+')',i===index)).join('')+'</div>'
+  right='<div class="sample">'+dot(mix(g))+'</div><h3>'+labels[g]+'</h3><p>Ketuk dari kiri ke kanan.</p>'+recipeLine(g)+btn('Coba di Color Lab','practice('+index+')',true)
+ }else{
+  left='<small>Penjaga di desa</small><img style="width:17cqw;border-radius:50%" src="./'+form+'.png"><h3>Penjaga '+form+'</h3>'
+  right='<h3>Petualanganku</h3><p>'+new Set(saved?.visited||[]).size+' dari 7 kristal jelajah</p><p>Kristal ini boleh kamu cari kapan saja. Buka Tugasku untuk petunjuk Mimi.</p>'+btn('Ke desa 3D','leaveStudio()',true)
+ }
+ book.innerHTML='<div class="spine"><div class="tabs">'+['Tanya Mimi','Cerita','Cara main','Resep','Aku'].map((n,j)=>btn(n,'guide('+j+')',j===tab)).join('')+btn('Tutup ×','shutBook()')+'</div><div class="leaves"><div>'+left+'</div><div>'+right+'</div></div></div>'
 }
-book.innerHTML='<div class="spine"><div class="tabs">'+['Tugasku','Cerita','Cara main','Resep','Aku'].map((n,j)=>btn(n,'guide('+j+','+(j===1?c:0)+')',j===tab||tab===5&&j===4)).join('')+btn('Tutup ×','shutBook()')+'</div><div class="leaves"><div>'+left+'</div><div>'+right+'</div></div></div>'
-}
+function studioHelp(){town.hidden?guide(2,mode+1):guide()}
 function pauseStory(){
 pop.hidden=true;
 tale.active=false;shutBook();save();city?.refresh()
@@ -138,14 +128,7 @@ let g=levels.flat().concat('011')[i]
 let l=levels.findIndex(a=>a.includes(g))
 if(l>0)start(l,levels[l].indexOf(g))
 }
-function followStory(){
-let s=storySteps[tale.at];if(!s)return guide(4)
-tale.active=true;save();shutBook();pop.hidden=true
-if(s.level&&leftStar(s.level)<0)return storyComplete()
-if(s.mode!=null){openStudio(s.mode);return}
-main.classList.remove('making','fashion','play');trip.started=true;journey()
-if(city){pop.hidden=true;city.storyGo()}
-}
+function followStory(){leaveStudio(true)}
 function setupStory(i){
 let s=activeStep();if(!s||s.mode!==i)return
 if(s.level){

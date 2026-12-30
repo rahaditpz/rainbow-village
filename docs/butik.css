@@ -1,0 +1,68 @@
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#422036;display:grid;place-items:center;height:100dvh;overflow:hidden;color:#70223d;font:900 min(1.65vw,2.94dvh)/1.12 "Trebuchet MS",system-ui,sans-serif}
+main{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative;container-type:inline-size;background:#ffd49c url(butik.webp) center/cover}
+button,dialog{font:inherit;color:inherit;border:.15em solid #fff9e9;background:linear-gradient(#fffff6,#ffe4bd);border-radius:1.4em;box-shadow:0 .17em #bf7741,0 .25em .35em #48122542;padding:.3em .6em;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(.14em)}button:disabled{opacity:.52}
+button.on{background:linear-gradient(#ff84ae,#e52a72);box-shadow:0 .17em #a2215c,0 0 0 .09em #ffbc47;color:white;text-shadow:0 .08em #a72257}
+#stage{position:absolute;left:4.5%;width:45%;height:100%}
+canvas{position:absolute;width:100%;height:100%;touch-action:none}
+#shade{position:absolute;left:32%;width:36%;top:81.5%;height:3%;border-radius:50%;background:#64133255;filter:blur(.35em)}
+#prev,#next,#help,#village{position:absolute;top:3%;left:2%}
+#prev,#next,#help{font-size:1.5em;width:2em;height:2em;padding:0}
+#prev,#next{top:70%;left:23%}#next{left:auto;right:23%}#help{left:auto;right:2%;z-index:2}
+#village{padding:.6em 1em}
+section{position:absolute;inset:3% 4.6% 4% 50%;background:linear-gradient(135deg,#fff3df,#ffdee1);border:.32em solid #ffc56e;box-shadow:inset 0 0 0 .14em #fffef1,0 0 0 .12em #ab5434,0 .5em 1.3em #66213e70;border-radius:2em;padding:1% 1.55% 1.5%;display:grid;grid-template-rows:10fr 12fr 28fr 7fr 8fr 7fr 12fr 10fr;gap:1%}
+h1,#title,#recipe{margin:0;display:flex;align-items:center;justify-content:center;gap:.3em}
+h1{font-size:1.56em;letter-spacing:-.045em;color:#76203e;text-shadow:0 .07em white}
+nav,footer,#styles{display:flex;gap:.45em;min-height:0}
+nav button,footer button,#styles button{flex:1;padding:.1em;font-size:.91em;white-space:nowrap}
+#tabs span{display:block;font-size:1.38em}
+#styles{background:#ffece7;border-radius:1.3em;padding:.45em;border:.1em solid white;gap:.6em}
+#styles button{border-radius:1em;background:radial-gradient(white,#ffcfdd);position:relative;min-width:0}
+#styles .on:after{content:"✓";background:#d22873;position:absolute;right:3%;top:5%;width:1.4em;line-height:1.4;border-radius:50%;border:2px solid white}
+#styles img{height:100%;width:100%;object-fit:contain;position:absolute;inset:0}
+#styles .lock img{filter:brightness(.45) sepia(.6) hue-rotate(233deg);opacity:.36}
+.lock span{position:absolute;bottom:.3em;right:.3em;font-size:1.25em}
+#title{font-size:1.15em}
+#recipe{font-size:.85em;gap:.18em}
+#recipe i{width:1.26em;height:1.26em;border:2px solid white;box-shadow:0 .1em .2em #88354b66;border-radius:50%}
+#recipe i:last-child{width:1.8em;height:1.8em}
+#colors{background:#cd8142;border-radius:3em;padding:.34em;box-shadow:inset 0 .18em .35em #7c3214;align-items:center}
+#colors button{background:radial-gradient(ellipse at 27% 22%,#fffc 0 8%,transparent 10%),linear-gradient(#fff2,transparent 65%,#49174e44),var(--c);border:.1em solid #ffffff80;box-shadow:0 .16em .16em #6c250d88;aspect-ratio:1.07}
+footer{margin-top:.2em}#undo{flex:.5;font-size:1.4em}#wear{flex:1.15;font-size:1.08em}
+dialog{text-align:center;width:32em;padding:1.3em;line-height:1.5;max-height:90dvh}
+dialog::backdrop{background:#3b193576}dialog h2{margin:0 0 .3em}dialog button{margin:.4em}#message{font-weight:700}
+#message img{width:5em;display:block}
+#loading{position:absolute;inset:0;background:#fff4de;place-content:center;text-align:center;z-index:4}
+[hidden]{display:none!important}
+main.view #stage{inset:0;width:100%}
+.view section,.view #shade,.view #village{display:none}
+aside{position:absolute;bottom:3%;left:0;right:0;text-align:center}
+aside button{margin:.2em;padding:.5em 1.3em}
+#styleName{display:flex;align-items:center;justify-content:center;gap:.42em}
+#title{font-size:.96em;white-space:nowrap}
+#motifs{flex:1;gap:.28em;font-size:.86em}
+#motifs button{padding:.3em .16em}
+#styles.hair{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.38em}
+#styles.hair button{padding-left:40%;font-size:.87em}
+#styles.hair img{width:46%;object-fit:contain}
+#styles.hair .on:after{display:none}
+#droplet{pointer-events:none;position:fixed;transform:translate(-50%,-80%);width:2.4em;height:2.4em;border:3px solid white;z-index:8;border-radius:50%;box-shadow:0 .25em .35em #59245577;background-image:radial-gradient(circle at 30% 25%,white 0 9%,transparent 12%)}
+.mixing #stage:after{content:"Teteskan di sini";position:absolute;pointer-events:none;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff6de;padding:.42em 1em;border-radius:2em}
+.over #stage:after{background:#ff3683;color:white}
+.over canvas{filter:drop-shadow(0 0 .4em #fff)}
+.mixing #recipe{background:#ffffff99;border-radius:2em}
+#styles.hair button.on{background:linear-gradient(#ff85ac,#c92268);text-shadow:0 1px #851d44}
+#colors,#colors button{touch-action:none}
+
+.reward #styleName:has(#motifs:not([hidden])) #title{display:none}
+#styles button:has(small) img{height:80%}
+#styles small{position:absolute;bottom:3%;left:0;width:100%;font-size:.88em;color:#592455;text-shadow:0 1px white}
+#tabs button{min-width:0;font-size:.82em}
+#prev,#next{top:82%;left:8%}#next{left:auto;right:8%}
+main.displayGown{width:100vw;height:100dvh;aspect-ratio:auto;background:radial-gradient(ellipse at center,#fffce8,#ffe4d7 48%,#edb7cc);font-size:clamp(16px,2.4vmin,28px)}
+.displayGown :is(section,#help,#village){display:none}
+.displayGown #stage{inset:5% 0 0;margin:auto;width:min(100vw,110dvh);height:95%}
+.displayGown header{position:absolute;top:3%;width:100%;text-align:center;pointer-events:none}
+.displayGown #shade{top:83%;left:50%;transform:translateX(-50%);width:min(24dvh,40vw)}
+.displayGown :is(#prev,#next){top:87%;font-size:clamp(18px,4vmin,38px)}

@@ -1,0 +1,30 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Rainbow Village • Kuil Bara</title><link rel="stylesheet" href="./game.css?v=bara2">
+<style>
+.recipe{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.6em auto;color:#752f96;font-size:1.15em}.recipe i,.recipe b{background:radial-gradient(circle at 34% 23%,white 4%,transparent 18%),var(--paint);width:2.1em;height:2.1em;border:3px solid white;border-radius:50%;box-shadow:0 2px 5px #39006144}.recipe b{width:3.5em;height:3.5em;border-radius:20% 20% 50% 50%;background:linear-gradient(to top,var(--paint) var(--fill),#efecff var(--fill));border:4px solid white}#panel:has(.recipe){padding:.65em}#panel:has(.recipe) h2,#panel:has(.recipe) p{margin:.3em}#panel:has(.recipe) a{display:none}#panel:has(.recipe) .row{gap:.36em}#panel:has(.recipe) button{padding:.55em .7em}
+body{background:#23122e}#ui{position:absolute;inset:0;pointer-events:none;--s:clamp(44px,5.5vw,76px);font-size:clamp(13px,1.5vw,20px)}#ui>*{position:absolute}
+#ui button{padding:.52em .8em}
+#life{left:2%;top:3%;color:#ff88ad;text-shadow:0 2px #7d244c;font-size:1.5em;letter-spacing:.13em}
+#music{right:2%;top:calc(3% + 3.2em);font-size:.95em;min-height:42px}#help{right:2%;top:3%}#status{top:3%;left:50%;transform:translateX(-50%);background:#281133e8;color:#fff1cc;padding:.5em 1.3em;text-align:center;border:2px solid #ffa854;border-radius:22px;max-width:55%}
+#bar{height:10px;background:#764056;overflow:hidden;border-radius:10px;margin-top:6px}
+#hp{height:100%;background:linear-gradient(90deg,#ff436c,#ffb853);transition:width .25s}
+#combat{right:3%;bottom:6%;display:grid;grid-template-columns:repeat(2,1fr);gap:1em}
+#combat button{font-size:1em;height:var(--s);font-weight:900}
+#combat #fire{background:linear-gradient(#ffb663,#f24a6a);color:#fff;box-shadow:0 4px #a13855}
+#power{right:3%;bottom:calc(8% + var(--s)*2 + 1.5em);color:white;background:#68329e}
+#power.ready{background:#ffe163;color:#70295d}
+#ui #bubble{font-size:.95em;bottom:5%;max-width:40%;padding:.6em .95em}
+#ui #stick{bottom:6%;left:4%}#ui.movie>*{visibility:hidden}#ui.movie #bubble{visibility:visible}
+#combat button:disabled{opacity:.55}#panel button{margin:auto}
+#panel .row{display:flex;gap:1em;flex-wrap:wrap;justify-content:center;padding:8px}
+#panel a{display:inline-block;padding:1em;color:#70419f}
+[hidden]{display:none!important}
+@media(orientation:portrait){#status{top:11%;max-width:93%;width:max-content}#ui #bubble{bottom:34%;max-width:88%;width:max-content}#combat{gap:.4em}}
+</style>
+<body><main><canvas id="world"></canvas><div id="ui">
+<div id="life"></div><div id="status"><span id="title">Kuil Bara</span><div id="bar" hidden><div id="hp"></div></div></div>
+<button id="music" aria-label="Musik kuil">♫ Musik</button><button id="help">Buku</button><div id="stick"><i id="nub"></i></div>
+<div id="combat"><button id="shield">Perisai</button><button id="paint">Racik</button><button id="lift">Lompat</button><button id="fire">Sihir</button></div>
+<button id="power">Pelangi 0%</button><div id="bubble">Menyiapkan kuil…</div></div>
+<dialog id="panel"><section id="content"></section></dialog></main>
+<script type="module" src="./temple.js?v=rpg3"></script></body></html>

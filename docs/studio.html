@@ -28,7 +28,7 @@ footer{max-width:94%;margin:auto;text-align:center;height:8cqw;font-size:1.8cqw;
 <path fill="#ade9d7" d="M0 398Q230 425 360 563H0M1000 380Q790 410 620 563H1000"/><path fill="#87d9be" d="M0 503Q130 466 280 563H0M1000 501Q842 471 750 563H1000"/>
 <use href="#flower" x="48" y="510"/><use href="#flower" x="950" y="480"/><use href="#flower" x="888" y="573"/>
 <g fill="white" font-size="42"><text x="22" y="310">✦</text><text x="932" y="388">✦</text><text x="230" y="535">✧</text></g></svg>
-<header><button onclick="home()">← Desa</button><button id=readBook onclick="guide()">Buku</button><b id="title"></b><nav aria-label="Pilih level"></nav><div class=row><div class=score></div><button class=money onclick="shop()"></button><button aria-label="Suara" onclick="audioMenu()">♫</button><button id=full aria-label="Layar penuh">⛶</button></div></header>
+<header><button onclick="home()">← Desa</button><button id=readBook onclick="studioHelp()">Buku</button><b id="title"></b><nav aria-label="Pilih level"></nav><div class=row><div class=score></div><button class=money onclick="shop()"></button><button aria-label="Suara" onclick="audioMenu()">♫</button><button id=full aria-label="Layar penuh">⛶</button></div></header>
 <div id="buddy"></div><section><aside><div id=goal class=row></div><div id=palette></div></aside>
 <article><div id=dish>
 <svg id=face viewBox="0 0 250 236"><ellipse cx="125" cy="217" rx="74" ry="8" fill="#eee2ef"/><path id=paint stroke="#462647" stroke-opacity=".09" stroke-width="2" d="M126 15C143 15 223 99 218 148C215 193 178 213 126 213S35 190 33 145C31 100 110 15 126 15"/>
@@ -39,22 +39,13 @@ footer{max-width:94%;margin:auto;text-align:center;height:8cqw;font-size:1.8cqw;
 <div class=row id=history></div>
 <div class=row id=actions><button id=undo>↶ Urungkan</button><button id=clear>Bersihkan</button><button id=next>Lanjut →</button></div>
 </article><div id=wardrobe></div></section><div id=bench></div><footer><div id=hint role=status></div></footer>
-<script>
+<script src="./paint.js"></script><script>
 const $=s=>document.querySelector(s), palette=$('#palette'),table=$('article'),dish=$('#dish'),hint=$('#hint'),next=$('#next')
-const names=['Merah','Kuning','Biru','Putih','Hitam','Oranye','Hijau','Ungu']
-const paints=[[245,52,76],[255,219,37],[46,110,244],[255,255,255],[43,36,58],[255,135,30],[61,184,86],[151,65,205]]
-const vectors=[[1,0,0],[0,1,0],[0,0,1],[0,0,0],[0,0,0],[.5,.5,0],[0,.5,.5],[.5,0,.5]]
+const {names,paints,mix}=villagePaint
 const levels=[[],['01','12','02'],['03','23','13'],['001','112','220'],['013','123','023','034'],['0013','1223','0224','01133']]
 const labels={'01':'Oranye','12':'Hijau','02':'Ungu','03':'Merah muda','23':'Biru muda','13':'Kuning muda','001':'Merah jingga','112':'Hijau limau','220':'Ungu kebiruan','013':'Persik','123':'Hijau muda','023':'Ungu muda','034':'Merah kusam','0013':'Salem','1223':'Hijau laut muda','0224':'Nila tua','01133':'Aprikot muda','012':'Cokelat','34':'Abu-abu','04':'Merah tua','14':'Zaitun','24':'Biru tua','011':'Kuning jingga','122':'Hijau laut','002':'Ungu kemerahan'}
 names.forEach((n,k)=>labels[k]=n)
 const css=c=>'rgb('+c.join(',')+')',dot=(c,n='')=>'<i style="background:'+css(c)+'" title="'+n+'"></i>'
-function mix(seq){
-let v=[0,0,0],w=0,k=0
-for(let i of seq){if(i==3)w++;if(i==4)k++;vectors[i].forEach((x,j)=>v[j]+=x)}
-let order=[0,1,2].sort((a,b)=>v[b]-v[a]),[a,b,c]=order
-let base=paints[a],pair=paints[a+b===1?5:a+b===3?6:7]
-return base.map((x,j)=>Math.round((x*(v[a]-v[b])+pair[j]*2*(v[b]-v[c])+[139,87,58][j]*3*v[c]+w*255+k*paints[4][j])/seq.length))
-}
 const distance=(x,y)=>Math.hypot(...x.map((a,i)=>a-y[i]))
 const samples=Object.keys(labels).map(s=>[mix(s),labels[s]])
 function describe(col){let [c,n]=samples.reduce((a,b)=>distance(col,a[0])<=distance(col,b[0])?a:b);return (distance(c,col)>30?'Mirip ':'')+n}
@@ -96,12 +87,22 @@ hint.textContent=missing.length>goal.length-n?'Coba urungkan dan cari warna lain
 }
 $('.score').textContent='⭐ '+stars.size+' / 17'
 }
+function babDone(step){
+ const key=studioStory.worldKey
+ try{
+  const trip=JSON.parse(localStorage.getItem(key))
+  if(trip?.chapter!==step)return
+  trip.chapter++
+  localStorage.setItem(key,JSON.stringify(trip))
+  modal('Mimi senang!', '<p>'+(step===5?'Bunga mekar lagi! Sweet Bakery terbuka. Yuk, buat kue stroberi.':'Enak sekali! Yuk, cari rahasia air mancur.')+'</p><button onclick="leaveStudio()">Kembali ke 3D</button>')
+ }catch{say('Coba simpan lagi, ya!')}
+}
 function add(i){
 if(won||!pop.hidden||!book.hidden)return
 if(mode===2&&!next.hidden&&activeStep()?.mode===2)return
 if(mode===2&&!next.hidden){hint.textContent='Telur sudah siap. Ketuk telurnya!';return}
 if(drops.length>=(mode?limit():level?levels[level][q].length:12)){hint.textContent='Tetesnya sudah penuh. Ketuk Urungkan atau Bersihkan, ya!';return}
-drops.push(i);render();if(!mode)storyColor();fx('pop',.92+.055*(drops.length%9)+i*.018)
+drops.push(i);render();if(!mode){storyColor();if([...drops].sort().join('')==='03')babDone(5)};fx('pop',.92+.055*(drops.length%9)+i*.018)
 if(mode===2||mode===3)return
 let face=mode?$('#art'):$('#face')
 face.getAnimations().forEach(a=>a.cancel())
@@ -136,7 +137,7 @@ if(!document.fullscreenEnabled)$('#full').hidden=true
 <div id=town></div><div id=world hidden>
 <canvas id=cityView></canvas><canvas onclick="worldMap()" id=mini width=200 height=180></canvas>
 <button style="top:1.4cqw;left:2cqw" onclick="exitCity()">← Desa</button>
-<button style="top:1.4cqw;right:2cqw" onclick="guide()">Buku</button>
+<button style="top:1.4cqw;right:2cqw" onclick="studioHelp()">Buku</button>
 <button style="top:1.4cqw;right:16cqw" onclick="audioMenu()">♫</button>
 <button id=atlasBtn onclick="worldMap()">Peta</button>
 <button id=bagBtn onclick="backpack()">Tas</button>
@@ -219,6 +220,7 @@ tx.onabort=()=>{db.close();reject(tx.error)}
 }
 function playMusic(){
 if(source){source.stop();source.disconnect();source=null}
+if(embedded&&!window.crafting)return
 musicGain.gain.value=(data.volume??22)/100
 if(streamTheme())return
 if(!bgm||data.noMusic||document.hidden)return
@@ -266,12 +268,12 @@ $('#songTitle').textContent=regionSong&&track?.builtin?themes[regionSong]:track?
 const town=$('#town'),pop=$('#popup'),main=$('main')
 const titles=['Color Lab','Sweet Bakery','Magic Lab','Fashion Studio','Bengkel Pelangi']
 let data={cars:[],cakes:[],done:[],coins:0,stars:[],pets:[],pet:-1,orders:0,outfits:[],items:[],decor:false}
-try{Object.assign(data,JSON.parse(localStorage.getItem('rainbow-village:studio:1')||'{}'))}catch{}
+try{Object.assign(data,JSON.parse(localStorage.getItem('rainbow-village:rpg:studio:1')||'{}'))}catch{}
 stars=new Set(data.stars)
 let mode=0,timer,topping=-1,part=0,look,egg,style=0
 function say(t){clearTimeout(timer);$('#toast').textContent=t;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2100)}
 function save(){
-try{localStorage.setItem('rainbow-village:studio:1',JSON.stringify(data))}catch{say('Progres hanya tersimpan selama bermain.')}
+try{localStorage.setItem('rainbow-village:rpg:studio:1',JSON.stringify(data))}catch{say('Progres hanya tersimpan selama bermain.')}
 document.querySelectorAll('.money').forEach(el=>el.textContent=data.coins)
 $('#buddy').innerHTML=data.pet<0?'':pet(data.pet)
 }
@@ -519,6 +521,7 @@ let reward=order?5:fresh?2:0
 data.coins+=reward;save();fx('win')
 modal(car?'Ayo keliling desa!':order?petNames[(data.orders-1)%6]+' suka kuemu!':'Kue cantik!', '<div class="'+(car?'road':'prize')+'">'+svg(art(design,car))+'</div><p>'+(reward?'★ +'+reward+' koin · ':'')+'8 karya terakhir tersimpan.</p><div class=row>'+option(visiting?'Ke kota':'Ke desa','home()')+option(order?'Pesanan lagi':'Lanjut menghias',order?'openMaker(1,true)':'pop.hidden=true',true)+'</div>')
 $('.panel>p:last-child').hidden=true
+if(!car&&design.marks.some(m=>m[0]===1))babDone(6)
 }
 
 function house(i){
@@ -530,13 +533,11 @@ function scene(){
 let cloud=path('M0 40Q-9 15 25 18Q55-25 83 18Q127 4 130 40Z','white')
 return svg(['#ff9eb1','#ffce87','#fff09a','#8fe4c6','#b49af9'].map((c,j)=>'<circle cx="500" cy="470" r="'+(451-j*22)+'" fill="none" stroke="'+c+'" stroke-width="23"/>').join('')+'<g class="clouds">'+group(32,75,1.5,cloud)+group(737,87,1.45,cloud)+group(304,128,.7,cloud)+group(505,100,.8,cloud)+'</g>'+path('M0 268Q115 128 354 287T750 248Q890 151 1000 250V563H0Z','#75cdb1')+path('M0 305Q500 235 1000 314V563H0Z','#b0e698')+path('M0 388Q500 351 1000 388V457Q609 407 565 442L715 563H285L435 442Q391 407 0 457Z','#ffdfa7')+Array.from({length:43},(_,i)=>flower((i*173)%1000,468+i*23%96,.35+(i%4)*.09,['#fff','#ff8cb0','#fff9af'][i%3])).join('')+(data.decor?Array.from({length:12},(_,i)=>star(24+i*87,112+25*Math.sin(i),.77)).join(''):''),'0 0 1000 563')
 }
-function home(){
-if(typeof visiting!=='undefined'&&visiting){cancelDrag();main.classList.remove('making','play','fashion');mode=0;journey();return}
-cancelDrag();mode=0;pop.hidden=true;town.hidden=false;main.classList.remove('play','fashion','making');$('#toast').hidden=true
-town.innerHTML=scene()+'<h1><span>Rainbow</span> Village</h1><button class=money onclick="shop()"></button><div class=tools><button aria-label="Suara" onclick="audioMenu()">♫</button><button onclick="shop()">Toko</button>'+(document.fullscreenEnabled?'<button onclick="$(\'#full\').click()" aria-label="Layar penuh">⛶</button>':'')+'</div>'+[1,2,3,4,0].map((i,j)=>'<button class=place style="left:'+(1.3+j*19.6)+'cqw;top:'+(18+2*Math.sin(j*.7854))+'cqw" onclick="enter('+i+')">'+house(i)+'<strong>'+titles[i]+'</strong></button>').join('')+'<button id=helpHome onclick="guide()">Buku Panduan</button><div class="row bottom"><button id=adventure onclick="leaveStudio()">✦ Kembali ke 3D</button><button onclick="pets()">'+pet(0)+'Temanku · '+data.pets.length+'/6</button><button onclick="gallery()">Album busana · '+data.outfits.length+'</button></div>';save()
-}
+function home(){leaveStudio()}
 function modal(t,body){
+if(t==='Pesan Mimi')body='<p>'+body+'</p>'
 pop.hidden=false;pop.innerHTML='<div class=panel><h2>'+t+'</h2>'+body+'<p><button onclick="pop.hidden=true">Tutup</button></p></div>'
+if(embedded&&(t==='Pesan Mimi'||t==='Mimi senang!'))parent.studioSpeech?.(pop.querySelector('p'))
 }
 const goods=['Bunga gula','Gaun bintang','Bintang di desa']
 function shop(){
@@ -559,6 +560,7 @@ const eggs=['02','01','12','013','112','0224']
 const parts=['Gaun','Sepatu','Pita','Rambut']
 function oval(c){return path('M100 16C151 16 202 183 100 183S49 16 100 16',c)+star(100,105,1.5)+circle(81,66,10,'#ffffffaf')+circle(128,144,8,'white')}
 function enter(i,idx){
+if(!studioStory.allowed(i))return leaveStudio()
 $('header button').textContent=visiting?'← Kota':'← Desa'
 if(!tale.active&&visiting&&i===1&&trip.step===1)say('Hias kue untuk Mimi, lalu Simpan!')
 if(!tale.active&&visiting&&i===3&&trip.step===2)say('Warnai baju pesta, lalu Simpan!')
@@ -632,7 +634,7 @@ trip.wear=o;advance(2);data.outfits.unshift(o);data.outfits.length=Math.min(6,da
 body=cake(css(mix(target())),topping);title=petNames[data.orders%6]+' senang sekali!';data.orders++;btn='Pesanan berikutnya sudah menunggu.'
 }else{
 advance(4);data.lastEgg=egg;let fresh=!data.pets.includes(egg)
-if(fresh)data.pets.push(egg);data.pet=egg;body=animal(egg);title='Halo, '+petNames[egg]+'!';btn=petNames[egg]+' akan menemanimu di desa.'
+if(fresh)data.pets.push(egg);data.pet=egg;body=animal(egg);title='Halo, '+petNames[egg]+'!';btn=petNames[egg]+' masuk ke Temanku.'
 }
 let reward=bonus?8:mode===3?3:5
 fx('win',mode===2?1:1.25)
@@ -641,12 +643,41 @@ let m=mode;enter(m)
 modal(title,'<div class="prize" style="width:19cqw;margin:auto">'+svg(body)+'</div><p>'+btn+'</p><p>★ +'+reward+' koin</p><div class=row>'+option(visiting?'Ke kota':'Ke desa','home()')+option('Main lagi','pop.hidden=true',true)+'</div>')
 $('.panel>p:last-child').hidden=true
 }
-</script><link rel="stylesheet" href="adventure.css"><script src="three.min.js"></script><script src="guardian.js"></script><script src="adventure.js?v=studio3"></script><link rel="stylesheet" href="story.css"><script src="story.js"></script><script>
-function leaveStudio(){location.replace('./#lanjut')}
+</script><link rel="stylesheet" href="adventure.css"><script src="guardian.js"></script><script src="adventure.js?v=rpg1"></script><link rel="stylesheet" href="story.css"><script src="story.js?v=night1"></script><script>
+const embedded=window.parent!==window&&location.search.includes('embed=1')
+function leaveStudio(mission=false){
+ if(embedded)return parent.backFromCraft(mission)
+ location.replace(mission?'./#misi':'./#lanjut')
+}
+</script><script type="module">
+import {unlocked,studioSlot} from './rpg.js?v=wind1'
+import {steps,trail} from './chapter.js?v=red1'
+import {hunt,threadStep} from './thread.js?v=gale1'
+import {worldKey} from './save.js?v=rpg3'
+import {nightTasks} from './night-tasks.js'
+window.studioStory={nightTasks,hunt,threadStep,steps,trail,worldKey,allowed:i=>{
+ try{return unlocked(JSON.parse(localStorage.getItem(worldKey))?.chapter,studioSlot[i])}catch{return false}
+}}
+// Keep classic collections and completed tasks, but don't run the retired quest.
+tale.active=false
+window.pauseCraft=()=>{
+ window.crafting=false
+ shutBook();cancelDrag()
+ if(ctx)playMusic()
+}
+window.startCraft=(i,task)=>{
+ if(!studioStory.allowed(i))return leaveStudio()
+ window.crafting=true
+ shutBook();enter(i)
+ if(ctx)playMusic()
+ if(task)modal('Pesan Mimi',i===0?'Teteskan merah dan putih. Masing-masing satu, ya!':'Pilih topping stroberi, tempel di kue, lalu ketuk Simpan.')
+}
 try{
- home()
- const requested=new URLSearchParams(location.search).get('mode')
- if(/^[0-4]$/.test(requested))enter(Number(requested))
+ if(!embedded){
+  const requested=new URLSearchParams(location.search).get('mode')
+  if(/^[01]$/.test(requested))startCraft(Number(requested),location.search.includes('bab=1'))
+  else leaveStudio()
+ }
  document.getElementById('waitStudio').remove()
 }catch(err){
  console.error(err)

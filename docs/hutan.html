@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hutan Peri · Rainbow Village</title>
+<link rel="stylesheet" href="game.css?v=prolog1">
+<script>
+const preload=document.createElement('link')
+preload.rel='preload';preload.as='fetch';preload.crossOrigin='anonymous'
+preload.href=new URLSearchParams(location.search).get('area')==='spark'?'./Cilik-arena.glb':'./Cilik-motion.glb'
+document.head.append(preload)
+</script>
+<style>
+.choices{flex-wrap:wrap}
+#game.arena #hud{filter:none}
+.arena #nub{will-change:transform}
+#hud #quest{top:calc(var(--gap) + var(--s)*1.48)}
+#hud #interact{bottom:calc(7% + var(--s)*2.05)}
+@media(orientation:portrait){#hud #quest{top:23%}#direction{top:23%}#bubble{bottom:24%}}
+@media(max-width:360px){#hud{--s:34px}#hud #avatar{padding-right:.6em}}
+#bubble:has(.pattern){padding:.38em 1em;width:max-content;border-radius:1.6em}
+.pattern{display:flex;justify-content:center;gap:1em;font-weight:800}
+.pattern span{display:grid;justify-items:center;gap:.22em;font-size:.93em}
+.pattern canvas{width:2.45em;height:2.45em;border-radius:.7em;border:.15em solid #92679c;filter:saturate(.45) brightness(.85)}
+.pattern .shine canvas{filter:none;border-color:#f8a52c;box-shadow:0 0 .8em #ffbb26;transform:scale(1.1)}
+#content .pattern canvas{animation:glow 3s infinite}
+#content .pattern span:nth-child(2) canvas{animation-delay:1s}
+#content .pattern span:nth-child(3) canvas{animation-delay:2s}
+@keyframes glow{0%,30%{filter:none;border-color:#f8a52c;box-shadow:0 0 .8em #ffbb26;transform:scale(1.1)}34%,100%{filter:saturate(.45) brightness(.85);box-shadow:none;transform:none}}
+@media(prefers-reduced-motion:reduce){#content .pattern canvas{animation:none;filter:none}.pattern .shine canvas{transform:none}}
+#radiance{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 44% 54%,#fffef5 0%,#ffef9b 43%,#ffae52a8 100%);opacity:0}
+#game.movie #bubble{max-width:80%;width:max-content}
+@media(max-width:520px){#game.movie #chapterTitle{font-size:12px;left:4%;transform:none}}
+</style>
+<body><main id="game"><canvas id="world"></canvas>
+<div id="radiance"></div>
+<div id="chapterTitle" hidden></div><button id="skipIntro" hidden>Lewati ›</button>
+<div id="hud">
+<button id="avatar" aria-label="Petunjuk Penjaga Cilik"><img id="portrait" src="Cilik.png" alt=""><span id="rank">Penjaga Cilik</span><small id="count"></small></button>
+<div id="place">Hutan Peri</div>
+<button id="quest">✦ Kunang-kunang</button>
+<nav><button id="book" data-icon="book">Buku</button><button id="audio" data-icon="music" aria-label="Musik" aria-pressed="false"></button><button id="full" data-icon="full" aria-label="Layar penuh"></button></nav>
+<div id="direction"><b id="needle">➤</b><span id="dest"></span></div>
+<div id="stick"><i id="nub"></i></div>
+<div id="actions"><button id="run" data-icon="run" class="on" aria-pressed="true">Lari</button><button id="jump" data-icon="jump">Lompat</button></div>
+<button id="view" data-icon="camera" aria-label="Atur kamera"></button>
+<button id="interact" class="readyWind" hidden>Tiup, Gusty!</button><div id="bubble"></div>
+</div>
+<dialog id="panel"><button id="close" aria-label="Tutup">×</button>
+<section id="content"><h2>Bab 3 · Malam Tanpa Lampu</h2>
+<p>Mimi • Lentera di hutan padam. Yuk, dekati 8 kunang-kunang! Ikuti panah dan seberangi jembatan. Di dekat pohon ungu, minta Gusty meniup kabut. Ingat urutan lampu yang menyala, ya!</p>
+<p>Geser bulatan kiri untuk bergerak. Ketuk Lari untuk berjalan pelan. Kamu bisa melompat sambil berlari!</p>
+<p>Usap layar untuk melihat sekeliling. Ketuk gambar kamera untuk mengubah jarak.</p>
+<div class="choices"><button id="hint" hidden>Petunjuk</button><button class="primary" id="resume">Ayo!</button><button id="reset">Ulangi</button></div>
+</section></dialog>
+<div id="loading"><section><h1>Rainbow Village</h1><div class="badge"><span aria-hidden="true">♥</span><img src="Cilik.png" alt="" decoding="async"></div>
+<strong id="progress" role="status">Menyiapkan Hutan Peri…</strong>
+<button id="retry" hidden onclick="location.reload()">Coba lagi</button></section></div>
+</main>
+<audio loop preload="none"></audio>
+<script type="module" src="./hutan.js?v=rpg3"></script></html>

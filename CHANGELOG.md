@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Rilis utama RPG • Mulai dari Bab 1
+
+- Terbitkan RPG sampai Bab 3 berdasarkan develop 35c9776. Kunci dunia dan Studio menggunakan awalan rainbow-village:rpg: yang tetap untuk pembaruan berikutnya. Data lama dan pratinjau tidak dihapus atau diimpor.
+- Uji Chromium lokal dengan data lama dan pratinjau terisi memperlihatkan Mulai petualangan. Setelah tab ditutup dan dibuka lagi, misi Temui Mimi berlanjut dan cadangan baru tidak membawa data Studio lama. Seluruh tes Node lulus. Belum diuji di HP atau tablet fisik.
+
 ## Bab 3 • Integrasi Malam Tanpa Lampu
 
 - RPG pratinjau memakai simpanan Bab 2 yang sama. Nomor misi Blaze dan Gusty tetap. Data night bersifat opsional di versi 1. Buku, butik dan Tas Ajaib mengikuti progres. Tautan latihan tidak memberi hadiah.

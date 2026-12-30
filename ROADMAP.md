@@ -2,6 +2,11 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Rilis utama RPG • Bab 1 sampai 3
+
+- [x] Terbitkan alur hingga Spark di alamat utama dengan progres awal kosong dan penyimpanan otomatis terpisah dari pratinjau serta versi lama.
+- [ ] Pantau pengalaman bermain di perangkat fisik. Pertahankan kunci penyimpanan RPG saat memperbarui versi utama.
+
 ## Bab 3 • Malam Tanpa Lampu dalam RPG
 
 - [x] [Lanjutkan petualangan](https://rahaditpz.github.io/rainbow-village/preview/?v=night1) setelah Gusty. Pembuka bab, Mimi, perjalanan ke rumah jamur, delapan kunang-kunang, kabut, butik dan labirin terhubung.
@@ -209,7 +214,7 @@ Keputusan ini menggantikan pilihan mode bebas, kendaraan dan akses Studio di ver
 - [x] Bunga dengan petunjuk arah, racikan dua tetes, penanda misi sesuai benda dan arah kamera vertikal mengikuti jari.
 - [x] Tema khusus Blaze sejak perkenalan, pengulangan otomatis dan tombol musik di kuil.
 - [ ] Siapkan tema berbeda untuk setiap boss berikutnya dan tinjau sebelum pemasangan.
-- [ ] Setelah persetujuan, terbitkan ke versi utama.
+- [x] Terbitkan ke versi utama setelah persetujuan.
 
 ## Arsip fitur 2A sebelum RPG
 
