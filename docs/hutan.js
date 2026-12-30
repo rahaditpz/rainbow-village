@@ -2,9 +2,9 @@ import {button} from './hud.js'
 import {launchSpeed,footSpeed,fallSpeed,childRange,childFocus,tilt,nextZoom,orbit} from './motion.js'
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {wardrobe,gustyDress} from './wardrobe.js?v=peri1'
+import {wardrobe,gustyDress,forestLook} from './wardrobe.js?v=peri1'
 import {squirrel} from './squirrel.js'
-import {buildForest,height,walk,trail,pathX} from './forest.js'
+import {buildForest,height as hill,walk as cross,trail,pathX} from './forest.js?v=maze1'
 const $=id=>document.getElementById(id),canvas=$('world'),dialog=document.querySelector('dialog')
 const {abs,sin,cos,atan2,hypot,PI,min,max}=Math
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.06,130)
@@ -15,14 +15,35 @@ function resize(){
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
 }
 window.onresize=resize;resize()
-const update=buildForest(scene)
+const maze=new URLSearchParams(location.search).get('area')==='labirin'
+const lab=maze?{...await import('./maze.js'),...await import('./maze-view.js'),arm:{value:childRange}}:null
+const height=maze?()=>0:hill,walk=maze?lab.move:cross
+const update=buildForest(scene,lab)
+let help=false,tip='',until=0
+const fairies=[]
+if(maze){
+ document.title='Labirin Lentera · Rainbow Village'
+ $('place').textContent='Labirin Lentera'
+ $('progress').textContent='Menyiapkan labirin…'
+ $('content').querySelector('h2').textContent='Labirin Lentera'
+ const paragraphs=$('content').querySelectorAll('p')
+ paragraphs[0].textContent='Mimi • Ingat lampu di hutan? Cari Daun, lalu Bunga, lalu Bulan. Dekati tiap lentera dan ketuk Nyalakan. Satu peri akan mengikuti mantelmu setiap kali lampu menyala!'
+ paragraphs[2].textContent='Antar ketiga peri ke rumah beratap bunga di bawah pohon ungu. Tersesat? Ketuk Petunjuk untuk melihat arah jalan.'
+ $('hint').hidden=false
+ $('hint').onclick=()=>{help=!help;$('hint').textContent=help?'Sembunyikan panah':'Petunjuk';dialog.close()}
+ for(let i=0;i<3;i++){
+  const f=lab.fairy(i);fairies.push(f);scene.add(f)
+ }
+}
+
 const model=await new GLTFLoader().loadAsync('./Cilik-motion.glb').catch(err=>{
  $('progress').textContent='Karakter belum muncul.';$('retry').hidden=false;throw err
 })
 const hero=new T.Group(),pet=squirrel()
 hero.add(model.scene)
 hero.getObjectByName('Mimi').visible=hero.getObjectByName('Kuas_Pelangi').visible=false
-wardrobe(hero)(gustyDress({}))
+const dress=wardrobe(hero)
+dress(maze?forestLook({},3):gustyDress({}))
 scene.add(hero,pet);pet.scale.setScalar(.56)
 const mixer=new T.AnimationMixer(model.scene),clips=Object.fromEntries(model.animations.map(c=>[c.name,mixer.clipAction(c)]))
 clips.Jump.clampWhenFinished=true;clips.Jump.setLoop(T.LoopOnce,1)
@@ -41,6 +62,10 @@ function stop(){
 }
 function reset(){
  stop();x=pathX(18);z=18;yaw=-.195;pitch=.18;face=PI+yaw;y=height(z);vy=step=wind=0;air=blowing=false;zoom=1;setSpeed(true)
+ if(maze){
+  ;[x,z]=lab.start
+  yaw=0;pitch=.54;face=PI;tip='';until=0
+ }
  pet.position.set(x+1.2,0,z-.48);pet.rotation.y=face
 }
 function setSpeed(value){
@@ -95,7 +120,57 @@ canvas.onpointermove=e=>{
  drag[1]=e.clientX;drag[2]=e.clientY
 }
 canvas.onlostpointercapture=()=>drag=null
-$('interact').onclick=()=>{blowing=true}
+$('interact').onclick=()=>{
+ if(!maze){
+  if(wind===1)location.assign('./hutan.html?area=labirin')
+  else blowing=true
+  return
+ }
+ if(step===4){reset();return}
+ const i=lab.nearby(x,z)
+ if(i<0)return
+ const next=lab.light(step,x,z)
+ if(next>step){
+  step=next
+  tip=step===4?'Semua peri sudah pulang. Terima kasih!':lab.names[i]+' menyala! Aku ikut, ya!'
+ }else if(i<step)tip='Lampu ini sudah menyala.'
+ else tip='Coba cari '+lab.names[step]+' dulu, ya!'
+ until=t+2.4
+}
+function mazeFrame(dt){
+ lab.arm.value=childRange*zoom
+ dress.update(t)
+ const near=lab.nearby(x,z),done=step===4
+ const action=$('interact')
+ action.hidden=!done&&(near<0||near<step||near===3&&step<3)
+ const label=done?'Main lagi':near===3?'Pulang':near>=0?'Nyalakan '+lab.names[near]:''
+ if(label!==action.textContent)action.textContent=label
+ const count='★ '+min(3,step)+' / 3'
+ if($('count').textContent!==count)$('count').textContent=count
+ const goal=done?'Peri pulang':step===3?'Rumah peri':'Lentera'
+ const msg=done?'Tiga peri sudah pulang. Hore!':t<until?tip:step===3?'Antar peri ke rumah di bawah pohon ungu!':near===3?'Cari ketiga peri dulu, yuk!':help?'Ikuti panah ke '+lab.names[step]+'!':'Ingat urutannya? Lihat Buku kalau lupa!'
+ if($('bubble').textContent!==msg)$('bubble').textContent=msg
+ if($('quest').textContent!=='✦ '+goal)$('quest').textContent='✦ '+goal
+ $('direction').style.display=help&&!done&&near!==step?'flex':'none'
+ if(help&&!done){
+  const [a,b]=lab.hint(x,z,step)
+  $('needle').style.transform='rotate('+(atan2(a-x,z-b)+yaw-PI/2)+'rad)'
+  const dest=lab.names[step]||'Rumah'
+  if($('dest').textContent!==dest)$('dest').textContent=dest
+ }
+ fairies.forEach((f,i)=>{
+  const [a,b]=lab.targets[done?3:i],follow=i<step&&!done
+  const side=i===0?-1.13:i===1?1.13:0
+  const u=follow?x+side*cos(yaw)+.59*sin(yaw):a+(done?i-1:-1.02)
+  const v=follow?z-side*sin(yaw)+.59*cos(yaw):b+.89
+  const k=follow?min(1,dt*5):1
+  f.position.x+=(u-f.position.x)*k;f.position.z+=(v-f.position.z)*k
+  f.position.y=(follow&&i===2?2.36:1.48)+.12*sin(t*3+i)
+  f.rotation.y=follow?face:atan2(camera.position.x-u,camera.position.z-v)
+  f.flutter(t)
+ })
+}
+
 const clock=new T.Clock(),target=new T.Vector3()
 const floor=(_,z)=>height(z)
 renderer.setAnimationLoop(()=>{
@@ -130,6 +205,10 @@ renderer.setAnimationLoop(()=>{
  pet.position.y=height(pet.position.z)+.07+.13*abs(sin(t*(speed>.09?10:2)))+(blowing&&wind<1?sin(PI*wind):0)
  pet.rotation.y=face+(blowing?wind*PI*4:0);pet.wave(t)
  orbit(camera,target.set(x,y+childFocus,z),childRange*zoom,yaw,pitch,floor)
+ if(maze){
+  mazeFrame(dt)
+  update(t,step,0,camera);renderer.render(scene,camera);return
+ }
  let msg='Ikuti kunang-kunang yang paling terang!'
  if(step<trail.length){
   const [u,v]=trail[step],rx=u-x,rz=v-z
@@ -139,7 +218,9 @@ renderer.setAnimationLoop(()=>{
   else if(abs(side)>ahead*.48)msg=side>0?'Ke kanan, yuk! →':'← Coba ke kiri!'
  }
  const near=hypot(x-pathX(-19),z+19)<3.5
- $('interact').hidden=step!==trail.length||!near||blowing
+ $('interact').hidden=step!==trail.length||!near||blowing&&wind<1
+ const action=wind===1?'Masuk labirin':'Tiup, Gusty!'
+ if($('interact').textContent!==action)$('interact').textContent=action
  if(blowing)wind=min(1,wind+dt*.45)
  if(step===trail.length)msg=wind===1?'Ingat urutan lentera untuk labirin!':blowing?'Wuuus! Kabutnya terbang!':near?'Minta Gusty meniup kabut!':'Kembali ke pohon ungu!'
  const [gx,gz]=trail[step]||trail.at(-1)
