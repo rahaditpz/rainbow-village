@@ -215,7 +215,15 @@ export function buildForest(scene,maze){
   return {panel,glow}
  })
  // Fade nearby hedges when they pass between the player and camera.
- if(maze)matte.onBeforeCompile=shader=>{
+ // Cut away only the rim scenery on the camera side of the arena.
+ if(maze?.lit)for(const mat of [matte,lit])mat.onBeforeCompile=shader=>{
+  shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   vec2 base=instanceMatrix[3].xz;
+   if(length(base)>10.55 && (length(base)>14.1 || instanceMatrix[3].y>2.) && dot(base,cameraPosition.xz)>0.) gl_Position=vec4(2.,2.,2.,1.);
+  `)
+ }
+ else if(maze)matte.onBeforeCompile=shader=>{
   shader.uniforms.arm=maze.arm
   shader.fragmentShader='uniform float arm;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
    #include <clipping_planes_fragment>
@@ -252,7 +260,7 @@ export function buildForest(scene,maze){
   if(wind<1)start=t
   lights.forEach(({panel,glow},i)=>{
    if(maze)panel.visible=panel.position.distanceTo(camera.position)>maze.arm.value-1.25
-   const on=maze?i<step:i===blink
+   const on=maze?.lit?maze.lit[i]:maze?i<step:i===blink
    panel.material.color.set(on?0xffce64:maze?0xc0a7da:0x726887)
    glow.material.opacity=on?.67:0
   })

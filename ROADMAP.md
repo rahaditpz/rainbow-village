@@ -2,17 +2,22 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 3 • Arena Spark
+
+- [x] [Pratinjau Arena Spark](https://rahaditpz.github.io/rainbow-village/preview/hutan.html?area=spark) juga bisa dibuka dengan Tolong Spark setelah tiga peri pulang. Tiga ronde pola lentera, gelombang angin, bantuan Buku, percobaan ulang per ronde dan adegan kemenangan sudah bisa diuji.
+- [ ] Tinjau pertarungan di MatePad. Siapkan lagu khusus Spark setelah persetujuan. Hubungkan RPG, simpan hadiah Gaun Peri dan Spark di studio, pulihkan lampu kuning desa dan lanjutkan cerita Pantai Mutiara.
+
 ## Bab 3 • Petunjuk pola lentera
 
 - [x] Labirin diterima. Tampilkan pola selama tiga detik saat masuk dan ulangi setelah Mimi membantu pemain yang salah memilih. Buku Mimi memutar pola tanpa tombol tambahan.
 - [x] Catat prinsip bantuan sesuai situasi untuk bab berikutnya di AGENTS.md.
-- [ ] Uji keterbacaan di MatePad. Arena Spark dan integrasi RPG masih tertunda.
+- [ ] Uji keterbacaan di MatePad. Integrasi RPG masih tertunda.
 
 ## Bab 3 • Labirin Lentera
 
 - [x] Perbaikan lompat dan tampilan Hutan Peri diterima. Pertahankan kontrol yang sama di labirin.
 - [x] [Pratinjau Labirin Lentera](https://rahaditpz.github.io/rainbow-village/preview/hutan.html?area=labirin) tersedia langsung dan lewat tombol setelah Gusty membuka kabut. Nyalakan lentera sesuai urutan, lalu antar tiga peri pulang. Bantuan arah tersedia di Buku.
-- [ ] Lanjutkan ke Arena Spark. Integrasi cerita, pembuatan mantel di butik, progres dan hadiah RPG masih tertunda.
+- [ ] Integrasi cerita, pembuatan mantel di butik, progres dan hadiah RPG masih tertunda.
 
 ## Bab 3 • Gerakan dan tampilan Hutan Peri
 
@@ -22,7 +27,7 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 ## Bab 3 • Jalur Hutan Peri
 
 - [x] [Pratinjau Hutan Peri](https://rahaditpz.github.io/rainbow-village/preview/hutan.html) terpisah dari RPG. Delapan kunang-kunang memandu pemain melewati jembatan. Gusty meniup kabut dan lentera berkedip bergantian.
-- [ ] Uji di MatePad. Hubungkan ke akhir Bab 2, gaya pemain, cerita peri tersesat, mantel dan progres RPG. Buat Arena Spark.
+- [ ] Uji di MatePad. Hubungkan ke akhir Bab 2, gaya pemain, cerita peri tersesat, mantel dan progres RPG.
 
 ## Bab 3 • Model busana disetujui
 
@@ -42,13 +47,13 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 ## Spark • Pratinjau model 3D
 
 - [x] Buat model Spark yang bisa diputar. Tampilkan pusaran angin, daun dan listrik di ujung sayap saat terjebak. Aktifkan Heartlight saat menjadi sahabat.
-- [ ] Tinjau model di MatePad. Integrasi arena, kemampuan menerangi jalan dan Pet Studio masih tertunda.
+- [ ] Tinjau model di MatePad. Kemampuan menerangi jalan dan Pet Studio masih tertunda.
 
 ## Bab 3 • Malam Tanpa Lampu
 
 - [x] Gaun Gusty 3D disetujui. Pertahankan model yang sudah ada.
 - [x] [Konsep Hutan Peri, Labirin Lentera dan Arena Spark](konsep/hutan-peri.png) disetujui.
-- [ ] Lanjutkan dari Labirin Lentera ke Arena Spark.
+- [x] Sambungkan pratinjau Labirin Lentera ke Arena Spark.
 - [x] Desain dasar Spark, Heartlight dan peran Angin Misterius disetujui.
 - [x] Revisi pusaran Angin Misterius disetujui.
 

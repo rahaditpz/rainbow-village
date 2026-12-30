@@ -4,7 +4,7 @@ import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
 import {wardrobe,gustyDress,forestLook} from './wardrobe.js?v=peri1'
 import {squirrel} from './squirrel.js'
-import {lanternFace,lanterns,buildForest,height as hill,walk as cross,trail,pathX} from './forest.js?v=lights1'
+import {lanternFace,lanterns,buildForest,height as hill,walk as cross,trail,pathX} from './forest.js?v=spark1'
 const $=id=>document.getElementById(id),canvas=$('world'),dialog=document.querySelector('dialog')
 const {abs,sin,cos,atan2,hypot,PI,min,max}=Math
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.06,130)
@@ -15,10 +15,26 @@ function resize(){
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
 }
 window.onresize=resize;resize()
-const maze=new URLSearchParams(location.search).get('area')==='labirin'
+const area=new URLSearchParams(location.search).get('area')
+const maze=area==='labirin',battle=area==='spark'
 const lab=maze?{...await import('./maze.js?v=lights1'),...await import('./maze-view.js'),arm:{value:childRange}}:null
-const height=maze?()=>0:hill,walk=maze?lab.move:cross
-const update=buildForest(scene,lab)
+const fight=battle?{...await import('./spark-fight.js'),...await import('./spark-ring.js'),arm:{value:0},lit:[]}:null
+const height=maze||battle?()=>0:hill,walk=maze?lab.move:battle?fight.move:cross
+const update=buildForest(scene,lab||fight)
+const animateBattle=battle?fight.arena(scene):null
+let state,celebrating=false
+if(battle){
+ document.title='Arena Spark · Rainbow Village'
+ $('place').textContent='Arena Spark'
+ $('progress').textContent='Menyiapkan Arena Spark…'
+ $('content').querySelector('h2').textContent='Tolong Spark!'
+ const p=$('content').querySelectorAll('p')
+ p[0].textContent='Mimi • Angin Misterius menjebak Spark! Lihat lentera yang menyala. Saat giliranmu, injak lingkarannya sesuai urutan tadi.'
+ p[1].textContent='Kalau lingkaran biru mendekat, lompat! Kalau salah urutan, kita lihat lagi bersama. Ada tiga ronde. Kalau hati habis, ulangi ronde itu saja.'
+ p[2].textContent='Mau melihat polanya lagi? Ketuk Lihat lagi. Kalau kamu sudah di dalam lingkaran, keluar dulu lalu masuk lagi.'
+ $('hint').textContent='Lihat lagi'
+ $('hint').onclick=()=>{reset(state.round,state.hearts);dialog.close()}
+}
 let help=false,tip='',until=0
 let cueStart=null,showOnEntry=false,pattern
 function makePattern(){
@@ -70,7 +86,7 @@ const hero=new T.Group(),pet=squirrel()
 hero.add(model.scene)
 hero.getObjectByName('Mimi').visible=hero.getObjectByName('Kuas_Pelangi').visible=false
 const dress=wardrobe(hero)
-dress(maze?forestLook({},3):gustyDress({}))
+dress(maze||battle?forestLook({},3):gustyDress({}))
 scene.add(hero,pet);pet.scale.setScalar(.56)
 const mixer=new T.AnimationMixer(model.scene),clips=Object.fromEntries(model.animations.map(c=>[c.name,mixer.clipAction(c)]))
 clips.Jump.clampWhenFinished=true;clips.Jump.setLoop(T.LoopOnce,1)
@@ -87,12 +103,20 @@ const keys=new Set(),pad=$('stick'),audio=document.querySelector('audio')
 function stop(){
  keys.clear();stick=drag=null;dx=dy=0;pad.firstChild.style.transform=''
 }
-function reset(){
+function reset(round=0,hearts=5){
  stop();x=pathX(18);z=18;yaw=-.195;pitch=.18;face=PI+yaw;y=height(z);vy=step=wind=0;air=blowing=false;zoom=1;setSpeed(true)
  if(maze){
   showOnEntry=true;cueStart=null
   ;[x,z]=lab.start
   yaw=0;pitch=.54;face=PI;tip='';until=0
+ }
+ if(battle){
+  state=fight.start(round,hearts)
+  ;[x,z]=fight.spawn
+  face=PI;yaw=0;pitch=.64
+  if(celebrating)dress(forestLook({},3))
+  celebrating=false
+  pet.visible=false
  }
  pet.position.set(x+1.2,0,z-.48);pet.rotation.y=face
 }
@@ -122,7 +146,7 @@ $('avatar').onclick=$('quest').onclick=$('book').onclick=()=>{stop();dialog.show
 $('resume').onclick=$('close').onclick=()=>dialog.close()
 $('reset').onclick=()=>{reset();dialog.close()}
 function leap(){
- if(air||dialog.open)return
+ if(air||dialog.open||battle&&state.phase!=='play')return
  vy=launchSpeed;air=true;play(clips.Jump)
 }
 $('jump').onpointerdown=leap
@@ -149,12 +173,17 @@ canvas.onpointermove=e=>{
 }
 canvas.onlostpointercapture=()=>drag=null
 $('interact').onclick=()=>{
+ if(battle){
+  if(state.phase==='retry')reset(state.round)
+  else if(state.phase==='won')reset()
+  return
+ }
  if(!maze){
   if(wind===1)location.assign('./hutan.html?area=labirin')
   else blowing=true
   return
  }
- if(step===4){reset();return}
+ if(step===4){location.assign('./hutan.html?area=spark');return}
  const i=lab.nearby(x,z)
  if(i<0)return
  const next=lab.light(step,x,z)
@@ -176,12 +205,12 @@ function mazeFrame(dt){
  const near=lab.nearby(x,z),done=step===4
  const action=$('interact')
  action.hidden=!done&&(near<0||near<step||near===3&&step<3)
- const label=done?'Main lagi':near===3?'Pulang':near>=0?'Nyalakan '+lanterns[near]:''
+ const label=done?'Tolong Spark':near===3?'Pulang':near>=0?'Nyalakan '+lanterns[near]:''
  if(label!==action.textContent)action.textContent=label
  const count='★ '+min(3,step)+' / 3'
  if($('count').textContent!==count)$('count').textContent=count
  const goal=done?'Peri pulang':step===3?'Rumah peri':'Lentera'
- const msg=done?'Tiga peri sudah pulang. Hore!':t<until?tip:step===3?'Antar peri ke rumah di bawah pohon ungu!':near===3?'Cari ketiga peri dulu, yuk!':help?'Ikuti panah ke '+lanterns[step]+'!':'Ingat urutannya? Lihat Buku kalau lupa!'
+ const msg=done?'Peri sudah pulang! Yuk, bantu Spark!':t<until?tip:step===3?'Antar peri ke rumah di bawah pohon ungu!':near===3?'Cari ketiga peri dulu, yuk!':help?'Ikuti panah ke '+lanterns[step]+'!':'Ingat urutannya? Lihat Buku kalau lupa!'
  showCue(msg)
  if($('quest').textContent!=='✦ '+goal)$('quest').textContent='✦ '+goal
  $('direction').style.display=help&&!done&&near!==step?'flex':'none'
@@ -204,6 +233,54 @@ function mazeFrame(dt){
  })
 }
 
+function battleFrame(dt){
+ const {advance,flash,rounds}=fight
+ advance(state,dt,x,y,z)
+ const {phase,round,age,hearts,index}=state
+ const won=phase==='won',retry=phase==='retry'
+ const n=flash(state)
+ $('actions').hidden=won||retry
+ $('view').hidden=won
+ $('stick').hidden=won||retry
+ let msg=''
+ if(phase==='watch')msg=n>=0?'✦ '+lanterns[n]+' ✦':age<1.35?'Mimi • Perhatikan urutan lampunya!':'Lihat baik-baik…'
+ if(phase==='play'){
+  msg=age<state.until?state.notice:'Injak lingkaran sesuai urutan!  '+index+' / '+rounds[round].length
+  const gap=hypot(x,z-fight.boss[1])-state.wave
+  if(state.held>=0&&state.index===0)msg='Keluar dari lingkaran dulu, ya!'
+  if(state.wave>0&&!state.hit&&gap<2.65&&gap>0)msg='Lompat sekarang!'
+ }
+ if(phase==='clear')msg='Bagus! Pusarannya mengecil!'
+ if(phase==='mistake')msg='Mimi • Yuk, lihat lagi urutannya!'
+ if(retry)msg='Ayo coba lagi dari ronde ini!'
+ if(won){
+  msg=age<2.4?'Pusaran pecah! Spark bebas!':'Spark • Terima kasih! Gaun Peri ini untukmu!'
+  if(age>=2.4&&!celebrating){
+   dress(forestLook({},4));celebrating=true;face=0
+  }
+ }
+ const write=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value}
+ write('bubble',msg)
+ write('quest',won?'✦ Spark bebas':'✦ Ronde '+(round+1)+' / 3')
+ write('count',won?'★ 3 / 3':'♥'.repeat(hearts)+'♡'.repeat(5-hearts))
+ $('hint').hidden=won||retry
+ $('interact').hidden=!retry&&!(won&&age>3.2)
+ write('interact',won?'Main lagi':'Coba lagi')
+ dress.update(t)
+ fight.lit=animateBattle(state,t,x,z)
+ const distance=max(19.8,13.5/camera.aspect)
+ if(won){
+  const f=min(1,age/2.4),k=f*f*(3-2*f)
+  target.set((x+.67)*k,1,z*k+1.25*(1-k))
+  orbit(camera,target,distance*zoom*(1-k)+max(5.6,3.3/camera.aspect)*k,atan2(sin(yaw),cos(yaw))*(1-k),pitch*(1-k)+.17*k,floor)
+ }else{
+  target.set(0,1,1.25)
+  orbit(camera,target,distance*zoom,yaw,pitch,floor)
+ }
+ update(t,0,0,camera)
+ renderer.render(scene,camera)
+}
+
 const clock=new T.Clock(),target=new T.Vector3()
 const floor=(_,z)=>height(z)
 renderer.setAnimationLoop(()=>{
@@ -213,8 +290,9 @@ renderer.setAnimationLoop(()=>{
  const key=k=>Number(keys.has(k))
  yaw+=(key('ArrowLeft')-key('ArrowRight'))*dt*2
  pitch=tilt(pitch+(key('ArrowDown')-key('ArrowUp'))*dt)
+ if(battle)pitch=max(.44,min(1.25,pitch))
  const a=dx+key('KeyD')-key('KeyA'),b=-dy+key('KeyW')-key('KeyS')
- const speed=hypot(a,b),stride=dt*footSpeed(fast)/max(1,speed)
+ const speed=battle&&state.phase!=='play'?0:hypot(a,b),stride=dt*footSpeed(fast)/max(1,speed)
  if(speed>.09){
   const vx=cos(yaw)*a-sin(yaw)*b,vz=-sin(yaw)*a-cos(yaw)*b
   ;[x,z]=walk(x,z,x+vx*stride,z+vz*stride)
@@ -232,6 +310,7 @@ renderer.setAnimationLoop(()=>{
  hero.position.set(x,y+.053,z);hero.rotation.y=face
  shade.position.set(x,ground+.075,z);shade.rotation.x=-PI/2+Math.atan((height(z-.1)-height(z+.1))*5)
  lamp.position.set(x,2.35+y,z+1)
+ if(battle){battleFrame(dt);return}
  const right=abs(z-6)<4.6?.77:1.28
  pet.position.x+=(x+right*cos(yaw)-pet.position.x)*min(1,dt*6)
  pet.position.z+=(z-right*sin(yaw)-.56-pet.position.z)*min(1,dt*6)

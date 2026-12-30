@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Pratinjau • Selamatkan Spark
+
+- Angin Misterius menjebak Spark. Tiru urutan dua, tiga lalu empat kilatan dengan menginjak lingkaran. Lompati gelombang biru. Salah urutan memutar ulang pola dan hati habis mengulang ronde aktif. Buku menyediakan Lihat lagi.
+- Kamera menampilkan arena melingkar. Ketika pusaran pecah, Spark menjadi sahabat dan Penjaga Cilik mengenakan Gaun Peri. Ini pratinjau tanpa perubahan progres RPG. Tombol musik masih memakai lagu Hutan Peri.
+- 40 tes Node lulus di develop, termasuk simulasi gerakan tiga ronde, pengurangan hati, lompat dan batas arena. Chromium menguji transisi dari labirin, Buku, ulang, tampilan menang dan input lompat dengan kondisi permainan simulasi. Belum diuji di MatePad fisik.
+
 ## Labirin Lentera • Pengingat pola
 
 - Gunakan gambar yang sama dengan lentera 3D. Soroti Daun, Bunga dan Bulan masing-masing satu detik di gelembung pesan. Saat salah, Mimi mengajak mengingat urutan lalu pola muncul kembali. Peri yang sudah ditolong tetap ikut.
