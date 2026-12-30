@@ -28,7 +28,7 @@ if(fitting){
  v=forestLook({},3)
  main.querySelector('h1').textContent='Ruang Coba Hutan Peri'
 }
-let gusty=fitting,album=[]
+let unlockedDress=fitting?4:2,gusty=fitting,album=[]
 if(!embedded&&!showroom&&!fitting)try{album=JSON.parse(localStorage.getItem(key+':album')||'[]').slice(0,6).map(clean)}catch{}
 function popup(title,body){
  $('heading').textContent=title;$('message').replaceChildren(body)
@@ -105,9 +105,9 @@ function refresh(){
  })
  const current=v[t[4]]||0
  t[2].forEach((name,i)=>{
-  if(tab===1&&i>=3&&!fitting){
+  if(tab===1&&i>unlockedDress){
    const hint=i===3?'Ikuti kunang-kunang dan bantu Gusty membuka jalan di Hutan Peri.':'Selamatkan Spark untuk mendapat gaun ini.'
-   button($('styles'),'<img alt="'+name+'" src="'+preview.images[1][i]+'"><span>🔒</span>',()=>popup(name,'Bab 3 segera hadir. '+hint)).className='lock'
+   button($('styles'),'<img alt="'+name+'" src="'+preview.images[1][i]+'"><span>🔒</span>',()=>popup(name,hint)).className='lock'
    return
   }
   if(tab===1&&i===2&&!gusty){
@@ -261,8 +261,9 @@ async function start(){
  $('loading').hidden=true
  const clock=new T.Clock()
  if(embedded){
-  window.tryOn=(look,list,won,focus)=>{
-   gusty=won;main.classList.toggle('reward',won);album=list.map(clean);v=focus==='gift'&&look?.dress!==2?gustyDress(look):clean(look);reset()
+  window.tryOn=(look,list,won,focus,stage=0)=>{
+   unlockedDress=stage>=7?4:stage>=4?3:2
+   gusty=won;main.classList.toggle('reward',won);album=list.map(clean);v=focus==='fairy'&&look?.dress!==4?forestLook(look,4):focus==='cape'&&look?.dress!==3?forestLook(look,3):focus==='gift'&&look?.dress!==2?gustyDress(look):clean(look);reset()
    tab=focus==='scarf'?4:1;part=tab===4?'silk':'cloth'
    if(!won)v.scarf=1
    dialog.close();resize();refresh()

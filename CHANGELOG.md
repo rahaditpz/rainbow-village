@@ -2,6 +2,13 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 3 • Integrasi Malam Tanpa Lampu
+
+- RPG pratinjau memakai simpanan Bab 2 yang sama. Nomor misi Blaze dan Gusty tetap. Data night bersifat opsional di versi 1. Buku, butik dan Tas Ajaib mengikuti progres. Tautan latihan tidak memberi hadiah.
+- Sambungkan pembuka bab, Mimi dan Hutan Peri ke pembuatan mantel dan labirin. Lanjutkan dari kunang-kunang, lentera atau ronde terakhir. Pakai kembali model dan sinematik yang disetujui. Pembuka Spark menahan waktu pola. Kemenangan menyimpan Gaun Peri dan Spark sebelum adegan pulang.
+- Setelah adegan kuning kembali, Heartlight mengungkap petunjuk kerang dan membuka mahkota Spark. Pet Studio mendukung warna tubuh, sayap, mata, aksesori, motif, nama dan pilihan pendamping.
+- Tes Node termasuk save.test.mjs lulus. Chromium lokal memakai simpanan uji setelah Gusty, posisi simulasi dan pola pertarungan yang dipercepat. Uji mencakup butik, kembali lewat Buku setelah satu lentera, pembuka dan penutup, hadiah, perubahan nama dan warna pet, Heartlight, muat ulang dan isi cadangan. Belum diuji di perangkat fisik. Versi utama tetap terpisah.
+
 ## Musik khusus Arena Spark
 
 - Pasang Rainbow Village Spark dari pengguna sejak pembuka arena. Salin audio MP3 tanpa enkode ulang, tanpa sampul dan metadata sumber. Pertahankan pengulangan, volume dan pengaturan musik sesi.

@@ -1,4 +1,5 @@
 import './paint.js'
+import {spark} from './spark.js?v=night1'
 import {collection} from './companions.js?v=wind1'
 import {squirrel} from './squirrel.js'
 import * as T from './three.js'
@@ -7,9 +8,15 @@ import {petState} from './rpg.js?v=wind1'
 import {bloom} from './garden.js?v=rpg1'
 const $=id=>document.getElementById(id)
 export function companion(wind=false){
- const f=wind?squirrel():fox(false),head=f.children[0],parts=[]
+ const bird=wind===2?spark(true):null
+ const f=bird?new T.Group():wind?squirrel():fox(false),head=bird?bird.body:f.children[0],parts=[]
+ if(bird){
+  bird.setTrapped(false);f.add(bird.root);bird.root.position.y=1.13
+  bird.root.scale.setScalar(.72)
+  f.wave=bird.update
+ }
  f.traverse(o=>{
-  if(!o.material)return
+  if(bird||!o.material)return
   const slot=({0xff6236:'coat',0xff8830:'tail'})[o.material.color.getHex()]||
     (o.material.color.getHex()===0x381630&&o.position.y===.035?'eye':null)
   if(slot)parts.push([o,slot])
@@ -33,9 +40,16 @@ export function companion(wind=false){
  }
  flower.children.slice(0,6).forEach(o=>parts.push([o,'flower']))
  piece(decor[1],0xffdf44,0,.61,.52,.09)
+ if(bird){
+  decor[1].position.set(.42,.34,.09)
+  decor[2].position.y=.49
+  decor[3].position.set(.08,.29,.11)
+  for(const mark of marks){mark.position.set(0,-.39,.37);mark.scale.x=1.33}
+ }
  const collar=piece(f,0xffffff,0,.72,.06,.598,.12,.57);parts.push([collar,'accent'])
- piece(f,0xffce39,0,.665,.644,.106,.12,.064)
+ piece(f,0xffce39,0,.665,.644,.106,.12,.064).visible=collar.visible=!bird
  f.dress=p=>{
+  bird?.dye(p)
   for(const [o,k] of parts){
    o.material.color.set(p[k])
    if(k==='flower')o.material.emissive.set(p[k])
@@ -49,9 +63,9 @@ export function petStudio(renderer,pet,show,commit,restore,wind=false,both=false
  const draft={...pet}
  show(`<div class="salon">
  <div class="petLeft"><strong>Pet Studio</strong>
- <canvas width="420" height="360" id="petView" aria-label="Elus ${wind?'Gusty':'Blaze'}"></canvas>
+ <canvas width="420" height="360" id="petView" aria-label="Elus ${wind===2?'Spark':wind?'Gusty':'Blaze'}"></canvas>
  <input aria-label="Nama pet" maxlength="14" id="petName">
- <button id="petActive"></button><p id="petHint" aria-live="polite">${wind?'🍃 Angin Gusty · Tiup daun':'🔥 Fire Spark · Buka semak berduri'}</p></div>
+ <button id="petActive"></button><p id="petHint" aria-live="polite">${wind===2?'💛 Heartlight · Sinari lentera':wind?'🍃 Angin Gusty · Tiup daun':'🔥 Fire Spark · Buka semak berduri'}</p></div>
  <div class="petRight"><div id="friends">${collection(both,Number(wind))}</div>
  <div class="picks" id="part"></div><div class="picks" id="style"></div>
  <div id="paintBox"><div id="recipe"></div><div id="palette"></div></div>
@@ -80,17 +94,17 @@ export function petStudio(renderer,pet,show,commit,restore,wind=false,both=false
  const hint=t=>$('petHint').textContent=t
  for(const el of $('friends').children)el.onclick=()=>{
   const i=Number(el.dataset.pet)
-  if(both&&i<2){
+  if(i<=Number(both)){
    if(i!==Number(wind))switchPet(i)
-   else hint(i?'Gusty · Angin menerbangkan daun!':'Blaze · Fire Spark membuka semak berduri.')
+   else hint(i===2?'Spark · Heartlight membuka rahasia lentera!':i?'Gusty · Angin menerbangkan daun!':'Blaze · Fire Spark membuka semak berduri.')
    return
   }
   hint(i?el.title+' · Terkunci sampai Bab '+(i+1):'Blaze · Fire Spark membuka semak berduri.')
  }
  canvas.onclick=()=>react('💕 Aah, enak sekali!')
  const groups=[
-  [['Bulu','coat'],['Ekor','tail'],['Mata','eye']],
-  [['Kalung','accent'],['Pita','bow'],['Mahkota','crown'],['Bunga','flower'],['Lepas',null]],
+  [['Bulu','coat'],[wind===2?'Sayap':'Ekor','tail'],['Mata','eye']],
+  [[wind===2?'Hati':'Kalung','accent'],['Pita','bow'],['Mahkota','crown'],['Bunga','flower'],['Lepas',null]],
   [['Polos',null],['Bintik','dots'],['Garis','stripes']]
  ]
  const {mix,names,paints}=villagePaint
@@ -107,7 +121,7 @@ export function petStudio(renderer,pet,show,commit,restore,wind=false,both=false
  function slot(){return groups[tab]?.[selected[tab]]?.[1]}
  function remember(){history.push([{...draft},structuredClone(recipes),tab,[...selected]]);if(history.length>60)history.shift()}
  function select(i){
-  if(tab===1&&i===2&&!draft.treasure){hint('🔒 Buka peti dengan Fire Spark dulu!');return}
+  if(tab===1&&i===2&&!draft.treasure){hint(wind===2?'Sinari lentera dengan Heartlight dulu!':'🔒 Buka peti dengan Fire Spark dulu!');return}
   if(tab===1&&i!==0||tab===2)remember()
   selected[tab]=i
   if(tab===1&&i!==0)draft.accessory=i===4?0:i

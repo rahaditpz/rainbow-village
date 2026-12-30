@@ -71,7 +71,7 @@ test('Kehabisan hati mengulang dari tahap yang sama',()=>{
 })
 import {openings,shotAt} from './docs/intro.js'
 test('Pembuka setiap bab berganti adegan dan berakhir tepat waktu',()=>{
- assert.equal(openings.length,2)
+ assert.equal(openings.length,3)
  openings.forEach(({shots},id)=>{
   let t=0
   shots.forEach(([line,length],i)=>{
