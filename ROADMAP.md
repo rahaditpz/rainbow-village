@@ -2,6 +2,11 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Arena Spark • Performa saat diam dan bergerak
+
+- [x] Kurangi detail model arena, pakaian dan latar. Sesuaikan resolusi 3D saat laju bingkai rendah. Pertahankan kedua sinematik yang disetujui.
+- [ ] Verifikasi di MatePad saat diam, bergerak, memutar kamera dan melompat. Periksa juga ketajaman setelah resolusi turun.
+
 ## Arena Spark • Lompat dan sinematik
 
 - [x] Selaraskan gerak vertikal dengan pose lompat. Tambahkan pembuka dan penutup yang bisa dilewati memakai Spark, pusaran dan Gaun Peri yang sudah disetujui.

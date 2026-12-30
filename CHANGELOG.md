@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Arena Spark • Performa saat diam dan bergerak
+
+- Salinan Cilik-arena.glb untuk arena dibuat dari Cilik-motion.glb dengan glTF Transform dan meshoptimizer. Sederhanakan primitif di atas 600 segitiga dengan rasio maksimal antara 0,19 dan 350 dibagi jumlah segitiga, toleransi 0,006. Simpan model asli untuk area lain.
+- Ringankan sulaman dan latar, singkirkan objek sisi kamera sebelum dikirim ke GPU. Lepaskan filter bayangan selayar dan antialiasing arena. Batas sisi panjang 3D turun dari 1080 ke 900 lalu 720 jika setidaknya 18 dari 30 bingkai memerlukan lebih dari 1/28 detik. HUD tetap tajam, tepi objek 3D bisa lebih bergerigi. Batasi langkah waktu permainan agar karakter tidak meloncat jauh saat frame lambat. Urutan sinematik tetap.
+- 48 tes Node lulus di develop. Chromium SwiftShader 960 × 480 pada posisi awal turun dari 247.956 ke 122.968 segitiga. Sampel singkat 10 interval bingkai saat diam sekitar 324 ke 162 ms dan saat bergerak 330 ke 160 ms dengan resolusi adaptif. Simulasi dua sentuhan, pembuka dan kondisi kemenangan berjalan tanpa galat. Hasil ini tidak mengukur FPS perangkat fisik.
+
 ## Arena Spark • Lompat dan sinematik
 
 - Hilangkan pengangkatan ganda oleh animasi dan fisika. Selaraskan durasi pose dengan waktu di udara, haluskan pendaratan dan batasi langkah waktu per bingkai saat melompat di arena.

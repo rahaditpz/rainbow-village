@@ -3,8 +3,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hutan Peri · Rainbow Village</title>
 <link rel="stylesheet" href="game.css?v=prolog1">
-<link rel="preload" as="fetch" href="./Cilik-motion.glb" crossorigin>
+<script>
+const preload=document.createElement('link')
+preload.rel='preload';preload.as='fetch';preload.crossOrigin='anonymous'
+preload.href=new URLSearchParams(location.search).get('area')==='spark'?'./Cilik-arena.glb':'./Cilik-motion.glb'
+document.head.append(preload)
+</script>
 <style>
+#game.arena #hud{filter:none}
+.arena #nub{will-change:transform}
 #hud #quest{top:calc(var(--gap) + var(--s)*1.48)}
 #hud #interact{bottom:calc(7% + var(--s)*2.05)}
 @media(orientation:portrait){#hud #quest{top:23%}#direction{top:23%}#bubble{bottom:24%}}
@@ -49,4 +56,4 @@
 <button id="retry" hidden onclick="location.reload()">Coba lagi</button></section></div>
 </main>
 <audio loop preload="none" src="./sound/fairies.m4a"></audio>
-<script type="module" src="./hutan.js?v=movie3"></script></html>
+<script type="module" src="./hutan.js?v=smooth4"></script></html>

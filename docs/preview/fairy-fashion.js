@@ -7,7 +7,7 @@ export const palettes=[
 ]
 
 // All the fabric, trim and embroidery share the animated Torso coordinate system.
-export function fairyFashion(dress){
+export function fairyFashion(dress,compact=false){
  const root=new T.Group(),bins=new Map(),sparkles=[]
  const fabric=color=>new T.MeshStandardMaterial({color,roughness:.68,side:T.DoubleSide})
  const colors=palettes[+dress].map(fabric)
@@ -15,7 +15,7 @@ export function fairyFashion(dress){
  const gold= fabric(0xffb431),ivory=fabric(0xffedb0),deep=fabric(0x99591e)
  gold.metalness=.27;gold.roughness=.32
  const lower=fabric(0xffffff)
- const sphere=new T.SphereGeometry(1,16,12)
+ const sphere=new T.SphereGeometry(1,compact?7:16,compact?5:12)
  function part(m,g,p=V(),s=V(1,1,1),rz=0,ry=0){
   const mat=new T.Matrix4().compose(p,new T.Quaternion().setFromEuler(new T.Euler(0,ry,rz,'YXZ')),s)
   const geometry=g.clone().applyMatrix4(mat)
@@ -27,9 +27,10 @@ export function fairyFashion(dress){
  function oval(m,p,x,y,z,rz,ry){part(m,sphere,p,V(x,y,z),rz,ry)}
  function seam(m,r,n,fn){
   const path=new T.CatmullRomCurve3(Array.from({length:n+1},(_,i)=>fn(i/n)))
-  part(m,new T.TubeGeometry(path,n+2,r,6,false))
+  part(m,new T.TubeGeometry(path,compact?Math.ceil(n/2):n+2,r,compact?4:6,false))
  }
  function sheet(m,n,h,f){
+  if(compact){n=Math.ceil(n/2);h=Math.ceil(h/2)}
   const p=[],idx=[]
   for(let j=0;j<=h;j++)for(let i=0;i<=n;i++){
    const k=p.length/3
