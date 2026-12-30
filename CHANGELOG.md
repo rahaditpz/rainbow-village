@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Musik otomatis di Hutan Peri dan Arena Spark
+
+- Putar fairies.m4a berulang sejak masuk. Jika autoplay diblokir, coba lagi saat interaksi pertama termasuk selama sinematik. Pilihan mematikan musik berlaku selama sesi tab.
+- Chromium dengan dua kebijakan autoplay berhasil memutar audio langsung atau setelah sentuhan. Uji mematikan musik, muat ulang dan menyalakan kembali berhasil. Sembilan berkas tes Node lulus di develop. Belum diuji langsung di HP untuk perubahan audio.
+
 ## Arena Spark • Performa saat diam dan bergerak
 
 - Salinan Cilik-arena.glb untuk arena dibuat dari Cilik-motion.glb dengan glTF Transform dan meshoptimizer. Sederhanakan primitif di atas 600 segitiga dengan rasio maksimal antara 0,19 dan 350 dibagi jumlah segitiga, toleransi 0,006. Simpan model asli untuk area lain.
