@@ -12,6 +12,23 @@ export function walk(x,z,nx,nz){
  return [nx,nz]
 }
 export const trail=[15,10,6,1,-4,-9,-14,-19].map(z=>[pathX(z),z])
+export const lanterns=['Daun','Bunga','Bulan']
+export function lanternFace(index){
+  const paper=document.createElement('canvas');paper.width=paper.height=128
+  const ink=paper.getContext('2d')
+  ink.fillStyle='#fff6c7';ink.fillRect(0,0,128,128);ink.fillStyle='#5c3355'
+  function dot(a,b,r){ink.beginPath();ink.arc(a,b,r,0,tau);ink.fill()}
+  if(index===0){
+   ink.beginPath();ink.moveTo(29,96);ink.quadraticCurveTo(5,40,98,21);ink.quadraticCurveTo(102,106,29,96);ink.fill()
+   ink.strokeStyle='#fff6c7';ink.lineWidth=5;ink.beginPath();ink.moveTo(24,105);ink.lineTo(77,48);ink.stroke()
+  }else if(index===2){
+   dot(62,64,42);ink.fillStyle='#fff6c7';dot(83,49,36)
+  }else{
+   for(let j=0;j<5;j++)dot(64+sin(j*tau/5)*28,64-cos(j*tau/5)*28,18)
+   ink.fillStyle='#fff6c7';dot(64,64,9)
+  }
+  return paper
+}
 export function buildForest(scene,maze){
  let seed=42
  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
@@ -179,7 +196,7 @@ export function buildForest(scene,maze){
   if(i<-3||i>0)add(ball,0x434870,i*2,.2,-25,2,1.6,2)
  }
  }
- const lights=['leaf','flower','moon'].map((kind,i)=>{
+ const lights=lanterns.map((_,i)=>{
   const [x,z]=maze?maze.targets[i]:[-2.46+(i-1)*2.75,-23.95],y=maze?1.85:i===1?3.18:2.3
   if(maze)mist(0xffcd86,.32,x,y,z+.61,3.6,3.6)
   add(pole,0x443860,x,y*.5,z,.18,y,.18)
@@ -191,19 +208,7 @@ export function buildForest(scene,maze){
    add(ball,k%2?0xae70bd:0x8956a4,x+.48*cos(a),y+.93,z+.48*sin(a),.61,.19,.38,0,-a,-.48)
   }
   bulb(0xffc671,x,y+1.35,z,.16)
-  const paper=document.createElement('canvas');paper.width=paper.height=128
-  const ink=paper.getContext('2d')
-  ink.fillStyle='#fff6c7';ink.fillRect(0,0,128,128);ink.fillStyle='#5c3355'
-  function dot(a,b,r){ink.beginPath();ink.arc(a,b,r,0,tau);ink.fill()}
-  if(kind==='leaf'){
-   ink.beginPath();ink.moveTo(29,96);ink.quadraticCurveTo(5,40,98,21);ink.quadraticCurveTo(102,106,29,96);ink.fill()
-   ink.strokeStyle='#fff6c7';ink.lineWidth=5;ink.beginPath();ink.moveTo(24,105);ink.lineTo(77,48);ink.stroke()
-  }else if(kind==='moon'){
-   dot(62,64,42);ink.fillStyle='#fff6c7';dot(83,49,36)
-  }else{
-   for(let j=0;j<5;j++)dot(64+sin(j*tau/5)*28,64-cos(j*tau/5)*28,18)
-   ink.fillStyle='#fff6c7';dot(64,64,9)
-  }
+  const paper=lanternFace(i)
   const glow=mist(0xffbc49,0,x,y,z+.8,4,4)
   const panel=new T.Mesh(new T.BoxGeometry(1.3,1.26,1.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(paper)}))
   panel.position.set(x,y,z);scene.add(panel)

@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Labirin Lentera • Pengingat pola
+
+- Gunakan gambar yang sama dengan lentera 3D. Soroti Daun, Bunga dan Bulan masing-masing satu detik di gelembung pesan. Saat salah, Mimi mengajak mengingat urutan lalu pola muncul kembali. Peri yang sudah ditolong tetap ikut.
+- Buku Mimi menampilkan pola berulang. Tombol Petunjuk tetap mengatur panah. Tidak ada tombol tambahan atau perubahan format simpan.
+- 34 tes Node lulus di develop. Simulasi Chromium memeriksa tampilan awal, Buku dan urutan setelah salah memilih dengan satu peri. Belum diuji di MatePad fisik.
+
 ## Pratinjau • Labirin Lentera
 
 - Pengguna menerima gerakan dan tampilan Hutan Peri. Labirin memakai kamera, lompatan, musik dan kontrol yang sama. Mantel Kunang-Kunang otomatis dipakai khusus dalam pratinjau ini.

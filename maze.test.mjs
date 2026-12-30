@@ -23,3 +23,10 @@ test('Panah dari setiap lorong bisa menuntun pemain sampai ke tiap tujuan',()=>{
   }
  }
 })
+import {cueIndex} from './docs/maze.js'
+import {lanterns} from './docs/forest.js'
+test('Pola menunggu Mimi, menyorot setiap simbol satu detik dan hilang setelah tiga detik',()=>{
+ assert.equal(cueIndex(-1),-1)
+ assert.deepEqual([0,999,1000,1999,2000,2999].map(t=>lanterns[cueIndex(t)]),['Daun','Daun','Bunga','Bunga','Bulan','Bulan'])
+ assert.equal(cueIndex(3000),-1)
+})
