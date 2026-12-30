@@ -5,7 +5,7 @@
 <link rel="preload" as="fetch" href="./Cilik-arena.glb" crossorigin>
 <style>
 #hud{filter:none}#hud #quest{top:calc(var(--gap) + var(--s)*1.45)}
-#hud #interact{bottom:calc(7% + var(--s)*2.05);background:#ffda64;color:#632952;box-shadow:0 4px #da8b4f}
+#hud #interact{min-height:44px;min-width:96px;bottom:calc(7% + var(--s)*2.05);background:#ffda64;color:#632952;box-shadow:0 4px #da8b4f}
 #bubble{opacity:1}#place{background:#177d99}#direction{top:calc(var(--gap) + 3.2em)}
 @media(orientation:portrait){#hud #quest{top:23%}#direction{top:31%}#bubble{bottom:29%;max-width:78%}}
 </style>
@@ -26,7 +26,7 @@
 
 <dialog id="panel"><button id="close" aria-label="Tutup">×</button>
 <section id="content"><h2>Bab 4 · Pantai Mutiara</h2>
-<p>Ikuti panah ke anak penyu di bawah akar. Dekati dia dan ketuk Sapa.</p>
+<p>Ikuti panah ke anak penyu di bawah akar. Dekati dia. Ia akan menyapamu!</p>
 <p>Ketuk Heartlight. Saat air surut, ikuti batu yang berdenyut. Kamu boleh berjalan pelan tanpa melompat!</p>
 <p>Kalau air naik, tunggu di pasir. Di pulau kecil, panggil Spark lagi. Cari mutiara di seberang.</p>
 <p>Geser bulatan kiri untuk bergerak. Usap layar untuk melihat sekeliling. Di komputer pakai WASD, spasi dan E.</p>
@@ -34,4 +34,4 @@
 </section></dialog>
 <div id="loading"><section><h1>Pantai Mutiara</h1><div class="badge"><img src="Cilik.png" alt=""></div><strong id="progress">Menunggu Spark…</strong><button id="retry" hidden onclick="location.reload()">Coba lagi</button></section></div>
 </main><audio loop preload="none" src="./sound/sea.m4a"></audio>
-<script type="module" src="./pantai.js"></script></html>
+<script type="module" src="./pantai.js?v=shore2"></script></html>

@@ -5,7 +5,7 @@ import {orbit,launchSpeed,footSpeed,nextZoom} from './motion.js'
 import {prepareJump,jumpPose} from './airtime.js'
 import {wardrobe,forestLook} from './wardrobe.js?v=smooth4'
 import {spark} from './spark.js?v=night1'
-import {start,tide,anchors,stones,step,land} from './tide.js'
+import {start,tide,anchors,stones,step,land,shore} from './tide.js?v=shore2'
 import {coast} from './coast.js'
 const $=id=>document.getElementById(id),canvas=$('world'),dialog=$('panel')
 const {min,max,hypot,sin,cos,PI,atan2}=Math
@@ -84,12 +84,13 @@ function setSpeed(value){
 }
 
 function respawn(){
- stop();[x,z]=anchors[s.bank]
+ ;[x,z]=anchors[s.bank]
  yaw=0;pitch=.42;face=PI;air=false;jumpTime=0
 }
 function reset(){
  s=start();met=finished=false;until=lock=0;zoom=1;setSpeed(false)
- respawn();z=12.8;pitch=.36
+ stop();respawn();z=12.8;pitch=.36
+ bird.root.position.set(-1.36,1.74,z);bird.root.rotation.set(0,.42,0)
 }
 reset()
 $('loading').hidden=true
@@ -152,7 +153,7 @@ function destination(){
 function nearby([a,b]){return hypot(a-x,b-z)<2.8}
 function action(){
  if(finished)return 'Main lagi'
- if(!met)return nearby(turtle)?'Sapa':''
+ if(!met)return ''
  if(s.bank===2)return nearby(anchors[2])?'Ambil mutiara':''
  return s.lit?'':'♥ Heartlight'
 }
@@ -160,13 +161,10 @@ function say(text,duration=3){note=text;until=t+duration}
 function interact(){
  if(!action()||air||t<lock)return
  if(finished)return reset()
- if(!met){
-  met=true
-  say('Penyu • Tolong! Akarnya menutup jalan ke laut!',3.6)
- }else if(s.bank===2){
+ if(s.bank===2){
   finished=true;stop()
  }else{
-  s.lit=true
+  s.lit=true;s.time=0
   say('Spark • Ikuti spiral yang berdenyut!',1.8)
  }
 }
@@ -184,7 +182,7 @@ function walk(dt){
   const vx=cos(yaw)*a-sin(yaw)*b,vz=-sin(yaw)*a-cos(yaw)*b
   const u=max(-6,min(6,x+vx*stride)),w=max(-21,min(16,z+vz*stride))
   if(hypot(u-3.6,w-9.6)>1.55){
-   x=u;z=w
+   ;[x,z]=shore(s,x,z,u,w,air)
   }
   const turn=atan2(vx,vz)-face
   face+=atan2(sin(turn),cos(turn))*min(1,dt*16)
@@ -194,6 +192,10 @@ function walk(dt){
   if(jumpPose(jumpTime,launchSpeed,gravity).landed)air=false
  }
  if(!air){
+  if(!met&&nearby(turtle)){
+   met=true
+   say('Penyu • Aku terjebak! Ketuk Heartlight untuk membantuku!',3)
+  }
   const result=step(s,x,z)
   if(result==='wash'||result==='miss'||result==='dark'){
    const lit=s.lit
@@ -201,7 +203,7 @@ function walk(dt){
    respawn();lock=t+.55
    say(!met?'Mimi • Sapa penyu di dekat akar dulu!':!lit?'Ketuk Heartlight dulu, ya!':result==='miss'?'Jangan lewati spiral yang berdenyut!':'Spark • Aku menangkapmu! Ayo coba lagi.',2)
   }else if(result==='arrive'){
-   stop();lock=t+.33
+   lock=t+.15
    say(s.bank===1?'Pulau aman! Panggil Spark lagi, ya!':'Hebat! Ambil mutiara di pasir!',2.3)
   }else if(result==='shine')until=0
  }
@@ -215,13 +217,13 @@ function hud(){
  $('interact').hidden=!label
  text('interact',label)
  text('count','✦ '+s.next+' / 8')
- text('quest',s.bank===2?'Mutiara':!met?'Cari penyu':!safe?'Air pasang':warning?'Air naik!':'Air surut')
+ text('quest',s.bank===2?'Mutiara':!met?'Cari penyu':!s.lit?'Panggil Spark':!safe?'Air pasang':warning?'Air naik!':'Air surut')
  const [a,b]=destination()
- $('direction').style.display=finished||!met&&label?'none':'flex'
+ $('direction').style.display=finished||met&&!s.lit&&s.bank!==2?'none':'flex'
  $('needle').style.transform='rotate('+(atan2(a-x,z-b)+yaw-PI/2)+'rad)'
  text('dest',!met?'Penyu':s.bank===2?'Mutiara':s.next===(s.bank+1)*4?'Pasir':'Batu '+(s.next+1))
  text('bubble',finished?'Spark • Mutiara ditemukan! Sampai jumpa di Magic Lab!':
-  t<until?note:!met?'Mimi • Ada penyu di bawah akar!':s.bank===2?'Ambil mutiara di seberang.':
+  t<until?note:!met?'Mimi • Dekati penyu di bawah akar!':s.bank===2?'Ambil mutiara di seberang.':
   !s.lit?'Ketuk Heartlight untuk melihat jejak.':!safe?'Tunggu di pasir sampai air surut.':warning?'Air naik! Cari pasir!':'Ikuti batu yang berdenyut. Ayo jalan!')
 }
 document.addEventListener('visibilitychange',()=>{stop();clock.getDelta()})
@@ -236,9 +238,27 @@ renderer.setAnimationLoop(()=>{
  hero.position.set(x,floor+height+.045,z);hero.rotation.y=face
  lamp.position.set(x,2.4,z+1)
  shade.position.set(x,floor+.065,z)
- bird.root.position.set(x-1.36*cos(yaw),1.74+.15*sin(t*3),z+1.36*sin(yaw))
- bird.root.rotation.y=yaw-.31;bird.update(t)
+ followSpark(dt,height)
  dress.update(t)
  orbit(camera,target.set(x,1.17+height*.26,z),6.25*zoom,yaw,pitch,()=>.16)
  draw(s,t,camera,finished);hud();renderer.render(scene,camera)
 })
+
+// Fly behind the player's shoulder in world space, independent of camera orbit.
+let flap=0
+function followSpark(dt,height){
+ const p=bird.root.position,r=bird.root.rotation
+ const moving=active===clips.Run||active===clips.Walk||air
+ const side=1.35+.11*sin(t*1.8),trail=moving?.44:-.16
+ const tx=x+side*cos(face)-trail*sin(face),tz=z-side*sin(face)-trail*cos(face)
+ const k=1-Math.exp(-dt*(fast?9:6))
+ p.x+=(tx-p.x)*k;p.z+=(tz-p.z)*k
+ p.y+=(1.74+.17*sin(t*3.4)+height*.68-p.y)*(1-Math.exp(-dt*7))
+ const heading=moving?face:atan2(x-p.x,z-p.z)
+ const turn=atan2(sin(heading-r.y),cos(heading-r.y))
+ r.y+=turn*k
+ r.z+=(-.31*sin(turn)-r.z)*k
+ r.x+=((moving?.24:.06*sin(t*2))-r.x)*k
+ flap+=dt*(moving?1.85:1)
+ bird.update(flap)
+}

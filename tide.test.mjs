@@ -39,3 +39,16 @@ test('Air pasang menutup batu, pulau tetap aman',()=>{
  s.time=15
  assert.equal(step(s,...stones[4]),'shine')
 })
+
+import {shore,land} from './docs/tide.js'
+test('Joystick tetap bisa menyusuri pasir dan masuk lewat batu saat surut',()=>{
+ const s=start()
+ assert.deepEqual(shore(s,0,8,0.1,7.9,true),[0.1,8])
+ s.lit=true
+ assert.deepEqual(shore(s,0,8,0,7.9,false),[0,7.9])
+ assert.deepEqual(shore(s,4,8,4,7.9,false),[4,8])
+ s.time=11
+ assert.deepEqual(shore(s,0,8,0,7.9,false),[0,8])
+ assert.equal(land(...shore(start(1),-1,-6.5,-1,-6.6,false)),1)
+ assert.deepEqual(shore(start(2),0,-16,0,-15.9,false),[0,-16])
+})
