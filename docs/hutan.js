@@ -9,8 +9,11 @@ import {squirrel} from './squirrel.js'
 import {lanternFace,lanterns,buildForest,height as hill,walk as cross,trail,pathX} from './forest.js?v=smooth4'
 const $=id=>document.getElementById(id),canvas=$('world'),dialog=document.querySelector('dialog')
 const {abs,sin,cos,atan2,hypot,PI,min,max}=Math
+const area=new URLSearchParams(location.search).get('area')
+const maze=area==='labirin',battle=area==='spark'
 // Allow the first gesture during loading or the cinematic to unlock mobile audio.
 const audio=document.querySelector('audio'),musicButton=$('audio')
+audio.src=battle?'./sound/spark.mp3':'./sound/fairies.m4a'
 const musicKey='rv:forest:music'
 let musicEnabled=true
 try{musicEnabled=sessionStorage.getItem(musicKey)!=='off'}catch{}
@@ -34,8 +37,6 @@ for(const event of ['pointerup','touchend','keydown','click']){
  document.addEventListener(event,startMusic,{capture:true,passive:true})
 }
 startMusic()
-const area=new URLSearchParams(location.search).get('area')
-const maze=area==='labirin',battle=area==='spark'
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.06,130)
 const renderer=new T.WebGLRenderer({canvas,antialias:!battle})
 if(battle)$('game').classList.add('arena')

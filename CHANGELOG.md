@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Musik khusus Arena Spark
+
+- Pasang Rainbow Village Spark dari pengguna sejak pembuka arena. Salin audio MP3 tanpa enkode ulang, tanpa sampul dan metadata sumber. Pertahankan pengulangan, volume dan pengaturan musik sesi.
+- Chromium lokal memverifikasi loop lewat akhir trek, autoplay, sentuhan pertama, mute, muat ulang dan pilihan lagu hutan serta labirin. Sembilan berkas tes Node lulus di develop. Volume di HP belum diuji.
+
 ## Musik otomatis di Hutan Peri dan Arena Spark
 
 - Putar fairies.m4a berulang sejak masuk. Jika autoplay diblokir, coba lagi saat interaksi pertama termasuk selama sinematik. Pilihan mematikan musik berlaku selama sesi tab.
