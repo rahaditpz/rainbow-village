@@ -2,6 +2,13 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 3 • Malam Tanpa Lampu dalam RPG
+
+- [x] [Lanjutkan petualangan](https://rahaditpz.github.io/rainbow-village/preview/?v=night1) setelah Gusty. Pembuka bab, Mimi, perjalanan ke rumah jamur, delapan kunang-kunang, kabut, butik dan labirin terhubung.
+- [x] Gunakan desain yang disetujui untuk Mantel Kunang-Kunang, Gaun Peri, Spark, pusaran dan arena. Pertahankan kedua sinematik arena yang diterima di HP. Pembuka boss berjalan sebelum pola lentera pertama.
+- [x] Simpan progres tiap bagian, gaya pemain, Spark dan tiga warna desa. Gunakan Heartlight dekat air mancur untuk menemukan petunjuk Pantai Mutiara. Latihan langsung tetap terpisah.
+- [ ] Uji perjalanan penuh di HP dan MatePad fisik. Tinjau keterbacaan petunjuk dan volume. Bab 4 masih dalam perencanaan.
+
 ## Hutan Peri • Musik
 
 - [x] Musik aktif secara default di hutan, labirin, dan Arena Spark. Pengguna mengonfirmasi performa versi smooth4 di HP. Uji MatePad masih terbuka.
@@ -16,7 +23,7 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 ## Arena Spark • Lompat dan sinematik
 
 - [x] Selaraskan gerak vertikal dengan pose lompat. Tambahkan pembuka dan penutup yang bisa dilewati memakai Spark, pusaran dan Gaun Peri yang sudah disetujui.
-- [ ] Cek kelancaran di MatePad dan integrasikan kemenangan dengan penyimpanan hadiah RPG.
+- [ ] Cek kelancaran di MatePad.
 
 ## Arena Spark • Respons kontrol
 
@@ -27,19 +34,19 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 ## Bab 3 • Arena Spark
 
 - [x] [Pratinjau Arena Spark](https://rahaditpz.github.io/rainbow-village/preview/hutan.html?area=spark) juga bisa dibuka dengan Tolong Spark setelah tiga peri pulang. Tiga ronde pola lentera, gelombang angin, bantuan Buku, percobaan ulang per ronde dan adegan kemenangan sudah bisa diuji.
-- [ ] Tinjau pertarungan di MatePad. Siapkan lagu khusus Spark setelah persetujuan. Hubungkan RPG, simpan hadiah Gaun Peri dan Spark di studio, pulihkan lampu kuning desa dan lanjutkan cerita Pantai Mutiara.
+- [ ] Tinjau pertarungan di MatePad.
 
 ## Bab 3 • Petunjuk pola lentera
 
 - [x] Labirin diterima. Tampilkan pola selama tiga detik saat masuk dan ulangi setelah Mimi membantu pemain yang salah memilih. Buku Mimi memutar pola tanpa tombol tambahan.
 - [x] Catat prinsip bantuan sesuai situasi untuk bab berikutnya di AGENTS.md.
-- [ ] Uji keterbacaan di MatePad. Integrasi RPG masih tertunda.
+- [ ] Uji keterbacaan di MatePad.
 
 ## Bab 3 • Labirin Lentera
 
 - [x] Perbaikan lompat dan tampilan Hutan Peri diterima. Pertahankan kontrol yang sama di labirin.
 - [x] [Pratinjau Labirin Lentera](https://rahaditpz.github.io/rainbow-village/preview/hutan.html?area=labirin) tersedia langsung dan lewat tombol setelah Gusty membuka kabut. Nyalakan lentera sesuai urutan, lalu antar tiga peri pulang. Bantuan arah tersedia di Buku.
-- [ ] Integrasi cerita, pembuatan mantel di butik, progres dan hadiah RPG masih tertunda.
+- [x] Cerita, mantel di butik, progres dan hadiah terhubung di RPG.
 
 ## Bab 3 • Gerakan dan tampilan Hutan Peri
 
@@ -49,12 +56,12 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 ## Bab 3 • Jalur Hutan Peri
 
 - [x] [Pratinjau Hutan Peri](https://rahaditpz.github.io/rainbow-village/preview/hutan.html) terpisah dari RPG. Delapan kunang-kunang memandu pemain melewati jembatan. Gusty meniup kabut dan lentera berkedip bergantian.
-- [ ] Uji di MatePad. Hubungkan ke akhir Bab 2, gaya pemain, cerita peri tersesat, mantel dan progres RPG.
+- [ ] Uji di MatePad.
 
 ## Bab 3 • Model busana disetujui
 
 - [x] Mantel Kunang-Kunang dan Gaun Peri disetujui dalam 3D. Butik menampilkan kedua model sebagai hadiah terkunci. [Ruang coba](https://rahaditpz.github.io/rainbow-village/preview/butik.html?gaun=peri) memakai empat bagian warna, album sementara dan simulasi gerak.
-- [ ] Hubungkan akses mantel setelah Gusty meniup kabut, lalu buka Gaun Peri setelah Spark selamat. Uji di MatePad.
+- [x] Mantel terbuka setelah kabut tersibak dan Gaun Peri setelah Spark selamat.
 
 ## Bab 3 • Busana Hutan Peri
 
@@ -69,7 +76,7 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 ## Spark • Pratinjau model 3D
 
 - [x] Buat model Spark yang bisa diputar. Tampilkan pusaran angin, daun dan listrik di ujung sayap saat terjebak. Aktifkan Heartlight saat menjadi sahabat.
-- [ ] Tinjau model di MatePad. Kemampuan menerangi jalan dan Pet Studio masih tertunda.
+- [ ] Tinjau model di MatePad.
 
 ## Bab 3 • Malam Tanpa Lampu
 
@@ -83,7 +90,7 @@ Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/
 
 - [x] Model hadiah memakai rok daun tiga tingkat, jubah terbelah, gulungan krem dan gesper tupai. Coba di butik dan dunia 3D dengan nomor gaun lama.
 - [x] Tonton cerita dari layar awal, Buku atau tautan pembuka. Bab 2 tetap mengikuti progres Blaze.
-- [ ] Tinjau gerak jubah saat berlari di MatePad. Jubah mengikuti badan, tanpa simulasi kain. Bab 3 masih menunggu.
+- [ ] Tinjau gerak jubah saat berlari di MatePad. Jubah mengikuti badan, tanpa simulasi kain.
 
 ## Pembuka bab dan dialog NPC
 
@@ -179,12 +186,12 @@ Keputusan ini menggantikan pilihan mode bebas, kendaraan dan akses Studio di ver
 
 - [x] Bab 1 dimulai dengan desa tanpa warna. Mimi memberi panduan, lalu pemain mencari tiga bahan, membuka Color Lab, membuat kue di Sweet Bakery dan menyelesaikan teka-teki air mancur. Kalahkan Blaze di Kuil Bara untuk memulihkan merah saja.
 - [x] Pemulihan bertahap diterapkan pada latar, dengan efek gelombang dan indikator warna di Tas Ajaib. Progres Bab 1 lama tetap berlaku.
-- [ ] Hubungkan kemenangan berikutnya ke tahap warna kumulatif. Gusty memulihkan oranye, Spark kuning, Thorn hijau, Aqua biru, Eclipse nila dan Tempest seluruh warna. Tahap 2–7 baru disimulasikan secara visual.
+- [ ] Hubungkan kemenangan berikutnya ke tahap warna kumulatif. Gusty memulihkan oranye, Spark kuning, Thorn hijau, Aqua biru, Eclipse nila dan Tempest seluruh warna. Tahap 4–7 masih berupa simulasi visual.
 - [x] Tas Ajaib menampilkan Studio yang belum terbuka dalam warna abu-abu dengan petunjuk. Mimi punya tubuh, nama dan dialog, termasuk sesudah kemenangan.
 - [x] Blaze menjadi pendamping setelah menang. Pet Studio mengatur nama, warna, motif, aksesori dan pilihan ikut atau istirahat. Elus, main dan kue mendapat respons singkat. Fire Spark membuka semak berduri dan hadiah mahkota.
 - [ ] Hubungkan kue ke inventaris Bakery. Tambahkan sayap, jejak, bantuan tempur dan pergantian antarpet saat tersedia lebih dari satu boss.
 - [x] Bab 2 di Kebun Mentari. Bantu penjahit bersama Blaze, buka Fashion Studio, buat selendang dan selamatkan Gusty di kincir.
-- [ ] Bab 3 menambah motif kunang-kunang. Bab 4 membuka Magic Lab untuk ramuan. Pet berasal dari boss. Bahan quest dicari di dunia, kreasi biasa tidak menghabiskan persediaan.
+- [ ] Bab 4 membuka Magic Lab untuk ramuan. Pet berasal dari boss. Bahan quest dicari di dunia, kreasi biasa tidak menghabiskan persediaan.
 - [ ] Kemampuan pet berikutnya mencakup angin Gusty, cahaya Spark, akar Thorn, air Aqua, penglihatan bulan Eclipse dan portal Tempest. Buat rahasia di wilayah lama untuk tiap kemampuan.
 - [ ] Variasikan dungeon berikutnya dengan pola dan cahaya, menyelam, cermin, terbang lalu gabungan kemampuan. Gunakan musik khusus per boss setelah persetujuan.
 

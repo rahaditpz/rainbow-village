@@ -154,7 +154,18 @@ export function spark(compact=false){
   root.traverse(o=>{if(o.geometry===rounded)o.geometry=detail})
  }
  setTrapped(true);update(0)
- return {root,setTrapped,update}
+ function dye(p){
+  fluff.material.color.set(p.coat)
+  fluff.material.vertexColors=false
+  fluff.material.needsUpdate=true
+  for(const wing of wings)for(const feather of wing.children){
+   if(feather.isMesh)feather.material.color.set(p.tail)
+  }
+  for(const eye of eyes)eye.children[3].material.color.set(p.eye)
+  heart.material.color.set(p.accent);heart.material.emissive.set(p.accent)
+  light.material.color.set(p.accent)
+ }
+ return {root,setTrapped,update,dye,body}
 }
 
 export function whirlwind(){

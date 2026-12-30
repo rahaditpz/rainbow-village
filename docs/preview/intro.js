@@ -9,6 +9,11 @@ export const openings=[
   ['Blaze • Ada suara minta tolong dari kebun!',3.5],
   ['Gusty • Tolong! Aku terjebak di pusaran angin!',3.8],
   ['Mimi • Pita merah ini dari kebun. Ayo, ikuti jejaknya!',4.4]
+ ]},
+ {title:'Bab 3 · Malam Tanpa Lampu',shots:[
+  ['Mimi • Lihat! Ada kunang-kunang di selendang Gusty!',3.8],
+  ['Gusty • Ia terbang ke Hutan Peri. Kok semua lenteranya padam?',4.2],
+  ['Mimi • Tiga peri kecil tersesat! Temui aku di air mancur, ya!',4.2]
  ]}
 ]
 export function shotAt(id,time){

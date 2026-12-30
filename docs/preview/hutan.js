@@ -1,16 +1,49 @@
+import {worldKey,validTrip} from './save.js?v=night1'
+import {checkpoint,readNight,route} from './night.js?v=night1'
 import {opening,ending,openingLength,closingLength,ease} from './spark-scenes.js'
 import {prepareJump,jumpPose} from './airtime.js'
 import {button} from './hud.js'
 import {launchSpeed,footSpeed,fallSpeed,childRange,childFocus,tilt,nextZoom,orbit} from './motion.js'
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {wardrobe,gustyDress,forestLook} from './wardrobe.js?v=smooth4'
+import {wardrobe,clean,gustyDress,forestLook} from './wardrobe.js?v=smooth4'
 import {squirrel} from './squirrel.js'
 import {lanternFace,lanterns,buildForest,height as hill,walk as cross,trail,pathX} from './forest.js?v=smooth4'
 const $=id=>document.getElementById(id),canvas=$('world'),dialog=document.querySelector('dialog')
 const {abs,sin,cos,atan2,hypot,PI,min,max}=Math
 const area=new URLSearchParams(location.search).get('area')
 const maze=area==='labirin',battle=area==='spark'
+const story=new URLSearchParams(location.search).get('rpg')==='1'
+const village=()=>location.replace('./index.html#bab3')
+const loadWorld=()=>{try{return JSON.parse(localStorage.getItem(worldKey))}catch{return null}}
+const trip=story?loadWorld():null
+let night=readNight(trip)
+if(story&&(!validTrip(trip)||![3,5,6,7].includes(night.stage)||!route(night.stage).endsWith('area='+area))){
+ village()
+ await new Promise(()=>{})
+}
+function savePoint(count,next=night.stage){
+ if(!story)return true
+ try{
+  const data=loadWorld()
+  if(!checkpoint(data,night.stage,count,next)){village();return false}
+  localStorage.setItem(worldKey,JSON.stringify(data))
+  night=readNight(data)
+  return true
+ }catch{
+  if(!dialog.open){
+   $('content').querySelector('p').textContent='Mimi • Belum bisa menyimpan. Kosongkan ruang di HP lalu coba lagi, ya!'
+   dialog.showModal()
+  }
+  return false
+ }
+}
+if(story){
+ const back=document.createElement('button')
+ back.textContent='Ke desa';back.onclick=()=>{if(night.stage!==7||savePoint(0,8))village()}
+ $('content').querySelector('.choices').append(back)
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+}
 // Allow the first gesture during loading or the cinematic to unlock mobile audio.
 const audio=document.querySelector('audio'),musicButton=$('audio')
 audio.src=battle?'./sound/spark.mp3':'./sound/fairies.m4a'
@@ -122,11 +155,18 @@ if(maze){
 const model=await new GLTFLoader().loadAsync(battle?'./Cilik-arena.glb':'./Cilik-motion.glb').catch(err=>{
  $('progress').textContent='Karakter belum muncul.';$('retry').hidden=false;throw err
 })
-const hero=new T.Group(),pet=squirrel()
+const hero=new T.Group()
+let pet
 hero.add(model.scene)
 hero.getObjectByName('Mimi').visible=hero.getObjectByName('Kuas_Pelangi').visible=false
 const dress=wardrobe(hero,battle)
-dress(maze||battle?forestLook({},3):gustyDress({}))
+const outfit=story?clean(trip.look):maze||battle?forestLook({},3):gustyDress({})
+dress(outfit)
+if(story&&!maze&&!battle){
+ const {companion}=await import('./pets.js?v=night1')
+ const {petState}=await import('./rpg.js?v=wind1')
+ pet=companion(true);pet.dress(petState(trip.secondPet))
+}else pet=squirrel()
 scene.add(hero,pet);pet.scale.setScalar(.56)
 const gravity=24,airtime=2*launchSpeed/gravity
 if(battle)prepareJump(model.animations.find(c=>c.name==='Jump'),airtime)
@@ -160,7 +200,7 @@ function reset(round=0,hearts=5){
   $('radiance').style.opacity=0
   ;[x,z]=fight.spawn
   face=PI;yaw=0;pitch=.64
-  if(celebrating)dress(forestLook({},3))
+  if(celebrating)dress(outfit)
   celebrating=false
   pet.visible=false
  }
@@ -172,7 +212,19 @@ function setSpeed(value){
  $('run').classList.toggle('on',fast)
  $('run').setAttribute('aria-pressed',String(fast))
 }
-reset()
+reset(battle&&story?night.count:0)
+if(story){
+ if(!battle){
+  step=night.count
+  if(step){
+   ;[x,z]=maze?lab.targets[step-1]:trail[step-1]
+   y=height(z);pet.position.set(x+1,y,z)
+  }
+ }else if(night.stage===7){
+  openingTime=openingLength;state.phase='won';state.round=2
+  ;[x,z]=fight.pads[0]
+ }
+}
 $('loading').hidden=true
 $('run').onclick=()=>setSpeed(!fast)
 $('view').onclick=()=>{zoom=nextZoom(zoom)}
@@ -183,7 +235,7 @@ $('full').onclick=async()=>{
 }
 $('avatar').onclick=$('quest').onclick=$('book').onclick=()=>{stop();dialog.showModal()}
 $('resume').onclick=$('close').onclick=()=>dialog.close()
-$('reset').onclick=()=>{reset();dialog.close()}
+$('reset').onclick=()=>{if(savePoint(0)){reset();dialog.close()}}
 function leap(){
  if(inMovie()||air||dialog.open||battle&&!fight.canMove(state))return
  jumpStart=performance.now();jumpTime=0;vy=launchSpeed;air=true;play(clips.Jump)
@@ -214,19 +266,24 @@ canvas.onlostpointercapture=()=>drag=null
 $('interact').onclick=()=>{
  if(battle){
   if(state.phase==='retry')reset(state.round)
-  else if(state.phase==='won'){openingTime=0;reset()}
+  else if(state.phase==='won'){
+   if(story){if(savePoint(0,8))village()}
+   else {openingTime=0;reset()}
+  }
   return
  }
  if(!maze){
+  if(story&&wind===1){if(savePoint(8,4))village();return}
   if(wind===1)location.assign('./hutan.html?area=labirin')
   else blowing=true
   return
  }
+ if(story&&step===4){if(savePoint(4,6))location.replace(route(6));return}
  if(step===4){location.assign('./hutan.html?area=spark');return}
  const i=lab.nearby(x,z)
  if(i<0)return
  const next=lab.light(step,x,z)
- if(next>step){
+ if(next>step&&savePoint(next)){
   cueStart=null
   step=next
   tip=step===4?'Semua peri sudah pulang. Terima kasih!':lanterns[i]+' menyala! Aku ikut, ya!'
@@ -278,6 +335,10 @@ $('skipIntro').onclick=()=>{
  stop()
 }
 function battleFrame(){
+ if(story&&night.stage===6){
+  if(state.phase==='won')savePoint(2,7)
+  else if(state.round!==night.count)savePoint(state.round)
+ }
  const intro=openingTime<openingLength
  const closing=state.phase==='won'
  const movie=inMovie()
@@ -310,7 +371,7 @@ function battleFrame(){
   hero.rotation.y=winFace*(1-ease(age,.25,3.55))+2*PI*finale.spin
   $('radiance').style.opacity=finale.flare
   if(finale.gown&&!celebrating){
-   dress(forestLook({},4));celebrating=true;face=0
+   dress(forestLook(outfit,4));celebrating=true;face=0
   }
  }
  const write=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value}
@@ -318,8 +379,9 @@ function battleFrame(){
  write('quest',won?'✦ Spark bebas':'✦ Ronde '+(round+1)+' / 3')
  write('count',won?'★ 3 / 3':'♥'.repeat(hearts)+'♡'.repeat(5-hearts))
  $('hint').hidden=won||retry
+ $('reset').hidden=story&&won
  $('interact').hidden=!retry&&!(won&&age>=closingLength)
- write('interact',won?'Main lagi':'Coba lagi')
+ write('interact',won?(story?'Pulang ke desa':'Main lagi'):'Coba lagi')
  dress.update(t)
  fight.lit=animateBattle(state,t,x,z)
  if(intro){
@@ -426,13 +488,13 @@ renderer.setAnimationLoop(()=>{
  if(step<trail.length){
   const [u,v]=trail[step],rx=u-x,rz=v-z
   const side=rx*cos(yaw)-rz*sin(yaw),ahead=-rx*sin(yaw)-rz*cos(yaw)
-  if(hypot(rx,rz)<1.65)step++
+  if(hypot(rx,rz)<1.65&&savePoint(step+1))step++
   else if(ahead<0)msg='Ada cahaya di belakangmu!'
   else if(abs(side)>ahead*.48)msg=side>0?'Ke kanan, yuk! →':'← Coba ke kiri!'
  }
  const near=hypot(x-pathX(-19),z+19)<3.5
  $('interact').hidden=step!==trail.length||!near||blowing&&wind<1
- const action=wind===1?'Masuk labirin':'Tiup, Gusty!'
+ const action=wind===1?(story?'Buat mantel':'Masuk labirin'):'Tiup, Gusty!'
  if($('interact').textContent!==action)$('interact').textContent=action
  if(blowing)wind=min(1,wind+dt*.45)
  if(step===trail.length)msg=wind===1?'Ingat urutan lentera untuk labirin!':blowing?'Wuuus! Kabutnya terbang!':near?'Minta Gusty meniup kabut!':'Kembali ke pohon ungu!'

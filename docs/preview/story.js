@@ -81,14 +81,15 @@ function guide(tab=0,index=0){
  let saved
  try{saved=JSON.parse(localStorage.getItem(studioStory.worldKey))}catch{}
  const step=studioStory.steps[saved?.chapter]?Number(saved.chapter):0
- const [name,tip]=step===13?studioStory.hunt[studioStory.threadStep(saved.mentari)]:studioStory.steps[step]
+ const third=step===13&&saved.mentari===14
+ const [name,tip]=third?(studioStory.nightTasks[saved.night?.stage]||studioStory.nightTasks[0]):step===13?studioStory.hunt[studioStory.threadStep(saved.mentari)]:studioStory.steps[step]
  const form=['Cilik','Muda','Pelangi'][saved?.rank]||'Cilik'
  const inTask=town.hidden&&((step===5&&mode===0&&!level)||(step===6&&mode===1&&!order))
  const go=btn(inTask?'Lanjut di sini':!step?'Mulai cerita':step===13?'Kembali ke desa':'Lanjutkan misi',inTask?'shutBook()':'followStory()',true)
  let left='',right=''
  if(tab===0){
-  left='<small>'+(step===13?'BAB 2 · Pita yang Terbang':'BAB 1 · Pagi yang Kehilangan Warna')+'</small><div class="portrait">'+pet(0)+'</div><h3>'+(!step?'Halo, aku Mimi!':name)+'</h3>'
-  right='<small>'+(!step?'Mulai di desa':step===13?'Kebun Mentari':'Misi sekarang')+'</small><h3>'+(!step?'Bantu Mimi':name)+'</h3><p>'+tip+'</p>'+go+btn('Tutup buku','shutBook()')
+  left='<small>'+(third?'BAB 3 · Malam Tanpa Lampu':step===13?'BAB 2 · Pita yang Terbang':'BAB 1 · Pagi yang Kehilangan Warna')+'</small><div class="portrait">'+pet(0)+'</div><h3>'+(!step?'Halo, aku Mimi!':name)+'</h3>'
+  right='<small>'+(!step?'Mulai di desa':third?'Hutan Peri':step===13?'Kebun Mentari':'Misi sekarang')+'</small><h3>'+(!step?'Bantu Mimi':name)+'</h3><p>'+tip+'</p>'+go+btn('Tutup buku','shutBook()')
  }else if(tab===1){
   const trail=studioStory.trail
   left='<h3>Urutan Bab 1</h3><div class="checklist">'+trail.map(([n,title],i)=>{
