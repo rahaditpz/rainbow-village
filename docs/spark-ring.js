@@ -1,6 +1,6 @@
 import * as T from './three.js'
-import {spark,whirlwind} from './spark.js'
-import {boss,pads,flash} from './spark-fight.js'
+import {spark,whirlwind} from './spark.js?v=move2'
+import {boss,pads,flash} from './spark-fight.js?v=move2'
 const {cos,sin,PI,min,max}=Math
 export function garden({add,tree,mushroom,mist,ball,leaf,box,pole,rand}){
  add(pole,0x203158,0,-2.1,0,48,1.1,48)
@@ -49,7 +49,7 @@ export function garden({add,tree,mushroom,mist,ball,leaf,box,pole,rand}){
  }
 }
 export function arena(scene){
- const bird=spark(),storm=whirlwind()
+ const bird=spark(true),storm=whirlwind()
  scene.add(bird.root,storm.root)
  const circle=(x,z,r,w,c)=>{
   const m=new T.Mesh(new T.RingGeometry(r-w,r,96),new T.MeshBasicMaterial({side:T.DoubleSide,color:c,transparent:true,depthWrite:false}))
@@ -61,12 +61,11 @@ export function arena(scene){
  const crest=circle(...boss,1,.033,0xf4fcff)
  const light=new T.PointLight(0xffce54,0,13)
  scene.add(light)
- const burst=[]
- const shard=new T.OctahedronGeometry(.08)
- for(let j=0;j<68;j++){
-  const m=new T.Mesh(shard,new T.MeshBasicMaterial({color:j%2?0xffde59:0xfff5c9}))
-  scene.add(m);burst.push(m)
- }
+ const burst=new T.InstancedMesh(new T.OctahedronGeometry(.08),new T.MeshBasicMaterial(),68)
+ const shard=new T.Object3D()
+ for(let i=0;i<burst.count;i++)burst.setColorAt(i,new T.Color(i%2?0xffde59:0xfff5c9))
+ burst.frustumCulled=false
+ scene.add(burst)
  let last
  return (s,t,x,z)=>{
   const won=s.phase==='won',glow=flash(s)
@@ -79,14 +78,19 @@ export function arena(scene){
   storm.root.position.set(0,2.52,boss[1])
   storm.root.scale.setScalar(max(.001,(1.22-.14*s.round)*(1-f*1.9)))
   storm.root.visible=f<.53
-  storm.update(t);bird.update(t)
-  burst.forEach((m,i)=>{
-   m.visible=won&&s.age<4
-   if(!m.visible)return
-   const a=i*2.399+t*.52,r=(1+i%9)*min(1,s.age)
-   m.position.set(r*sin(a),2.5+sin(i*71)*s.age*2+2*sin(f*PI),boss[1]+r*cos(a))
-   m.scale.setScalar(max(0,1-s.age/4)*1.87)
-  })
+  if(storm.root.visible)storm.update(t)
+  bird.update(t)
+  burst.visible=won&&s.age<4
+  if(burst.visible){
+   shard.scale.setScalar(max(0,1-s.age/4)*1.87)
+   for(let i=0;i<burst.count;i++){
+    const a=i*2.399+t*.52,r=(1+i%9)*min(1,s.age)
+    shard.position.set(r*sin(a),2.5+sin(i*71)*s.age*2+2*sin(f*PI),boss[1]+r*cos(a))
+    shard.updateMatrix()
+    burst.setMatrixAt(i,shard.matrix)
+   }
+   burst.instanceMatrix.needsUpdate=true
+  }
   const active=s.phase==='play'
   light.position.copy(bird.root.position)
   light.intensity=won?14:glow>=0?32:active&&s.wave<0?14+9*sin(t*14):3

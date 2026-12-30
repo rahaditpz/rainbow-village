@@ -7,18 +7,18 @@ import {squirrel} from './squirrel.js'
 import {lanternFace,lanterns,buildForest,height as hill,walk as cross,trail,pathX} from './forest.js?v=spark1'
 const $=id=>document.getElementById(id),canvas=$('world'),dialog=document.querySelector('dialog')
 const {abs,sin,cos,atan2,hypot,PI,min,max}=Math
+const area=new URLSearchParams(location.search).get('area')
+const maze=area==='labirin',battle=area==='spark'
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.06,130)
 const renderer=new T.WebGLRenderer({canvas,antialias:true})
 function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight
- renderer.setPixelRatio(min(devicePixelRatio,1.6,1570/max(w,h)))
+ renderer.setPixelRatio(min(devicePixelRatio,1.6,(battle?1280:1570)/max(w,h)))
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
 }
 window.onresize=resize;resize()
-const area=new URLSearchParams(location.search).get('area')
-const maze=area==='labirin',battle=area==='spark'
 const lab=maze?{...await import('./maze.js?v=lights1'),...await import('./maze-view.js'),arm:{value:childRange}}:null
-const fight=battle?{...await import('./spark-fight.js'),...await import('./spark-ring.js'),arm:{value:0},lit:[]}:null
+const fight=battle?{...await import('./spark-fight.js?v=move2'),...await import('./spark-ring.js?v=move2'),arm:{value:0},lit:[]}:null
 const height=maze||battle?()=>0:hill,walk=maze?lab.move:battle?fight.move:cross
 const update=buildForest(scene,lab||fight)
 const animateBattle=battle?fight.arena(scene):null
@@ -29,7 +29,7 @@ if(battle){
  $('progress').textContent='Menyiapkan Arena Spark…'
  $('content').querySelector('h2').textContent='Tolong Spark!'
  const p=$('content').querySelectorAll('p')
- p[0].textContent='Mimi • Angin Misterius menjebak Spark! Lihat lentera yang menyala. Saat giliranmu, injak lingkarannya sesuai urutan tadi.'
+ p[0].textContent='Mimi • Angin Misterius menjebak Spark! Kamu bisa bergerak sambil melihat lampu. Tunggu sampai Mimi bilang “Giliranmu!” lalu injak lingkaran sesuai urutan tadi.'
  p[1].textContent='Kalau lingkaran biru mendekat, lompat! Kalau salah urutan, kita lihat lagi bersama. Ada tiga ronde. Kalau hati habis, ulangi ronde itu saja.'
  p[2].textContent='Mau melihat polanya lagi? Ketuk Lihat lagi. Kalau kamu sudah di dalam lingkaran, keluar dulu lalu masuk lagi.'
  $('hint').textContent='Lihat lagi'
@@ -146,7 +146,7 @@ $('avatar').onclick=$('quest').onclick=$('book').onclick=()=>{stop();dialog.show
 $('resume').onclick=$('close').onclick=()=>dialog.close()
 $('reset').onclick=()=>{reset();dialog.close()}
 function leap(){
- if(air||dialog.open||battle&&state.phase!=='play')return
+ if(air||dialog.open||battle&&!fight.canMove(state))return
  vy=launchSpeed;air=true;play(clips.Jump)
 }
 $('jump').onpointerdown=leap
@@ -161,9 +161,9 @@ function steer(e){
  const l=max(1,hypot(dx,dy));dx/=l;dy/=l
  pad.firstChild.style.transform='translate('+dx*b.width*.29+'px,'+dy*b.width*.29+'px)'
 }
-pad.onpointerdown=e=>{stick=e.pointerId;pad.setPointerCapture(stick);steer(e)}
+pad.onpointerdown=e=>{if(stick!=null)return;stick=e.pointerId;pad.setPointerCapture(stick);steer(e)}
 pad.onpointermove=steer
-pad.onlostpointercapture=e=>{if(e.pointerId===stick){stick=null;dx=dy=0;pad.firstChild.style.transform=''}}
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId===stick){stick=null;dx=dy=0;pad.firstChild.style.transform=''}}
 canvas.onpointerdown=e=>{drag=[e.pointerId,e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
 canvas.onpointermove=e=>{
  if(e.pointerId!==drag?.[0])return
@@ -233,9 +233,8 @@ function mazeFrame(dt){
  })
 }
 
-function battleFrame(dt){
- const {advance,flash,rounds}=fight
- advance(state,dt,x,y,z)
+function battleFrame(){
+ const {flash,rounds}=fight
  const {phase,round,age,hearts,index}=state
  const won=phase==='won',retry=phase==='retry'
  const n=flash(state)
@@ -243,9 +242,9 @@ function battleFrame(dt){
  $('view').hidden=won
  $('stick').hidden=won||retry
  let msg=''
- if(phase==='watch')msg=n>=0?'✦ '+lanterns[n]+' ✦':age<1.35?'Mimi • Perhatikan urutan lampunya!':'Lihat baik-baik…'
+ if(phase==='watch')msg=n>=0?'✦ '+lanterns[n]+' ✦':age<1.35?'Mimi • Lihat urutannya dulu, ya!':'Lihat baik-baik…'
  if(phase==='play'){
-  msg=age<state.until?state.notice:'Injak lingkaran sesuai urutan!  '+index+' / '+rounds[round].length
+  msg=age<state.until?state.notice:'Giliranmu! Injak sesuai urutan.  '+index+' / '+rounds[round].length
   const gap=hypot(x,z-fight.boss[1])-state.wave
   if(state.held>=0&&state.index===0)msg='Keluar dari lingkaran dulu, ya!'
   if(state.wave>0&&!state.hit&&gap<2.65&&gap>0)msg='Lompat sekarang!'
@@ -283,16 +282,14 @@ function battleFrame(dt){
 
 const clock=new T.Clock(),target=new T.Vector3()
 const floor=(_,z)=>height(z)
-renderer.setAnimationLoop(()=>{
- const dt=min(.05,clock.getDelta())
- if(dialog.open)return
+function simulate(dt){
  t+=dt
  const key=k=>Number(keys.has(k))
  yaw+=(key('ArrowLeft')-key('ArrowRight'))*dt*2
  pitch=tilt(pitch+(key('ArrowDown')-key('ArrowUp'))*dt)
  if(battle)pitch=max(.44,min(1.25,pitch))
  const a=dx+key('KeyD')-key('KeyA'),b=-dy+key('KeyW')-key('KeyS')
- const speed=battle&&state.phase!=='play'?0:hypot(a,b),stride=dt*footSpeed(fast)/max(1,speed)
+ const speed=battle&&!fight.canMove(state)?0:hypot(a,b),stride=dt*footSpeed(fast)/max(1,speed)
  if(speed>.09){
   const vx=cos(yaw)*a-sin(yaw)*b,vz=-sin(yaw)*a-cos(yaw)*b
   ;[x,z]=walk(x,z,x+vx*stride,z+vz*stride)
@@ -307,10 +304,24 @@ renderer.setAnimationLoop(()=>{
  if(!air)y=ground
  play(air?clips.Jump:speed>.09?(fast?clips.Run:clips.Walk):clips.Idle)
  mixer.update(dt)
+ if(battle)fight.advance(state,dt,x,y,z)
+ return speed
+}
+document.addEventListener('visibilitychange',()=>{stop();clock.getDelta()})
+renderer.setAnimationLoop(()=>{
+ const elapsed=clock.getDelta()
+ if(dialog.open||document.hidden)return
+ // Keep movement and the wave in sync even when rendering drops below 20 fps.
+ const dt=min(battle ? .2 : .05,elapsed)
+ const steps=battle?fight.stepsFor(dt):1
+ let speed
+ for(let i=0;i<steps;i++)speed=simulate(dt/steps)
+ const ground=height(z)
+
  hero.position.set(x,y+.053,z);hero.rotation.y=face
  shade.position.set(x,ground+.075,z);shade.rotation.x=-PI/2+Math.atan((height(z-.1)-height(z+.1))*5)
  lamp.position.set(x,2.35+y,z+1)
- if(battle){battleFrame(dt);return}
+ if(battle){battleFrame();return}
  const right=abs(z-6)<4.6?.77:1.28
  pet.position.x+=(x+right*cos(yaw)-pet.position.x)*min(1,dt*6)
  pet.position.z+=(z-right*sin(yaw)-.56-pet.position.z)*min(1,dt*6)

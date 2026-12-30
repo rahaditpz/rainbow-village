@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {advance,boss,flash,move,pads,rounds,spawn,start} from './docs/spark-fight.js'
+import {canMove,stepsFor,advance,boss,flash,move,pads,rounds,spawn,start} from './docs/spark-fight.js'
 function tick(s,point=spawn,y=0){advance(s,.05,point[0],y,point[1])}
 function play(s,position=spawn){
  const shown=[]
@@ -67,4 +67,28 @@ test('Lompat di atas lingkaran salah tidak dihitung sebagai menginjak',()=>{
  assert.equal(s.phase,'play')
  tick(s,pads[0])
  assert.equal(s.index,1)
+})
+test('Gerak dan lompat tetap aktif saat melihat pola dan saat berganti ronde',()=>{
+ for(const phase of ['watch','play','mistake','clear'])assert.ok(canMove({phase}))
+ for(const phase of ['won','retry'])assert.ok(!canMove({phase}))
+})
+test('Masuk lingkaran saat menonton belum menghitung jawaban',()=>{
+ const s=start()
+ play(s,pads[0])
+ tick(s,pads[0])
+ assert.equal(s.index,0)
+ tick(s,spawn)
+ tick(s,pads[0])
+ assert.equal(s.index,1)
+})
+test('Simulasi pada 10 dan 60 fps menjaga durasi pola dan mendeteksi lintasan lingkaran',()=>{
+ for(const fps of [10,60]){
+  const s=start()
+  const steps=stepsFor(1/fps),dt=1/fps/steps
+  assert.ok(dt<=1/30)
+  for(let i=0;i<4*fps*steps;i++)advance(s,dt,spawn[0],0,spawn[1])
+  assert.equal(s.phase,'play')
+  for(let i=0;i<fps*steps;i++)advance(s,dt,-9+i*dt*9,0,pads[0][1])
+  assert.equal(s.index,1)
+ }
 })
