@@ -34,9 +34,11 @@ export function buildForest(scene,maze){
  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
  const V=(...p)=>new T.Vector3(...p)
  const bin=new Map(),dummy=new T.Object3D(),up=V(0,1,0)
- const ball=new T.SphereGeometry(1,8,5),leaf=new T.SphereGeometry(1,5,3),pole=new T.CylinderGeometry(1,1,1,8),box=new T.BoxGeometry(),cap=new T.SphereGeometry(1,12,5,0,tau,0,PI/2)
+ const ball=maze?.lit?new T.SphereGeometry(1,6,4):new T.SphereGeometry(1,8,5),leaf=new T.SphereGeometry(1,5,3),pole=new T.CylinderGeometry(1,1,1,8),box=new T.BoxGeometry(),cap=new T.SphereGeometry(1,12,5,0,tau,0,PI/2)
+ const distant=maze?.lit?new T.IcosahedronGeometry(1,0):null
  const matte=new T.MeshLambertMaterial(),lit=new T.MeshBasicMaterial()
  function add(g,c,x,y,z,a,b=a,d=a,rx=0,ry=0,rz=0,light=false){
+  if(distant&&g===ball&&Math.hypot(x,z)>14.1)g=distant
   dummy.position.set(x,y,z);dummy.scale.set(a,b,d)
   if(rx?.isQuaternion)dummy.quaternion.copy(rx)
   else dummy.rotation.set(rx,ry,rz,'YXZ')
@@ -214,16 +216,27 @@ export function buildForest(scene,maze){
   panel.position.set(x,y,z);scene.add(panel)
   return {panel,glow}
  })
- // Fade nearby hedges when they pass between the player and camera.
- // Cut away only the rim scenery on the camera side of the arena.
- if(maze?.lit)for(const mat of [matte,lit])mat.onBeforeCompile=shader=>{
-  shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
-   #include <project_vertex>
-   vec2 base=instanceMatrix[3].xz;
-   if(length(base)>10.55 && (length(base)>14.1 || instanceMatrix[3].y>2.) && dot(base,cameraPosition.xz)>0.) gl_Position=vec4(2.,2.,2.,1.);
-  `)
+ // Drop camera-side scenery before submitting the instances to the GPU.
+ const batches=[]
+ let lastBearing
+ function trimScenery(camera){
+  const {x,z}=camera.position
+  const bearing=Math.atan2(x,z)
+  if(lastBearing===bearing)return
+  lastBearing=bearing
+  for(const {mesh,list} of batches){
+   let n=0
+   for(const [matrix,color,cut] of list){
+    const e=matrix.elements
+    if(cut&&e[12]*x+e[14]*z>0)continue
+    mesh.setMatrixAt(n,matrix)
+    mesh.setColorAt(n++,color)
+   }
+   mesh.count=n
+   mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=true
+  }
  }
- else if(maze)matte.onBeforeCompile=shader=>{
+ if(maze&&!maze.lit)matte.onBeforeCompile=shader=>{
   shader.uniforms.arm=maze.arm
   shader.fragmentShader='uniform float arm;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
    #include <clipping_planes_fragment>
@@ -234,6 +247,18 @@ export function buildForest(scene,maze){
  for(const {g,light,list} of bin.values()){
   const mesh=new T.InstancedMesh(g,light?lit:matte,list.length)
   list.forEach(([matrix,color],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,color)})
+  if(maze?.lit){
+   let trimmed=false
+   for(const entry of list){
+    const e=entry[0].elements,r=Math.hypot(e[12],e[14])
+    entry[2]=r>10.55&&(r>14.1||e[13]>2)
+    if(entry[2])trimmed=true
+   }
+   if(trimmed){
+    mesh.computeBoundingSphere() // cover all bearings even when only a subset is drawn
+    batches.push({mesh,list})
+   }
+  }
   scene.add(mesh)
  }
  const fire=maze?[]:trail.map(([x,z])=>{
@@ -255,6 +280,7 @@ export function buildForest(scene,maze){
  scene.add(flies)
  let start=0
  return (t,step,wind,camera)=>{
+  if(batches.length)trimScenery(camera)
   sky.position.copy(camera.position)
   const blink=wind===1?Math.floor((t-start)*.95)%5:-1
   if(wind<1)start=t

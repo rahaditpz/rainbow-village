@@ -4,23 +4,25 @@ import {button} from './hud.js'
 import {launchSpeed,footSpeed,fallSpeed,childRange,childFocus,tilt,nextZoom,orbit} from './motion.js'
 import * as T from './three.js'
 import {GLTFLoader} from './GLTFLoader.js'
-import {wardrobe,gustyDress,forestLook} from './wardrobe.js?v=peri1'
+import {wardrobe,gustyDress,forestLook} from './wardrobe.js?v=smooth4'
 import {squirrel} from './squirrel.js'
-import {lanternFace,lanterns,buildForest,height as hill,walk as cross,trail,pathX} from './forest.js?v=spark1'
+import {lanternFace,lanterns,buildForest,height as hill,walk as cross,trail,pathX} from './forest.js?v=smooth4'
 const $=id=>document.getElementById(id),canvas=$('world'),dialog=document.querySelector('dialog')
 const {abs,sin,cos,atan2,hypot,PI,min,max}=Math
 const area=new URLSearchParams(location.search).get('area')
 const maze=area==='labirin',battle=area==='spark'
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.06,130)
-const renderer=new T.WebGLRenderer({canvas,antialias:true})
+const renderer=new T.WebGLRenderer({canvas,antialias:!battle})
+if(battle)$('game').classList.add('arena')
+let budget=1080
 function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight
- renderer.setPixelRatio(min(devicePixelRatio,1.6,(battle?1280:1570)/max(w,h)))
+ renderer.setPixelRatio(min(devicePixelRatio,1.6,(battle?budget:1570)/max(w,h)))
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
 }
 window.onresize=resize;resize()
 const lab=maze?{...await import('./maze.js?v=lights1'),...await import('./maze-view.js'),arm:{value:childRange}}:null
-const fight=battle?{...await import('./spark-fight.js?v=move2'),...await import('./spark-ring.js?v=movie3'),arm:{value:0},lit:[]}:null
+const fight=battle?{...await import('./spark-fight.js?v=move2'),...await import('./spark-ring.js?v=smooth4'),arm:{value:0},lit:[]}:null
 const height=maze||battle?()=>0:hill,walk=maze?lab.move:battle?fight.move:cross
 const update=buildForest(scene,lab||fight)
 const animateBattle=battle?fight.arena(scene):null
@@ -91,13 +93,13 @@ if(maze){
  }
 }
 
-const model=await new GLTFLoader().loadAsync('./Cilik-motion.glb').catch(err=>{
+const model=await new GLTFLoader().loadAsync(battle?'./Cilik-arena.glb':'./Cilik-motion.glb').catch(err=>{
  $('progress').textContent='Karakter belum muncul.';$('retry').hidden=false;throw err
 })
 const hero=new T.Group(),pet=squirrel()
 hero.add(model.scene)
 hero.getObjectByName('Mimi').visible=hero.getObjectByName('Kuas_Pelangi').visible=false
-const dress=wardrobe(hero)
+const dress=wardrobe(hero,battle)
 dress(maze||battle?forestLook({},3):gustyDress({}))
 scene.add(hero,pet);pet.scale.setScalar(.56)
 const gravity=24,airtime=2*launchSpeed/gravity
@@ -357,12 +359,25 @@ function simulate(dt){
  return speed
 }
 document.addEventListener('visibilitychange',()=>{stop();clock.getDelta()})
+// Lower the 3D buffer only after sustained slow frames. Keep HUD at native resolution.
+let sampleFrames=0,slowFrames=0
+function monitorFrame(seconds){
+ if(budget<=720||seconds<=0||seconds>.5)return
+ if(seconds>1/28)slowFrames++
+ if(++sampleFrames<30)return
+ if(slowFrames>=18){
+  budget=budget===1080?900:720
+  if(max(canvas.width,canvas.height)>budget)resize()
+ }
+ sampleFrames=slowFrames=0
+}
 renderer.setAnimationLoop(()=>{
  let elapsed=clock.getDelta()
  if(battle&&air&&jumpTime===0)elapsed=min(elapsed,(performance.now()-jumpStart)/1000)
  if(dialog.open||document.hidden)return
+ if(battle&&!inMovie())monitorFrame(elapsed)
  // Keep movement and the wave in sync even when rendering drops below 20 fps.
- const dt=min(battle ? (air ? 1/15 : .2) : .05,elapsed)
+ const dt=min(battle ? (inMovie() ? .2 : 1/15) : .05,elapsed)
  const steps=battle?fight.stepsFor(dt):1
  let speed
  for(let i=0;i<steps;i++)speed=simulate(dt/steps)

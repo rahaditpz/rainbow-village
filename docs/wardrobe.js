@@ -1,4 +1,4 @@
-import {fairyFashion,palettes} from './fairy-fashion.js'
+import {fairyFashion,palettes} from './fairy-fashion.js?v=smooth4'
 import {autumn} from './gusty-dress.js'
 import * as T from './three.js'
 export const hairNames=['Ombak','Cepol','Kepang','Kuncir','Bob','Tinggi']
@@ -25,7 +25,7 @@ export function saved(){
  try{return clean(JSON.parse(localStorage.getItem(key)))}catch{return clean()}
 }
 const {sin,cos,PI}=Math
-export function wardrobe(root){
+export function wardrobe(root,compact=false){
  const get=n=>root.getObjectByName(n),head=get('Head'),torso=get('Torso'),waves=get('Ombak')
  const jobs=[],hair=new T.Group(),skirt=new T.Group()
  // The original GLB uses the same material on hair and boots. Clone once per primitive.
@@ -246,7 +246,7 @@ export function wardrobe(root){
   active=null
   if(v.dress===3||v.dress===4){
    if(!forest[v.dress]){
-    const item=fairyFashion(v.dress===4)
+    const item=fairyFashion(v.dress===4,compact&&v.dress===3)
     torso.add(item.root)
     forest[v.dress]=item
    }
