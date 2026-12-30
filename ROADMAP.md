@@ -2,6 +2,12 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 4 • Akar yang Memeluk Pantai
+
+- [x] Ajukan [ilustrasi konsep tiga lokasi](konsep/pantai-mutiara.png). Gambar ini bukan tangkapan layar game.
+- [ ] Tunggu persetujuan arah visual Pantai Mutiara, Terowongan Karang dan Arena Thorn. Belum ada implementasi Bab 4.
+- [ ] Setelah disetujui, uji jalur pasang surut dengan Heartlight. Usulan berikutnya mencakup ramuan gelembung di Magic Lab, saluran air dan jembatan akar untuk penyu. Ajukan desain rinci Thorn dan busana secara terpisah.
+
 ## Bab 3 • Malam Tanpa Lampu dalam RPG
 
 - [x] [Lanjutkan petualangan](https://rahaditpz.github.io/rainbow-village/preview/?v=night1) setelah Gusty. Pembuka bab, Mimi, perjalanan ke rumah jamur, delapan kunang-kunang, kabut, butik dan labirin terhubung.

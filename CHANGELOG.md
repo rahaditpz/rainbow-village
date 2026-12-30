@@ -2,6 +2,11 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 4 • Usulan lokasi
+
+- Simpan ilustrasi konsep pantai, terowongan dan arena untuk ditinjau. Usulan interaksi mengikuti FASE-1.md. Spark menunjukkan batu yang aman, pemain membuka saluran air, lalu mengarahkan akar menjadi jembatan untuk penyu.
+- Menunggu persetujuan visual. Tidak ada perubahan kode, penyimpanan atau rilis game.
+
 ## Bab 3 • Integrasi Malam Tanpa Lampu
 
 - RPG pratinjau memakai simpanan Bab 2 yang sama. Nomor misi Blaze dan Gusty tetap. Data night bersifat opsional di versi 1. Buku, butik dan Tas Ajaib mengikuti progres. Tautan latihan tidak memberi hadiah.
