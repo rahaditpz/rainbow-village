@@ -4,6 +4,9 @@ export const pads=targets.map(([x,z])=>[x,z+1.68])
 export const boss=[0,-5.3]
 export const spawn=[-2.65,6.35]
 export const rounds=[[0,2],[1,0,2],[0,1,2,0]]
+// Showing the pattern only pauses scoring. Keep the controls live.
+export const canMove=s=>s.phase!=='won'&&s.phase!=='retry'
+export const stepsFor=seconds=>Math.max(1,Math.ceil(seconds*30))
 export function move(x,z,a,b){
  const free=(u,v)=>Math.hypot(u,v)<=9.25&&Math.hypot(u,v-boss[1])>1.85&&targets.every(([p,q])=>Math.hypot(u-p,v-q)>1.03)
  if(free(a,z))x=a

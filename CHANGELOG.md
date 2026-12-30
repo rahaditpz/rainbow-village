@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Arena Spark • Perbaikan gerak tersendat
+
+- Sebelumnya gerak dan lompat terkunci di luar giliran menjawab. Kini keduanya aktif juga saat lampu berkedip dan antar ronde. Masuk lingkaran sebelum giliran tidak menjawab otomatis. Melepas atau membatalkan sentuhan mengembalikan joystick ke tengah.
+- Batasi sisi panjang kanvas arena ke 1280 piksel. Sederhanakan detail kecil Spark di arena dan gambar daun serta partikel kemenangan secara berkelompok. Perbarui simulasi dengan langkah maksimal 1/30 detik, hingga 0,2 detik per bingkai.
+- 43 tes Node lulus di develop. Simulasi Chromium dua sentuhan pada 800 × 400 menunjukkan perubahan dari diam ke gerak sambil lompat saat pola tampil. Pada tampilan awal, panggilan gambar turun dari 230 ke 210 dan segitiga dari 311.180 ke 247.956. Angka ini bukan pengukuran FPS tablet. Progres RPG tidak berubah.
+
 ## Pratinjau • Selamatkan Spark
 
 - Angin Misterius menjebak Spark. Tiru urutan dua, tiga lalu empat kilatan dengan menginjak lingkaran. Lompati gelombang biru. Salah urutan memutar ulang pola dan hati habis mengulang ronde aktif. Buku menyediakan Lihat lagi.

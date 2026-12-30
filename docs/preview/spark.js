@@ -32,7 +32,7 @@ function halo(p,color,size){
  sprite.scale.set(size,size,1)
  return sprite
 }
-export function spark(){
+export function spark(compact=false){
  const root=new T.Group(),body=add(root,new T.Group())
  const wings=[],eyes=[],brows=[],tears=[],bolts=[],feet=[]
  const ink=0x361725,beak=0xff8616,white=flat(0xffffff)
@@ -149,12 +149,16 @@ export function spark(){
    bolts[i].scale.setScalar(.78+.23*sin(t*16+i))
   }
  }
+ if(compact){
+  const detail=new T.SphereGeometry(1,14,10)
+  root.traverse(o=>{if(o.geometry===rounded)o.geometry=detail})
+ }
  setTrapped(true);update(0)
  return {root,setTrapped,update}
 }
 
 export function whirlwind(){
- const root=new T.Group(),leaves=[]
+ const root=new T.Group()
  for(let j=0;j<3;j++){
   const p=[],indices=[],colors=[]
   for(let i=0;i<=170;i++){
@@ -174,19 +178,23 @@ export function whirlwind(){
   geo.setAttribute('color',new T.Float32BufferAttribute(colors,4))
   mesh(root,geo,new T.MeshBasicMaterial({side:T.DoubleSide,transparent:true,vertexColors:true,depthWrite:false,blending:T.AdditiveBlending}))
  }
- for(let i=0;i<21;i++){
-  const o=oval(root,i%2?0x9ccf44:0x5bc992,0,0,0,.111,.046,.017)
-  leaves.push(o)
- }
+ const leaves=new T.InstancedMesh(new T.SphereGeometry(1,8,5),new T.MeshStandardMaterial({roughness:.64}),21)
+ const o=new T.Object3D()
+ leaves.frustumCulled=false
+ for(let i=0;i<leaves.count;i++)leaves.setColorAt(i,new T.Color(i%2?0x9ccf44:0x5bc992))
+ root.add(leaves)
  function update(t){
   root.rotation.y=-t*1.46
-  leaves.forEach((o,i)=>{
+  for(let i=0;i<leaves.count;i++){
    const f=(i*.618+t*.137)%1,a=i*4.1-t*(.6+i%3*.21),r=.2+2.21*(1-(1-f)**2.15)
    o.position.set(r*sin(a),-1.96+4.05*f,r*cos(a))
    o.rotation.set(t+i,a+1,2*t+i)
    const k=Math.min(1,f*9,(1-f)*9)
    o.scale.set(.118*k,.054*k,.02*k)
-  })
+   o.updateMatrix()
+   leaves.setMatrixAt(i,o.matrix)
+  }
+  leaves.instanceMatrix.needsUpdate=true
  }
  return {root,update}
 }

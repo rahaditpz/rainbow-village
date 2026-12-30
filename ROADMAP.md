@@ -2,6 +2,12 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Arena Spark • Respons kontrol
+
+- [x] Aktifkan joystick dan lompat saat pola diperlihatkan, saat salah urutan dan saat berganti ronde. Tampilkan aba-aba Giliranmu untuk mulai menghitung jawaban.
+- [x] Kurangi beban gambar Spark dan efek, serta pisahkan langkah simulasi dari gambar saat laju bingkai turun.
+- [ ] Periksa respons dan ketajaman gambar di MatePad fisik.
+
 ## Bab 3 • Arena Spark
 
 - [x] [Pratinjau Arena Spark](https://rahaditpz.github.io/rainbow-village/preview/hutan.html?area=spark) juga bisa dibuka dengan Tolong Spark setelah tiga peri pulang. Tiga ronde pola lentera, gelombang angin, bantuan Buku, percobaan ulang per ronde dan adegan kemenangan sudah bisa diuji.
