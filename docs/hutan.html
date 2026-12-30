@@ -19,8 +19,13 @@
 #content .pattern span:nth-child(3) canvas{animation-delay:2s}
 @keyframes glow{0%,30%{filter:none;border-color:#f8a52c;box-shadow:0 0 .8em #ffbb26;transform:scale(1.1)}34%,100%{filter:saturate(.45) brightness(.85);box-shadow:none;transform:none}}
 @media(prefers-reduced-motion:reduce){#content .pattern canvas{animation:none;filter:none}.pattern .shine canvas{transform:none}}
+#radiance{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 44% 54%,#fffef5 0%,#ffef9b 43%,#ffae52a8 100%);opacity:0}
+#game.movie #bubble{max-width:80%;width:max-content}
+@media(max-width:520px){#game.movie #chapterTitle{font-size:12px;left:4%;transform:none}}
 </style>
 <body><main id="game"><canvas id="world"></canvas>
+<div id="radiance"></div>
+<div id="chapterTitle" hidden></div><button id="skipIntro" hidden>Lewati ›</button>
 <div id="hud">
 <button id="avatar" aria-label="Petunjuk Penjaga Cilik"><img id="portrait" src="Cilik.png" alt=""><span id="rank">Penjaga Cilik</span><small id="count"></small></button>
 <div id="place">Hutan Peri</div>
@@ -44,4 +49,4 @@
 <button id="retry" hidden onclick="location.reload()">Coba lagi</button></section></div>
 </main>
 <audio loop preload="none" src="./sound/fairies.m4a"></audio>
-<script type="module" src="./hutan.js?v=move2"></script></html>
+<script type="module" src="./hutan.js?v=movie3"></script></html>

@@ -1,3 +1,4 @@
+import {ending,ease} from './spark-scenes.js'
 import * as T from './three.js'
 import {spark,whirlwind} from './spark.js?v=move2'
 import {boss,pads,flash} from './spark-fight.js?v=move2'
@@ -69,23 +70,27 @@ export function arena(scene){
  let last
  return (s,t,x,z)=>{
   const won=s.phase==='won',glow=flash(s)
-  if(last!==won){bird.setTrapped(!won);last=won}
-  const f=won?min(1,s.age/2.35):0
-  const ease=f*f*(3-2*f)
-  bird.root.position.set((x+1.45)*ease,2.55-ease*1.18,boss[1]*(1-ease)+z*ease)
-  bird.root.scale.setScalar(1.14-.61*ease)
-  bird.root.rotation.y=(1-ease)*Math.atan2(x,z-boss[1])
+  const free=won&&s.age>=1.15
+  if(last!==free){bird.setTrapped(!free);last=free}
+  const shot=won?ending(s.age):null
+  const flight=shot?.flight||0
+  bird.root.position.set((x+1.45)*flight,2.55-flight*1.18+sin(PI*flight)*.53,boss[1]*(1-flight)+z*flight)
+  bird.root.scale.setScalar(1.14-.61*flight)
+  bird.root.rotation.y=(1-flight)*Math.atan2(x,z-boss[1])
   storm.root.position.set(0,2.52,boss[1])
-  storm.root.scale.setScalar(max(.001,(1.22-.14*s.round)*(1-f*1.9)))
-  storm.root.visible=f<.53
+  storm.root.scale.setScalar(max(.001,(1.22-.14*s.round)*(1-(won?ease(s.age,.12,1.23):0))))
+  storm.root.visible=!free
   if(storm.root.visible)storm.update(t)
   bird.update(t)
-  burst.visible=won&&s.age<4
+  burst.visible=won&&s.age>.8&&s.age<7.8
   if(burst.visible){
-   shard.scale.setScalar(max(0,1-s.age/4)*1.87)
+   const spiral=s.age>3.6
+   const k=spiral?ease(s.age,3.6,7.8):ease(s.age,.8,3.6)
+   shard.scale.setScalar(sin(k*PI)*1.45)
    for(let i=0;i<burst.count;i++){
-    const a=i*2.399+t*.52,r=(1+i%9)*min(1,s.age)
-    shard.position.set(r*sin(a),2.5+sin(i*71)*s.age*2+2*sin(f*PI),boss[1]+r*cos(a))
+    const a=i*2.399+t*2.8,r=spiral?.76+.055*(i%9):(1+i%9)*k
+    if(spiral)shard.position.set(x+r*sin(a),.08+2.48*((i/68+k*1.3)%1),z+r*cos(a))
+    else shard.position.set(r*sin(a),2.5+sin(i*71)*k*3+2*sin(k*PI),boss[1]+r*cos(a))
     shard.updateMatrix()
     burst.setMatrixAt(i,shard.matrix)
    }

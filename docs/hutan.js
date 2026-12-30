@@ -1,3 +1,5 @@
+import {opening,ending,openingLength,closingLength,ease} from './spark-scenes.js'
+import {prepareJump,jumpPose} from './airtime.js'
 import {button} from './hud.js'
 import {launchSpeed,footSpeed,fallSpeed,childRange,childFocus,tilt,nextZoom,orbit} from './motion.js'
 import * as T from './three.js'
@@ -18,11 +20,21 @@ function resize(){
 }
 window.onresize=resize;resize()
 const lab=maze?{...await import('./maze.js?v=lights1'),...await import('./maze-view.js'),arm:{value:childRange}}:null
-const fight=battle?{...await import('./spark-fight.js?v=move2'),...await import('./spark-ring.js?v=move2'),arm:{value:0},lit:[]}:null
+const fight=battle?{...await import('./spark-fight.js?v=move2'),...await import('./spark-ring.js?v=movie3'),arm:{value:0},lit:[]}:null
 const height=maze||battle?()=>0:hill,walk=maze?lab.move:battle?fight.move:cross
 const update=buildForest(scene,lab||fight)
 const animateBattle=battle?fight.arena(scene):null
-let state,celebrating=false
+let state,celebrating=false,openingTime=battle?0:openingLength,winFace
+const inMovie=()=>battle&&(openingTime<openingLength||state.phase==='won'&&state.age<closingLength)
+function movieHUD(title){
+ const show=!!title
+ if($('game').classList.contains('movie')!==show){
+  $('game').classList.toggle('movie',show)
+  $('skipIntro').hidden=$('chapterTitle').hidden=!show
+  stop()
+ }
+ if($('chapterTitle').textContent!==title)$('chapterTitle').textContent=title
+}
 if(battle){
  document.title='Arena Spark · Rainbow Village'
  $('place').textContent='Arena Spark'
@@ -88,6 +100,9 @@ hero.getObjectByName('Mimi').visible=hero.getObjectByName('Kuas_Pelangi').visibl
 const dress=wardrobe(hero)
 dress(maze||battle?forestLook({},3):gustyDress({}))
 scene.add(hero,pet);pet.scale.setScalar(.56)
+const gravity=24,airtime=2*launchSpeed/gravity
+if(battle)prepareJump(model.animations.find(c=>c.name==='Jump'),airtime)
+let jumpTime=0,visualY=0,jumpStart=0
 const mixer=new T.AnimationMixer(model.scene),clips=Object.fromEntries(model.animations.map(c=>[c.name,mixer.clipAction(c)]))
 clips.Jump.clampWhenFinished=true;clips.Jump.setLoop(T.LoopOnce,1)
 let active
@@ -112,6 +127,9 @@ function reset(round=0,hearts=5){
  }
  if(battle){
   state=fight.start(round,hearts)
+  jumpTime=visualY=0
+  winFace=null
+  $('radiance').style.opacity=0
   ;[x,z]=fight.spawn
   face=PI;yaw=0;pitch=.64
   if(celebrating)dress(forestLook({},3))
@@ -146,12 +164,12 @@ $('avatar').onclick=$('quest').onclick=$('book').onclick=()=>{stop();dialog.show
 $('resume').onclick=$('close').onclick=()=>dialog.close()
 $('reset').onclick=()=>{reset();dialog.close()}
 function leap(){
- if(air||dialog.open||battle&&!fight.canMove(state))return
- vy=launchSpeed;air=true;play(clips.Jump)
+ if(inMovie()||air||dialog.open||battle&&!fight.canMove(state))return
+ jumpStart=performance.now();jumpTime=0;vy=launchSpeed;air=true;play(clips.Jump)
 }
 $('jump').onpointerdown=leap
 $('jump').onclick=e=>{if(!e.detail)leap()}
-window.onkeydown=e=>{if(dialog.open)return;keys.add(e.code);if(e.code==='Space'&&!e.repeat)leap()}
+window.onkeydown=e=>{if(dialog.open||inMovie())return;keys.add(e.code);if(e.code==='Space'&&!e.repeat)leap()}
 window.onkeyup=e=>keys.delete(e.code)
 window.onblur=stop
 function steer(e){
@@ -175,7 +193,7 @@ canvas.onlostpointercapture=()=>drag=null
 $('interact').onclick=()=>{
  if(battle){
   if(state.phase==='retry')reset(state.round)
-  else if(state.phase==='won')reset()
+  else if(state.phase==='won'){openingTime=0;reset()}
   return
  }
  if(!maze){
@@ -233,7 +251,19 @@ function mazeFrame(dt){
  })
 }
 
+$('skipIntro').onclick=()=>{
+ if(openingTime<openingLength)openingTime=openingLength
+ else if(state.phase==='won')state.age=closingLength
+ stop()
+}
 function battleFrame(){
+ const intro=openingTime<openingLength
+ const closing=state.phase==='won'
+ const movie=inMovie()
+ movieHUD(!movie?'':intro?'Angin Misterius':state.age<4?'Spark bebas!':'Hadiah dari Spark')
+ const wide=max(19.8,13.5/camera.aspect)
+ const introShot=opening(openingTime)
+ const finale=closing?ending(state.age):null
  const {flash,rounds}=fight
  const {phase,round,age,hearts,index}=state
  const won=phase==='won',retry=phase==='retry'
@@ -252,9 +282,13 @@ function battleFrame(){
  if(phase==='clear')msg='Bagus! Pusarannya mengecil!'
  if(phase==='mistake')msg='Mimi • Yuk, lihat lagi urutannya!'
  if(retry)msg='Ayo coba lagi dari ronde ini!'
+ if(intro)msg=introShot.text
  if(won){
-  msg=age<2.4?'Pusaran pecah! Spark bebas!':'Spark • Terima kasih! Gaun Peri ini untukmu!'
-  if(age>=2.4&&!celebrating){
+  msg=movie?finale.text:'Spark • Sekarang kita sahabat!'
+  winFace??=atan2(sin(face),cos(face))
+  hero.rotation.y=winFace*(1-ease(age,.25,3.55))+2*PI*finale.spin
+  $('radiance').style.opacity=finale.flare
+  if(finale.gown&&!celebrating){
    dress(forestLook({},4));celebrating=true;face=0
   }
  }
@@ -263,18 +297,23 @@ function battleFrame(){
  write('quest',won?'✦ Spark bebas':'✦ Ronde '+(round+1)+' / 3')
  write('count',won?'★ 3 / 3':'♥'.repeat(hearts)+'♡'.repeat(5-hearts))
  $('hint').hidden=won||retry
- $('interact').hidden=!retry&&!(won&&age>3.2)
+ $('interact').hidden=!retry&&!(won&&age>=closingLength)
  write('interact',won?'Main lagi':'Coba lagi')
  dress.update(t)
  fight.lit=animateBattle(state,t,x,z)
- const distance=max(19.8,13.5/camera.aspect)
- if(won){
-  const f=min(1,age/2.4),k=f*f*(3-2*f)
-  target.set((x+.67)*k,1,z*k+1.25*(1-k))
-  orbit(camera,target,distance*zoom*(1-k)+max(5.6,3.3/camera.aspect)*k,atan2(sin(yaw),cos(yaw))*(1-k),pitch*(1-k)+.17*k,floor)
+ if(intro){
+  const {wide:k,swing}=introShot
+  target.set(0,2.56-1.56*k,-5.3+6.55*k)
+  const close=max(6.1,6.4/camera.aspect)
+  orbit(camera,target,close*(1-k)+wide*k,(-.45+.61*swing)*(1-k),.12+.52*k,floor)
+ }else if(won){
+  const k=ease(age,0,4.1)
+  const close=max(5.25,3.8/camera.aspect)
+  target.set((x+.67)*k,1+.24*k,z*k+1.25*(1-k))
+  orbit(camera,target,wide*zoom*(1-k)+close*k+.47*finale.spin,atan2(sin(yaw),cos(yaw))*(1-k)+.16*sin(PI*finale.spin),pitch*(1-k)+.11*k,floor)
  }else{
   target.set(0,1,1.25)
-  orbit(camera,target,distance*zoom,yaw,pitch,floor)
+  orbit(camera,target,wide*zoom,yaw,pitch,floor)
  }
  update(t,0,0,camera)
  renderer.render(scene,camera)
@@ -284,6 +323,11 @@ const clock=new T.Clock(),target=new T.Vector3()
 const floor=(_,z)=>height(z)
 function simulate(dt){
  t+=dt
+ if(battle&&openingTime<openingLength){
+  openingTime=min(openingLength,openingTime+dt)
+  play(clips.Idle);mixer.update(dt)
+  return 0
+ }
  const key=k=>Number(keys.has(k))
  yaw+=(key('ArrowLeft')-key('ArrowRight'))*dt*2
  pitch=tilt(pitch+(key('ArrowDown')-key('ArrowUp'))*dt)
@@ -297,7 +341,12 @@ function simulate(dt){
   face+=atan2(sin(turn),cos(turn))*min(1,dt*16)
  }
  const ground=height(z)
- if(air){
+ if(battle&&air){
+  jumpTime+=dt
+  const arc=jumpPose(jumpTime,launchSpeed,gravity)
+  y=arc.height;visualY=arc.visual
+  if(arc.landed)air=false
+ }else if(air){
   vy=fallSpeed(vy,dt);y+=vy*dt
   if(y<=ground){air=false;vy=0}
  }
@@ -309,18 +358,19 @@ function simulate(dt){
 }
 document.addEventListener('visibilitychange',()=>{stop();clock.getDelta()})
 renderer.setAnimationLoop(()=>{
- const elapsed=clock.getDelta()
+ let elapsed=clock.getDelta()
+ if(battle&&air&&jumpTime===0)elapsed=min(elapsed,(performance.now()-jumpStart)/1000)
  if(dialog.open||document.hidden)return
  // Keep movement and the wave in sync even when rendering drops below 20 fps.
- const dt=min(battle ? .2 : .05,elapsed)
+ const dt=min(battle ? (air ? 1/15 : .2) : .05,elapsed)
  const steps=battle?fight.stepsFor(dt):1
  let speed
  for(let i=0;i<steps;i++)speed=simulate(dt/steps)
  const ground=height(z)
 
- hero.position.set(x,y+.053,z);hero.rotation.y=face
+ hero.position.set(x,(battle?visualY:y)+.053,z);hero.rotation.y=face
  shade.position.set(x,ground+.075,z);shade.rotation.x=-PI/2+Math.atan((height(z-.1)-height(z+.1))*5)
- lamp.position.set(x,2.35+y,z+1)
+ lamp.position.set(x,2.35+(battle?0:y),z+1)
  if(battle){battleFrame();return}
  const right=abs(z-6)<4.6?.77:1.28
  pet.position.x+=(x+right*cos(yaw)-pet.position.x)*min(1,dt*6)

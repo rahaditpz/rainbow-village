@@ -2,6 +2,11 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Arena Spark • Lompat dan sinematik
+
+- [x] Selaraskan gerak vertikal dengan pose lompat. Tambahkan pembuka dan penutup yang bisa dilewati memakai Spark, pusaran dan Gaun Peri yang sudah disetujui.
+- [ ] Cek kelancaran di MatePad dan integrasikan kemenangan dengan penyimpanan hadiah RPG.
+
 ## Arena Spark • Respons kontrol
 
 - [x] Aktifkan joystick dan lompat saat pola diperlihatkan, saat salah urutan dan saat berganti ronde. Tampilkan aba-aba Giliranmu untuk mulai menghitung jawaban.
