@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pantai Mutiara · Rainbow Village</title>
+<link rel="stylesheet" href="game.css?v=prolog1">
+<link rel="preload" as="fetch" href="./Cilik-arena.glb" crossorigin>
+<style>
+#hud{filter:none}#hud #quest{top:calc(var(--gap) + var(--s)*1.45)}
+#hud #interact{bottom:calc(7% + var(--s)*2.05);background:#ffda64;color:#632952;box-shadow:0 4px #da8b4f}
+#bubble{opacity:1}#place{background:#177d99}#direction{top:calc(var(--gap) + 3.2em)}
+@media(orientation:portrait){#hud #quest{top:23%}#direction{top:31%}#bubble{bottom:29%;max-width:78%}}
+</style>
+<body><main id="game"><canvas id="world"></canvas>
+<div id="radiance"></div>
+<div id="chapterTitle" hidden></div><button id="skipIntro" hidden>Lewati ›</button>
+<div id="hud">
+<button id="avatar" aria-label="Petunjuk Penjaga Cilik"><img id="portrait" src="Cilik.png" alt=""><span id="rank">Penjaga Cilik</span><small id="count"></small></button>
+<div id="place">Pantai Mutiara</div>
+<button id="quest">Ombak</button>
+<nav><button id="book" data-icon="book">Buku</button><button id="audio" data-icon="music" aria-label="Musik" aria-pressed="false"></button><button id="full" data-icon="full" aria-label="Layar penuh"></button></nav>
+<div id="direction"><b id="needle">➤</b><span id="dest"></span></div>
+<div id="stick"><i id="nub"></i></div>
+<div id="actions"><button id="run" data-icon="run" class="on" aria-pressed="true">Lari</button><button id="jump" data-icon="jump">Lompat</button></div>
+<button id="view" data-icon="camera" aria-label="Atur kamera"></button>
+<button id="interact" class="readyWind" hidden>Heartlight</button><div id="bubble"></div>
+</div>
+
+<dialog id="panel"><button id="close" aria-label="Tutup">×</button>
+<section id="content"><h2>Bab 4 · Pantai Mutiara</h2>
+<p>Ikuti panah ke anak penyu di bawah akar. Dekati dia dan ketuk Sapa.</p>
+<p>Ketuk Heartlight. Saat air surut, ikuti batu yang berdenyut. Kamu boleh berjalan pelan tanpa melompat!</p>
+<p>Kalau air naik, tunggu di pasir. Di pulau kecil, panggil Spark lagi. Cari mutiara di seberang.</p>
+<p>Geser bulatan kiri untuk bergerak. Usap layar untuk melihat sekeliling. Di komputer pakai WASD, spasi dan E.</p>
+<div class="choices"><button id="resume" class="primary">Ayo!</button><button id="reset">Ulangi</button></div>
+</section></dialog>
+<div id="loading"><section><h1>Pantai Mutiara</h1><div class="badge"><img src="Cilik.png" alt=""></div><strong id="progress">Menunggu Spark…</strong><button id="retry" hidden onclick="location.reload()">Coba lagi</button></section></div>
+</main><audio loop preload="none" src="./sound/sea.m4a"></audio>
+<script type="module" src="./pantai.js"></script></html>
