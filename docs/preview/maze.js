@@ -10,7 +10,10 @@ export const grid=[
  '#...S...#',
  '#########'
 ]
-export const names=['Daun','Bunga','Bulan']
+// Negative values allow Mimi's speech to finish before the first light.
+export function cueIndex(elapsed){
+ return elapsed>=0&&elapsed<3000?Math.floor(elapsed/1000):-1
+}
 const cell=(i,j)=>[(j-4)*4,(i-4)*4]
 export const walls=[]
 const sites={}

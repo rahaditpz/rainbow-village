@@ -2,11 +2,17 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 3 • Petunjuk pola lentera
+
+- [x] Labirin diterima. Tampilkan pola selama tiga detik saat masuk dan ulangi setelah Mimi membantu pemain yang salah memilih. Buku Mimi memutar pola tanpa tombol tambahan.
+- [x] Catat prinsip bantuan sesuai situasi untuk bab berikutnya di AGENTS.md.
+- [ ] Uji keterbacaan di MatePad. Arena Spark dan integrasi RPG masih tertunda.
+
 ## Bab 3 • Labirin Lentera
 
 - [x] Perbaikan lompat dan tampilan Hutan Peri diterima. Pertahankan kontrol yang sama di labirin.
 - [x] [Pratinjau Labirin Lentera](https://rahaditpz.github.io/rainbow-village/preview/hutan.html?area=labirin) tersedia langsung dan lewat tombol setelah Gusty membuka kabut. Nyalakan lentera sesuai urutan, lalu antar tiga peri pulang. Bantuan arah tersedia di Buku.
-- [ ] Tinjau labirin di tablet. Lanjutkan ke Arena Spark. Integrasi cerita, pembuatan mantel di butik, progres dan hadiah RPG masih tertunda.
+- [ ] Lanjutkan ke Arena Spark. Integrasi cerita, pembuatan mantel di butik, progres dan hadiah RPG masih tertunda.
 
 ## Bab 3 • Gerakan dan tampilan Hutan Peri
 
