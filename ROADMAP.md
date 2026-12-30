@@ -2,6 +2,12 @@
 
 Acuan awal adalah [kode 2A](https://github.com/rahaditpz/rainbow-village/commit/69d2e80c2f635d34c53a53f567d040cce9d5f359). Kotak yang tercentang berarti kode sudah tersedia. Hasil uji perangkat dicatat terpisah di [riwayat perubahan](CHANGELOG.md).
 
+## Bab 4 • Akar yang Memeluk Pantai
+
+- [x] Arah visual [Pantai Mutiara, Terowongan Karang dan Arena Thorn](konsep/pantai-mutiara.png) disetujui.
+- [x] [Uji Pantai Mutiara 3D](https://rahaditpz.github.io/rainbow-village/preview/pantai.html) dengan penyu, Heartlight, pasang surut, pulau aman dan mutiara.
+- [ ] Uji di HP dan tablet. Lanjutkan ramuan gelembung di Magic Lab, Terowongan Karang, saluran air, jembatan akar dan integrasi RPG. Ajukan desain rinci Thorn dan busana secara terpisah sebelum implementasi.
+
 ## Rilis utama RPG • Bab 1 sampai 3
 
 - [x] Terbitkan alur hingga Spark di alamat utama dengan progres awal kosong dan penyimpanan otomatis terpisah dari pratinjau serta versi lama.

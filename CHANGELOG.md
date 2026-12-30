@@ -2,6 +2,12 @@
 
 Entri terbaru ada di atas. Daftar pekerjaan selanjutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## Bab 4 • Pantai Mutiara 3D
+
+- Setelah persetujuan konsep tiga lokasi, tahap pertama tersedia di preview/pantai.html. Spark menerangi dua kelompok batu. Ombak mengembalikan pemain ke pasir terakhir. Buku menjelaskan cara menyeberang.
+- Uji Node mencakup penyimpanan, urutan batu, jalan tanpa melompat dan pasang surut. Simulasi Chromium mencakup joystick sentuh, pembukaan Buku dan perpindahan terprogram hingga mutiara. Performa perangkat fisik belum diuji.
+- Pratinjau mandiri berakhir di mutiara. Tidak membaca atau menulis progres RPG. Rilis utama Bab 1–3 tetap sama.
+
 ## Rilis utama RPG • Mulai dari Bab 1
 
 - Terbitkan RPG sampai Bab 3 berdasarkan develop 35c9776. Kunci dunia dan Studio menggunakan awalan rainbow-village:rpg: yang tetap untuk pembaruan berikutnya. Data lama dan pratinjau tidak dihapus atau diimpor.
